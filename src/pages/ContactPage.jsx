@@ -139,22 +139,22 @@ export default function ContactPage() {
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '1.5rem' }}>
                     <div className="form-group" style={{ marginBottom: 0 }}>
                       <label className="form-label">Name *</label>
-                      <input className="form-input" style={{ background: 'rgba(0,0,0,0.5)' }} name="name" value={form.name} onChange={handleChange} required placeholder="John Doe" />
+                      <input className="form-input" style={{ background: '#FFFFFF' }} name="name" value={form.name} onChange={handleChange} required placeholder="John Doe" />
                     </div>
                     <div className="form-group" style={{ marginBottom: 0 }}>
                       <label className="form-label">Email *</label>
-                      <input className="form-input" style={{ background: 'rgba(0,0,0,0.5)' }} name="email" type="email" value={form.email} onChange={handleChange} required placeholder="john@example.com" />
+                      <input className="form-input" style={{ background: '#FFFFFF' }} name="email" type="email" value={form.email} onChange={handleChange} required placeholder="john@example.com" />
                     </div>
                   </div>
                   
                   <div className="form-group">
                     <label className="form-label">Subject</label>
-                    <input className="form-input" style={{ background: 'rgba(0,0,0,0.5)' }} name="subject" value={form.subject} onChange={handleChange} placeholder="Order #12345 Inquiry" />
+                    <input className="form-input" style={{ background: '#FFFFFF' }} name="subject" value={form.subject} onChange={handleChange} placeholder="Order #12345 Inquiry" />
                   </div>
                   
                   <div className="form-group">
                     <label className="form-label">Message *</label>
-                    <textarea className="form-textarea" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '150px' }} name="message" value={form.message} onChange={handleChange} required placeholder="How can we assist you today?" />
+                    <textarea className="form-textarea" style={{ background: '#FFFFFF', minHeight: '150px' }} name="message" value={form.message} onChange={handleChange} required placeholder="How can we assist you today?" />
                   </div>
                   
                   <button type="submit" className="btn btn-primary glow-border" style={{ width: '100%', padding: '1rem', fontSize: '1rem' }} disabled={loading}>

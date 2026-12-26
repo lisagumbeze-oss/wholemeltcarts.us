@@ -50,10 +50,10 @@ export default function AdminLogin() {
               style={{
                 width: '100%',
                 padding: '1rem',
-                background: 'rgba(0,0,0,0.3)',
-                border: '1px solid rgba(255,255,255,0.1)',
+                background: '#FFFFFF',
+                border: '1px solid rgba(24,22,18,0.14)',
                 borderRadius: '8px',
-                color: '#fff',
+                color: 'var(--text-primary)',
                 outline: 'none',
                 fontFamily: 'var(--font-sans)',
                 transition: 'border-color 0.3s',
@@ -72,10 +72,10 @@ export default function AdminLogin() {
               style={{
                 width: '100%',
                 padding: '1rem',
-                background: 'rgba(0,0,0,0.3)',
-                border: '1px solid rgba(255,255,255,0.1)',
+                background: '#FFFFFF',
+                border: '1px solid rgba(24,22,18,0.14)',
                 borderRadius: '8px',
-                color: '#fff',
+                color: 'var(--text-primary)',
                 outline: 'none',
                 fontFamily: 'var(--font-sans)',
                 transition: 'border-color 0.3s'

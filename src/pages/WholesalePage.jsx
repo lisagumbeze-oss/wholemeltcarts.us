@@ -133,25 +133,25 @@ export default function WholesalePage() {
                   <form onSubmit={handleSubmit}>
                     <div className="form-group" style={{ marginBottom: '1.25rem' }}>
                       <label className="form-label" style={{ marginBottom: '0.5rem' }}>Full Name</label>
-                      <input type="text" name="name" className="form-input" style={{ background: 'rgba(0,0,0,0.5)' }} value={form.name} onChange={handleChange} required />
+                      <input type="text" name="name" className="form-input" style={{ background: '#FFFFFF' }} value={form.name} onChange={handleChange} required />
                     </div>
                     <div className="form-group" style={{ marginBottom: '1.25rem' }}>
                       <label className="form-label" style={{ marginBottom: '0.5rem' }}>Business Email</label>
-                      <input type="email" name="email" className="form-input" style={{ background: 'rgba(0,0,0,0.5)' }} value={form.email} onChange={handleChange} required />
+                      <input type="email" name="email" className="form-input" style={{ background: '#FFFFFF' }} value={form.email} onChange={handleChange} required />
                     </div>
                     <div className="form-group" style={{ marginBottom: '1.25rem' }}>
                       <label className="form-label" style={{ marginBottom: '0.5rem' }}>Business/Telegram Name</label>
-                      <input type="text" name="business_name" className="form-input" style={{ background: 'rgba(0,0,0,0.5)' }} value={form.business_name} onChange={handleChange} placeholder="e.g. Elite Melts CA" required />
+                      <input type="text" name="business_name" className="form-input" style={{ background: '#FFFFFF' }} value={form.business_name} onChange={handleChange} placeholder="e.g. Elite Melts CA" required />
                     </div>
                     
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.25rem' }}>
                       <div className="form-group" style={{ marginBottom: 0 }}>
                         <label className="form-label" style={{ marginBottom: '0.5rem' }}>Location</label>
-                        <input type="text" name="location" className="form-input" style={{ background: 'rgba(0,0,0,0.5)' }} value={form.location} onChange={handleChange} placeholder="Los Angeles, CA" required />
+                        <input type="text" name="location" className="form-input" style={{ background: '#FFFFFF' }} value={form.location} onChange={handleChange} placeholder="Los Angeles, CA" required />
                       </div>
                       <div className="form-group" style={{ marginBottom: 0 }}>
                         <label className="form-label" style={{ marginBottom: '0.5rem' }}>Est. Volume</label>
-                        <select name="estimated_volume" className="form-input" style={{ background: 'rgba(0,0,0,0.5)' }} value={form.estimated_volume} onChange={handleChange}>
+                        <select name="estimated_volume" className="form-input" style={{ background: '#FFFFFF' }} value={form.estimated_volume} onChange={handleChange}>
                           <option value="50-100">50 - 100 units</option>
                           <option value="100-500">100 - 500 units</option>
                           <option value="500-2000">500 - 2k units</option>
@@ -162,7 +162,7 @@ export default function WholesalePage() {
                     
                     <div className="form-group" style={{ marginBottom: '1.5rem' }}>
                       <label className="form-label" style={{ marginBottom: '0.5rem' }}>Primary Inquiry Details</label>
-                      <textarea name="message" className="form-textarea" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '120px' }} value={form.message} onChange={handleChange} placeholder="Tell us about your distribution needs..." required></textarea>
+                      <textarea name="message" className="form-textarea" style={{ background: '#FFFFFF', minHeight: '120px' }} value={form.message} onChange={handleChange} placeholder="Tell us about your distribution needs..." required></textarea>
                     </div>
                     <button type="submit" className="btn btn-primary glow-border" style={{ width: '100%', padding: '1rem', fontSize: '1rem' }} disabled={loading}>
                       {loading ? 'Submitting...' : 'Submit Inquiry'}

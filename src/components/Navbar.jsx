@@ -69,7 +69,7 @@ export default function Navbar() {
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 className="form-input"
-                style={{ paddingRight: '3rem', background: 'rgba(255,255,255,0.03)' }}
+                style={{ paddingRight: '3rem', background: '#FFFFFF', color: 'var(--text-primary)', border: '1px solid rgba(24,22,18,0.12)' }}
               />
               <button
                 type="button"

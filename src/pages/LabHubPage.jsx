@@ -67,13 +67,13 @@ export default function LabHubPage() {
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.25rem' }}>Certified lab</div>
                   <div style={{ fontWeight: 600, fontSize: '1.1rem' }}>{currentBatch.lab}</div>
                 </div>
-                <div style={{ background: 'rgba(0,0,0,0.4)', padding: '1rem', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(255,255,255,0.05)' }}>
+                <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(24,22,18,0.08)' }}>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.5rem' }}>Total cannabinoids</div>
                   <div style={{ fontWeight: 700, color: 'var(--primary)', fontSize: '1.5rem', display: 'flex', alignItems: 'baseline', gap: '0.25rem' }}>
                     {currentBatch.thc}<span style={{ fontSize: '1rem', color: 'var(--text-secondary)' }}>%</span>
                   </div>
                 </div>
-                <div style={{ background: 'rgba(0,0,0,0.4)', padding: '1rem', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(255,255,255,0.05)' }}>
+                <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(24,22,18,0.08)' }}>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.5rem' }}>Purity score</div>
                   <div style={{ fontWeight: 700, color: '#3D9B6E', fontSize: '1.5rem', display: 'flex', alignItems: 'baseline', gap: '0.25rem' }}>
                     {currentBatch.purity}<span style={{ fontSize: '1rem', color: 'var(--text-secondary)' }}>%</span>
@@ -108,9 +108,9 @@ export default function LabHubPage() {
                     fontSize: '1rem', 
                     textAlign: 'left', 
                     letterSpacing: '0.05em',
-                    background: 'rgba(0,0,0,0.6)',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.5)'
+                    background: '#FFFFFF',
+                    border: '1px solid rgba(24,22,18,0.12)',
+                    boxShadow: 'inset 0 1px 2px rgba(24,22,18,0.04)'
                   }} 
                 />
               </div>
