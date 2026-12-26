@@ -4,6 +4,12 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 
 export default function BlogPage() {
+  const sortedPosts = [...blogPosts].sort((a, b) => {
+    const dateDiff = new Date(b.date || 0) - new Date(a.date || 0);
+    if (dateDiff !== 0) return dateDiff;
+    return Number(b.id || 0) - Number(a.id || 0);
+  });
+
   return (
     <div className="blog-index-page">
       <SEO
@@ -28,7 +34,7 @@ export default function BlogPage() {
       <section className="section bg-deep">
         <div className="container">
           <div className="blog-grid">
-            {blogPosts.map((post, idx) => (
+            {sortedPosts.map((post, idx) => (
               <Link key={post.id} to={`/blog/${post.slug}`} className="blog-card-link animate-reveal" style={{ animationDelay: `${idx * 0.1}s` }}>
                 <div className="blog-card-link__media">
                   {post.image ? (
@@ -36,7 +42,7 @@ export default function BlogPage() {
                   ) : (
                     <img src="/images/products/authentic-nerds-live-resin.jpeg" alt="" loading="lazy" style={{ opacity: 0.5 }} />
                   )}
-                  <span className="blog-card-link__date" style={{ background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(10px)', border: '1px solid var(--glass-border)' }}>
+                  <span className="blog-card-link__date" style={{ background: 'rgba(255,255,255,0.94)', color: 'var(--text-primary)', backdropFilter: 'blur(10px)', border: '1px solid rgba(24,22,18,0.1)' }}>
                     {new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                   </span>
                 </div>
