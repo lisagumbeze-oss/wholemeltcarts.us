@@ -1,0 +1,32 @@
+{
+  "enabled": true,
+  "requireApproval": false,
+  "postsPerWeek": 3,
+  "publishDays": ["Monday", "Wednesday", "Friday"],
+  "publishTime": "09:00",
+  "timezone": "America/Los_Angeles",
+  "generateLeadDays": 2,
+  "minWords": 1000,
+  "maxWords": 1800,
+  "language": "en-US",
+  "author": {
+    "name": "Whole Melt Editorial Team",
+    "url": "https://wholemeltcarts.us/about"
+  },
+  "providers": {
+    "llm": "anthropic",
+    "image": "gemini-imagen"
+  },
+  "weeklyCaps": {
+    "maxPostsPerRun": 1,
+    "maxPostsPerWeek": 3
+  },
+  "killSwitchEnv": "BLOG_AUTOMATION_ENABLED",
+  "qualityGates": {
+    "requireQuickAnswer": true,
+    "requireFaq": true,
+    "minOutboundLinks": 2,
+    "maxOutboundLinks": 3,
+    "maxInternalLinks": 12
+  }
+}
