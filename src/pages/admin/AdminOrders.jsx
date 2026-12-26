@@ -12,6 +12,7 @@ import {
 import { db } from '../../lib/db';
 import { useToast } from '../../context/ToastContext';
 import AdminModal from '../../components/admin/AdminModal';
+import SendOrderUpdateModal from '../../components/admin/SendOrderUpdateModal';
 
 export default function AdminOrders() {
   const { addToast } = useToast();
@@ -35,6 +36,7 @@ export default function AdminOrders() {
   // Modal States
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [orderToDelete, setOrderToDelete] = useState(null);
+  const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
 
   const fetchOrders = useCallback(async () => {
     setIsLoading(true);
@@ -415,9 +417,12 @@ export default function AdminOrders() {
                )}
             </div>
 
-            <div className="admin-drawer__footer" style={{ display: 'flex', gap: '1rem' }}>
-               <button className="btn btn-outline" style={{ flex: 1 }}><Printer size={18} /> Print Invoice</button>
-               <button className="btn btn-primary" style={{ flex: 1 }} onClick={() => setSelectedOrder(null)}>Mark as Complete</button>
+            <div className="admin-drawer__footer" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+               <button type="button" className="btn btn-outline" style={{ flex: 1 }} onClick={() => setIsUpdateModalOpen(true)}>
+                 <Mail size={16} /> Send Update
+               </button>
+               <button className="btn btn-outline" style={{ flex: 1 }}><Printer size={16} /> Print</button>
+               <button className="btn btn-primary" style={{ flex: 1 }} onClick={() => setSelectedOrder(null)}>Done</button>
             </div>
           </div>
         </>
@@ -433,6 +438,17 @@ export default function AdminOrders() {
         confirmText="Permanently Delete"
         type="danger"
       />
+
+      {isUpdateModalOpen && selectedOrder && (
+        <SendOrderUpdateModal
+          order={selectedOrder}
+          onClose={() => setIsUpdateModalOpen(false)}
+          onSent={() => {
+            addToast('Email Sent', `Order update sent to ${selectedOrder.email}`, 'success');
+            fetchOrders();
+          }}
+        />
+      )}
     </div>
   );
 }

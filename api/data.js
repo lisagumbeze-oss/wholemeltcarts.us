@@ -2,7 +2,7 @@ import crypto from 'crypto';
 import { query } from './_utils/db.js';
 import { getAdminSession } from './_utils/auth.js';
 import { getSocialProofNotifications } from './_utils/socialProof.js';
-import { sendEmail } from './_utils/resend.js';
+import { sendEmail, getAdminEmail } from './_utils/resend.js';
 import { getOrderStatusEmail } from './_utils/statusEmailTemplate.js';
 
 const TABLE_CONFIG = {
@@ -162,6 +162,95 @@ export default async function handler(req, res) {
       const sp = await getSocialProofNotifications();
       res.setHeader('Cache-Control', 'public, s-maxage=180, stale-while-revalidate=300');
       return res.status(200).json(sp);
+    }
+
+    if (action === 'send_order_update') {
+      const session = getAdminSession(req);
+      if (!session) {
+        return res.status(401).json({ data: null, error: { message: 'Unauthorized' } });
+      }
+      const {
+        orderId,
+        updateId,
+        type = 'message',
+        subject,
+        message = '',
+        carrier = '',
+        trackingNumber = '',
+        newStatus = null,
+        copyToAdmin = false,
+      } = payload || {};
+
+      if (!orderId || !subject) {
+        return res.status(400).json({ data: null, error: { message: 'orderId and subject are required.' } });
+      }
+
+      const orderRes = await query('SELECT * FROM public.orders WHERE id = $1 LIMIT 1', [orderId]);
+      const order = orderRes.rows[0];
+      if (!order) {
+        return res.status(404).json({ data: null, error: { message: 'Order not found.' } });
+      }
+
+      const esc = (v) =>
+        String(v ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+
+      // Save tracking / linked status back to order (single email only — never double-send status alert)
+      const shipDetails = { ...(order.shipping_details || {}) };
+      if (trackingNumber) shipDetails.tracking_number = trackingNumber;
+      if (carrier) shipDetails.carrier = carrier;
+
+      if (newStatus) {
+        await query(
+          'UPDATE public.orders SET status = $1, shipping_details = $2::jsonb WHERE id = $3',
+          [newStatus, JSON.stringify(shipDetails), orderId]
+        );
+      } else if (trackingNumber || carrier) {
+        await query(
+          'UPDATE public.orders SET shipping_details = $1::jsonb WHERE id = $2',
+          [JSON.stringify(shipDetails), orderId]
+        );
+      }
+
+      const trackingHtml = trackingNumber
+        ? `<div style="margin:18px 0;padding:12px 16px;background:#FAF8F4;border-left:3px solid #1F5F4A;border-radius:4px;font-size:14px;"><strong>${esc(carrier || 'Carrier')}:</strong> ${esc(trackingNumber)}</div>`
+        : '';
+
+      const html = `<!doctype html><html lang="en"><head><meta charset="utf-8" /></head><body style="margin:0;padding:0;background:#FAF8F4;font-family:Arial,sans-serif;color:#181612;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 16px;background:#FAF8F4;"><tr><td align="center"><table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#FFFFFF;border:1px solid #EAE4D8;border-radius:10px;overflow:hidden;"><tr><td style="padding:22px 28px;background:#181612;text-align:center;"><div style="font-family:Georgia,serif;font-size:21px;font-weight:700;color:#F0D999;">Whole Melt Extracts</div></td></tr><tr><td style="padding:28px;"><h1 style="font-family:Georgia,serif;font-size:24px;margin:0 0 12px;color:#181612;">Order #${esc(order.id)} Update</h1><p style="font-size:15px;color:#4E493F;line-height:1.6;">Hi ${esc((order.customer_name || 'Valued Customer').split(' ')[0])},</p>${trackingHtml}<p style="font-size:15px;color:#4E493F;line-height:1.65;white-space:pre-line;">${esc(message)}</p><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:20px;background:#F2EFE8;border-radius:8px;padding:14px;"><tr><td style="font-size:13px;color:#545047;">Order Total</td><td align="right" style="font-size:14px;font-weight:700;color:#181612;">$${Number(order.total).toFixed(2)}</td></tr></table></td></tr><tr><td style="padding:18px 28px;background:#F2EFE8;text-align:center;font-size:12px;color:#766F63;">Questions? Reply to <a href="mailto:sales@wholemeltcarts.us" style="color:#9A7422;">sales@wholemeltcarts.us</a></td></tr></table></td></tr></table></body></html>`;
+
+      const text = `Order #${order.id} Update\n\nHi ${(order.customer_name || 'Valued Customer').split(' ')[0]},\n${trackingNumber ? `${carrier || 'Carrier'}: ${trackingNumber}\n` : ''}${message}\n\nOrder Total: $${Number(order.total).toFixed(2)}\nQuestions? sales@wholemeltcarts.us`;
+
+      // Use the linked status key when newStatus is set so automatic webhooks cannot double-send
+      const idempotencyKey = newStatus
+        ? `${order.id}:status:${String(newStatus).toLowerCase()}:customer`
+        : `${order.id}:update:${updateId || Date.now()}:customer`;
+
+      const sendResult = await sendEmail({
+        to: order.email,
+        subject,
+        html,
+        text,
+        idempotencyKey,
+        orderId: order.id,
+        template: `admin_order_update_${type}`,
+      });
+
+      if (copyToAdmin) {
+        await sendEmail({
+          to: getAdminEmail(),
+          subject: `[Copy] ${subject}`,
+          html,
+          text,
+          idempotencyKey: `${idempotencyKey}:admin_copy`,
+          orderId: order.id,
+          template: `admin_order_update_copy_${type}`,
+        });
+      }
+
+      return res.status(200).json({ data: sendResult, error: null });
     }
 
     const tableCfg = TABLE_CONFIG[table];
