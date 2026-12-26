@@ -53,7 +53,7 @@ export default function FAQPage() {
             <a href="/contact" className="btn btn-primary btn-lg glow-border">
               <MessageSquare size={18} /> Contact Support
             </a>
-            <a href="mailto:sales@wholemeltscarts.us" className="btn btn-outline btn-lg">
+            <a href="mailto:sales@wholemeltcarts.us" className="btn btn-outline btn-lg">
               <Mail size={18} /> Email Us
             </a>
           </div>

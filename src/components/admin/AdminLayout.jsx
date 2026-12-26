@@ -5,7 +5,7 @@ import {
   LogOut, Loader2, Users, Tag, BarChart2, ShieldCheck, Mail, Image,
   MessageSquare, Share2
 } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
+import { db } from '../../lib/db';
 import AdminTopbar from './AdminTopbar';
 
 const adminNav = [
@@ -79,7 +79,7 @@ export default function AdminLayout() {
   }, [sidebarOpen]);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    db.auth.getSession().then(({ data: { session } }) => {
       if (!session) {
         navigate('/admin/login');
       }
@@ -88,7 +88,7 @@ export default function AdminLayout() {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = db.auth.onAuthStateChange((_event, session) => {
       if (!session) {
         navigate('/admin/login');
       }
@@ -98,7 +98,7 @@ export default function AdminLayout() {
   }, [navigate]);
 
   const handleLogout = async () => {
-    await supabase.auth.signOut();
+    await db.auth.signOut();
     navigate('/');
   };
 

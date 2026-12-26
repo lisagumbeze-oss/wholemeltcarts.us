@@ -116,7 +116,7 @@ export default function PrivacyPage() {
               <h3 style={{ fontSize: '1.25rem', marginBottom: '1rem', fontFamily: 'var(--font-serif)' }}>Contact Our Privacy Officer</h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: '1.6', maxWidth: '500px', margin: '0 auto' }}>
                 If you have any questions regarding this privacy policy or our data handling practices, 
-                please reach out to our dedicated Privacy Officer at <a href="mailto:sales@wholemeltscarts.us" style={{ color: 'var(--primary)', textDecoration: 'none' }}>sales@wholemeltscarts.us</a>. 
+                please reach out to our dedicated Privacy Officer at <a href="mailto:sales@wholemeltcarts.us" style={{ color: 'var(--primary)', textDecoration: 'none' }}>sales@wholemeltcarts.us</a>. 
                 We aim to respond to all formal privacy inquiries within 48 business hours.
               </p>
             </div>

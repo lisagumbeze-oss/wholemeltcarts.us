@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Lock } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
+import { db } from '../../lib/db';
 
 export default function AdminLogin() {
   const [email, setEmail] = useState('');
@@ -15,7 +15,7 @@ export default function AdminLogin() {
     setLoading(true);
     setError('');
     
-    const { error: authError } = await supabase.auth.signInWithPassword({
+    const { error: authError } = await db.auth.signInWithPassword({
       email,
       password,
     });

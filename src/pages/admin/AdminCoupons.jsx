@@ -6,7 +6,7 @@ import {
   MoreVertical, ChevronLeft, ChevronRight,
   TrendingUp, Users, ShoppingBag, Percent
 } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
+import { db } from '../../lib/db';
 import { useToast } from '../../context/ToastContext';
 import AdminModal from '../../components/admin/AdminModal';
 
@@ -36,7 +36,7 @@ export default function AdminCoupons() {
   const fetchCoupons = useCallback(async () => {
     setIsLoading(true);
     try {
-      let query = supabase.from('coupons').select('*', { count: 'exact' });
+      let query = db.from('coupons').select('*', { count: 'exact' });
       
       if (searchQuery) {
         query = query.ilike('code', `%${searchQuery}%`);
@@ -89,8 +89,8 @@ export default function AdminCoupons() {
     setIsSaving(true);
     try {
       const { error } = editingCoupon.id 
-        ? await supabase.from('coupons').update(editingCoupon).eq('id', editingCoupon.id)
-        : await supabase.from('coupons').insert([editingCoupon]);
+        ? await db.from('coupons').update(editingCoupon).eq('id', editingCoupon.id)
+        : await db.from('coupons').insert([editingCoupon]);
 
       if (error) throw error;
       
@@ -111,7 +111,7 @@ export default function AdminCoupons() {
 
   const handleDelete = async () => {
     try {
-      const { error } = await supabase.from('coupons').delete().eq('id', couponToDelete.id);
+      const { error } = await db.from('coupons').delete().eq('id', couponToDelete.id);
       if (error) throw error;
       
       addToast('Deleted', 'Coupon removed successfully', 'info');

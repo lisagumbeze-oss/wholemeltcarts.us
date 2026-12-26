@@ -9,7 +9,7 @@ const supabaseAdmin = createClient(
 );
 
 async function resetAdmin() {
-  const email = 'sales@wholemeltscarts.us';
+  const email = 'sales@wholemeltcarts.us';
   const newPassword = 'wholemelts2026';
 
   console.log(`Searching for user: ${email}...`);

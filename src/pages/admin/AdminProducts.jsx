@@ -6,7 +6,7 @@ import {
   Image as ImageIcon, DollarSign, Tag, Globe, Settings as SettingsIcon,
   AlertCircle, Package, ArrowUpRight, BarChart
 } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
+import { db } from '../../lib/db';
 import { useToast } from '../../context/ToastContext';
 import AdminModal from '../../components/admin/AdminModal';
 
@@ -42,7 +42,7 @@ export default function AdminProducts() {
   const fetchProducts = useCallback(async () => {
     setIsLoading(true);
     try {
-      let query = supabase.from('products').select('*', { count: 'exact' });
+      let query = db.from('products').select('*', { count: 'exact' });
       
       if (searchQuery) {
         query = query.ilike('name', `%${searchQuery}%`);
@@ -103,10 +103,10 @@ export default function AdminProducts() {
     try {
       let error;
       if (editingProduct.id) {
-        const { error: err } = await supabase.from('products').update(editingProduct).eq('id', editingProduct.id);
+        const { error: err } = await db.from('products').update(editingProduct).eq('id', editingProduct.id);
         error = err;
       } else {
-        const { error: err } = await supabase.from('products').insert([editingProduct]);
+        const { error: err } = await db.from('products').insert([editingProduct]);
         error = err;
       }
 
@@ -129,7 +129,7 @@ export default function AdminProducts() {
 
   const handleDelete = async () => {
     try {
-      const { error } = await supabase.from('products').delete().eq('id', productToDelete.id);
+      const { error } = await db.from('products').delete().eq('id', productToDelete.id);
       if (error) throw error;
       
       addToast('Deleted', 'Product removed from catalog', 'info');
@@ -143,7 +143,7 @@ export default function AdminProducts() {
 
   const handleBulkDelete = async () => {
     try {
-      const { error } = await supabase.from('products').delete().in('id', selectedIds);
+      const { error } = await db.from('products').delete().in('id', selectedIds);
       if (error) throw error;
       
       addToast('Success', `${selectedIds.length} products deleted`, 'success');

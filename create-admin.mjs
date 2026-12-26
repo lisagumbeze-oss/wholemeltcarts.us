@@ -13,7 +13,7 @@ const supabaseAdmin = createClient(
 async function createAdmin() {
   console.log('Attempting to create admin account...');
   const { data, error } = await supabaseAdmin.auth.signUp({
-    email: 'sales@wholemeltscarts.us',
+    email: 'sales@wholemeltcarts.us',
     password: 'wholemelts2026',
   });
 

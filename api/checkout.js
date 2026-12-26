@@ -1,13 +1,7 @@
 import nodemailer from 'nodemailer';
-import { createClient } from '@supabase/supabase-js';
+import { query } from './utils/db.js';
 import { getOrderConfirmationTemplate, getAdminOrderAlertTemplate } from './utils/emailTemplates.js';
 import { isBitcoinPayment, requiresBitcoinOnly } from './utils/payments.js';
-
-// Initialize Supabase (Use Vercel env vars)
-const supabase = createClient(
-  process.env.VITE_SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
 
 // Email Transporter (SMTP) - Using the provided credentials
 const transporter = nodemailer.createTransport({
@@ -45,25 +39,22 @@ export default async function handler(req, res) {
   }
 
   try {
-    // 1. Save order to Supabase
-    const { error: supabaseError } = await supabase
-      .from('orders')
-      .insert({
-        id: orderId,
-        customer_name: `${form.firstName} ${form.lastName}`,
-        email: form.email,
-        total: finalTotal,
-        payment_method: paymentMethod,
-        account_detail: form.email, 
-        items: cart,
-        shipping_details: form,
-        status: 'pending'
-      });
-
-    if (supabaseError) {
-       console.error("Supabase Insertion Error:", supabaseError);
-       throw supabaseError;
-    }
+    // 1. Save order to Neon Postgres
+    await query(
+      `INSERT INTO public.orders
+        (id, customer_name, email, total, payment_method, account_detail, items, shipping_details, status)
+       VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, 'pending')`,
+      [
+        orderId,
+        `${form.firstName} ${form.lastName}`,
+        form.email,
+        finalTotal,
+        paymentMethod,
+        form.email,
+        JSON.stringify(cart ?? []),
+        JSON.stringify(form ?? {})
+      ]
+    );
 
     // 2. Prepare Emails with Premium Templates
     const customerEmailHtml = getOrderConfirmationTemplate(orderId, form.firstName, cart, finalTotal, form, paymentMethod);
@@ -72,7 +63,7 @@ export default async function handler(req, res) {
     // 3. Send Emails
     // Send to Customer
     await transporter.sendMail({
-      from: '"Whole Melt Extracts" <sales@wholemeltscarts.us>',
+      from: '"Whole Melt Extracts" <sales@wholemeltcarts.us>',
       to: form.email,
       subject: `Order Confirmation - ${orderId}`,
       html: customerEmailHtml
@@ -80,8 +71,8 @@ export default async function handler(req, res) {
 
     // Send to Admin
     await transporter.sendMail({
-      from: '"Whole Melt Extracts" <sales@wholemeltscarts.us>',
-      to: 'sales@wholemeltscarts.us',
+      from: '"Whole Melt Extracts" <sales@wholemeltcarts.us>',
+      to: 'sales@wholemeltcarts.us',
       subject: `New Order Alert - ${orderId}`,
       html: adminEmailHtml
     });

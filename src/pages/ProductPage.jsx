@@ -3,7 +3,7 @@ import { ShoppingBag, ChevronRight, Minus, Plus, Loader2, ShieldCheck, Microscop
 import { useState, useEffect } from 'react';
 import { useCart } from '../context/CartContext';
 import ProductCard from '../components/ProductCard';
-import { supabase } from '../lib/supabase';
+import { db } from '../lib/db';
 import { products as localProducts } from '../data/products';
 import SEO from '../components/SEO';
 
@@ -23,7 +23,7 @@ export default function ProductPage() {
     async function fetchData() {
       setLoading(true);
       try {
-        const { data, error } = await supabase
+        const { data, error } = await db
           .from('products')
           .select('*')
           .eq('slug', slug)
@@ -111,7 +111,7 @@ export default function ProductPage() {
           },
           "offers": {
             "@type": "Offer",
-            "url": `https://wholemeltscarts.us/product/${product.slug}`,
+            "url": `https://wholemeltcarts.us/product/${product.slug}`,
             "priceCurrency": "USD",
             "price": activePrice,
             "availability": "https://schema.org/InStock"

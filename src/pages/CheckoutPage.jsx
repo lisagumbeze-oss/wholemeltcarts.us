@@ -3,7 +3,7 @@ import { useCart } from '../context/CartContext';
 import PaymentMethods from '../components/PaymentMethods';
 import { CheckCircle, Truck, ShieldCheck, Bitcoin, Copy, Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import { db } from '../lib/db';
 import { isBitcoinPayment, BITCOIN_ADDRESS, getAvailablePaymentOptions, requiresBitcoinOnly, FULL_PAYMENT_THRESHOLD } from '../config/payments';
 
 const COUNTRIES = [
@@ -37,7 +37,7 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     async function fetchSettings() {
-      const { data } = await supabase.from('settings').select('*').in('type', ['shipping', 'payment', 'coupon']).eq('status', 'active');
+      const { data } = await db.from('settings').select('*').in('type', ['shipping', 'payment', 'coupon']).eq('status', 'active');
       if (data) {
         setShippingOptions(data.filter(d => d.type === 'shipping'));
         const payments = data.filter(d => d.type === 'payment');
@@ -143,7 +143,7 @@ export default function CheckoutPage() {
 
       setPaymentClaimed(true);
     } catch (err) {
-      alert(err.message || 'Could not confirm payment. Please email sales@wholemeltscarts.us with your order ID.');
+      alert(err.message || 'Could not confirm payment. Please email sales@wholemeltcarts.us with your order ID.');
     } finally {
       setClaimingPayment(false);
     }
@@ -281,7 +281,7 @@ export default function CheckoutPage() {
             <p style={{ color: 'var(--text-secondary)', maxWidth: '500px', marginBottom: '2rem', lineHeight: '1.7' }}>
               Please send <strong>${orderDetails.total.toFixed(2)}</strong> using the details below. Include your Order ID in the payment memo.
               <br/><br/>
-              <strong style={{ color: 'var(--primary)' }}>Important:</strong> To complete your order and guarantee dispatch, you must send a screenshot of your successful payment to <strong>sales@wholemeltscarts.us</strong>.
+              <strong style={{ color: 'var(--primary)' }}>Important:</strong> To complete your order and guarantee dispatch, you must send a screenshot of your successful payment to <strong>sales@wholemeltcarts.us</strong>.
             </p>
             <div style={{ maxWidth: '500px', width: '100%', textAlign: 'left' }}>
               <PaymentMethods selectedMethod={orderDetails.paymentMethod} onSelect={() => {}} options={paymentOptions} readonly={true} />

@@ -5,7 +5,7 @@ import {
   FileText, Image as ImageIcon, CheckCircle2, AlertCircle,
   MoreVertical, ChevronRight, Globe, Lock
 } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
+import { db } from '../../lib/db';
 import { useToast } from '../../context/ToastContext';
 import AdminModal from '../../components/admin/AdminModal';
 import { blogPosts as fallbackPosts } from '../../data/blogs';
@@ -31,7 +31,7 @@ export default function AdminBlog() {
   const fetchPosts = useCallback(async () => {
     setIsLoading(true);
     try {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from('blog_posts')
         .select('*')
         .order('date', { ascending: false });
@@ -104,13 +104,13 @@ export default function AdminBlog() {
           return [editingPost, ...prev];
         });
       } else if (editingPost.id) {
-        const { error: err } = await supabase
+        const { error: err } = await db
           .from('blog_posts')
           .update(editingPost)
           .eq('id', editingPost.id);
         error = err;
       } else {
-        const { error: err } = await supabase
+        const { error: err } = await db
           .from('blog_posts')
           .insert([editingPost]);
         error = err;
@@ -137,7 +137,7 @@ export default function AdminBlog() {
     try {
       // Logic to handle deletion from Supabase if it exists there
       if (typeof postToDelete.id === 'string' || postToDelete.id > 100) {
-        const { error } = await supabase.from('blog_posts').delete().eq('id', postToDelete.id);
+        const { error } = await db.from('blog_posts').delete().eq('id', postToDelete.id);
         if (error) throw error;
       } else {
         // Local/Fallback deletion

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Shield, Zap, Leaf, Award, Truck, Clock, HeadphonesIcon, Star, Loader2, ShieldCheck } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import VerificationGuide from '../components/VerificationGuide';
-import { supabase } from '../lib/supabase';
+import { db } from '../lib/db';
 import SEO from '../components/SEO';
 
 /* ─── Golden Smoke Particles ─── */
@@ -78,7 +78,7 @@ export default function HomePage() {
     let cancelled = false;
     async function fetchHomeProducts() {
       try {
-        const { data } = await supabase.from('products').select('*').limit(15);
+        const { data } = await db.from('products').select('*').limit(15);
 
         if (cancelled) return;
 
@@ -116,12 +116,12 @@ export default function HomePage() {
           "@context": "https://schema.org",
           "@type": "WebSite",
           "name": "Whole Melt Extracts Official",
-          "url": "https://wholemeltscarts.us",
+          "url": "https://wholemeltcarts.us",
           "description": "Premium solventless cannabis concentrates and disposable vapes.",
           "publisher": {
             "@type": "Organization",
             "name": "Whole Melt Extracts",
-            "logo": "https://wholemeltscarts.us/images/brand/hero-banner.png"
+            "logo": "https://wholemeltcarts.us/images/brand/hero-banner.png"
           }
         }}
       />
@@ -320,7 +320,7 @@ export default function HomePage() {
               {[
                 { icon: <Zap size={22} />, title: 'Swift Payment', desc: 'Transactions confirmed within minutes.' },
                 { icon: <Truck size={22} />, title: 'Reliable Delivery', desc: 'Secure, discreet packaging.' },
-                { icon: <HeadphonesIcon size={22} />, title: 'Dedicated Support', desc: 'sales@wholemeltscarts.us' },
+                { icon: <HeadphonesIcon size={22} />, title: 'Dedicated Support', desc: 'sales@wholemeltcarts.us' },
                 { icon: <Clock size={22} />, title: 'Fast Processing', desc: 'Same-day order processing when possible.' },
               ].map((b) => (
                 <div key={b.title} className="service-strip__item">

@@ -5,7 +5,6 @@ import {
   MoreVertical, ChevronRight, CheckCircle2,
   AlertCircle, FileText, Send, Share2, Eye
 } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
 import { useToast } from '../../context/ToastContext';
 
 export default function AdminMarketing() {

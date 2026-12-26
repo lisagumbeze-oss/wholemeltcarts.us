@@ -1,11 +1,6 @@
 import nodemailer from 'nodemailer';
-import { createClient } from '@supabase/supabase-js';
+import { query } from './utils/db.js';
 import { getPaymentClaimedAdminTemplate } from './utils/emailTemplates.js';
-
-const supabase = createClient(
-  process.env.VITE_SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
 
 const transporter = nodemailer.createTransport({
   host: 'server551.iseencloud.net',
@@ -37,14 +32,13 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { data: order, error: fetchError } = await supabase
-      .from('orders')
-      .select('*')
-      .eq('id', orderId)
-      .eq('email', email)
-      .single();
+    const orderRes = await query(
+      'SELECT * FROM public.orders WHERE id = $1 AND email = $2 LIMIT 1',
+      [orderId, email]
+    );
+    const order = orderRes.rows[0];
 
-    if (fetchError || !order) {
+    if (!order) {
       return res.status(404).json({ success: false, error: 'Order not found.' });
     }
 
@@ -54,16 +48,14 @@ export default async function handler(req, res) {
 
     const paymentClaimedAt = new Date().toISOString();
     const updatedShippingDetails = {
-      ...order.shipping_details,
+      ...(order.shipping_details || {}),
       paymentClaimedAt
     };
 
-    const { error: updateError } = await supabase
-      .from('orders')
-      .update({ shipping_details: updatedShippingDetails })
-      .eq('id', orderId);
-
-    if (updateError) throw updateError;
+    await query(
+      'UPDATE public.orders SET shipping_details = $1::jsonb WHERE id = $2',
+      [JSON.stringify(updatedShippingDetails), orderId]
+    );
 
     const adminEmailHtml = getPaymentClaimedAdminTemplate(
       orderId,
@@ -75,8 +67,8 @@ export default async function handler(req, res) {
     );
 
     await transporter.sendMail({
-      from: '"Whole Melt Extracts" <sales@wholemeltscarts.us>',
-      to: 'sales@wholemeltscarts.us',
+      from: '"Whole Melt Extracts" <sales@wholemeltcarts.us>',
+      to: 'sales@wholemeltcarts.us',
       subject: `Payment Reported - ${orderId}`,
       html: adminEmailHtml
     });

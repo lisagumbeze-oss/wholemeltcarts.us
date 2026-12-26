@@ -81,8 +81,8 @@ export default function ContactPage() {
               </div>
               <div>
                 <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.25rem' }}>Email Support</div>
-                <a href="mailto:sales@wholemeltscarts.us" style={{ color: 'var(--text-primary)', fontWeight: 600, textDecoration: 'none', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = 'var(--primary)'} onMouseOut={(e) => e.target.style.color = 'var(--text-primary)'}>
-                  sales@wholemeltscarts.us
+                <a href="mailto:sales@wholemeltcarts.us" style={{ color: 'var(--text-primary)', fontWeight: 600, textDecoration: 'none', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = 'var(--primary)'} onMouseOut={(e) => e.target.style.color = 'var(--text-primary)'}>
+                  sales@wholemeltcarts.us
                 </a>
               </div>
             </div>

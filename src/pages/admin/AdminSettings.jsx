@@ -5,7 +5,6 @@ import {
   ExternalLink, Upload, Trash2, Plus, 
   Smartphone, Monitor, Zap, Palette
 } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
 import { useToast } from '../../context/ToastContext';
 
 export default function AdminSettings() {

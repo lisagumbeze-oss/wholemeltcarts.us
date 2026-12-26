@@ -35,8 +35,8 @@ export default async function handler(req, res) {
   try {
     // 1. Send Alert to Admin
     await transporter.sendMail({
-      from: '"Whole Melt Extracts Support" <sales@wholemeltscarts.us>',
-      to: 'sales@wholemeltscarts.us',
+      from: '"Whole Melt Extracts Support" <sales@wholemeltcarts.us>',
+      to: 'sales@wholemeltcarts.us',
       replyTo: email,
       subject: `New Customer Inquiry: ${subject || 'No Subject'}`,
       html: getContactFormTemplate(name, email, subject, message)
@@ -44,7 +44,7 @@ export default async function handler(req, res) {
 
     // 2. Send Confirmation to Customer
     await transporter.sendMail({
-      from: '"Whole Melt Extracts Support" <sales@wholemeltscarts.us>',
+      from: '"Whole Melt Extracts Support" <sales@wholemeltcarts.us>',
       to: email,
       subject: 'We have received your message!',
       html: getContactConfirmationTemplate(name)

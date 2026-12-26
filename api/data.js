@@ -1,0 +1,285 @@
+import crypto from 'crypto';
+import { query } from './utils/db.js';
+import { getAdminSession } from './utils/auth.js';
+
+const TABLE_CONFIG = {
+  products: {
+    publicRead: true,
+    pk: 'id',
+    columns: new Set([
+      'id', 'name', 'type', 'price', 'images', 'original_price',
+      'description', 'category', 'strain', 'slug', 'created_at',
+    ]),
+  },
+  categories: {
+    publicRead: true,
+    pk: 'id',
+    columns: new Set(['id', 'name', 'count']),
+  },
+  orders: {
+    publicRead: false,
+    pk: 'id',
+    columns: new Set([
+      'id', 'customer_name', 'email', 'total', 'payment_method',
+      'account_detail', 'items', 'shipping_details', 'status', 'created_at',
+    ]),
+  },
+  settings: {
+    publicRead: true,
+    pk: 'id',
+    columns: new Set(['id', 'type', 'config', 'status']),
+  },
+  coupons: {
+    publicRead: true,
+    pk: 'id',
+    columns: new Set([
+      'id', 'code', 'description', 'discount_type', 'amount',
+      'min_spend', 'max_spend', 'usage_limit', 'usage_count',
+      'expires_at', 'status', 'created_at',
+    ]),
+  },
+  blog_posts: {
+    publicRead: true,
+    pk: 'id',
+    columns: new Set([
+      'id', 'title', 'slug', 'excerpt', 'content', 'image',
+      'category', 'author', 'status', 'seo_title', 'seo_description',
+      'date', 'created_at',
+    ]),
+  },
+  seo_settings: {
+    publicRead: true,
+    pk: 'id',
+    columns: new Set([
+      'id', 'site_title', 'site_description', 'og_image',
+      'robots_txt', 'google_analytics_id', 'facebook_pixel_id',
+      'created_at', 'updated_at',
+    ]),
+  },
+};
+
+function sanitizeColumns(tableCfg, columns) {
+  if (!columns || columns === '*') return '*';
+  const list = String(columns)
+    .split(',')
+    .map(c => c.trim())
+    .filter(c => tableCfg.columns.has(c));
+  return list.length > 0 ? list.map(c => `"${c}"`).join(', ') : '*';
+}
+
+function buildWhereClause(tableCfg, filters, params) {
+  const clauses = [];
+
+  for (const f of filters || []) {
+    if (f.type === 'eq' && tableCfg.columns.has(f.column)) {
+      params.push(f.value);
+      clauses.push(`"${f.column}" = $${params.length}`);
+    } else if (f.type === 'in' && tableCfg.columns.has(f.column) && Array.isArray(f.values)) {
+      if (f.values.length === 0) {
+        clauses.push('1 = 0');
+      } else {
+        params.push(f.values);
+        clauses.push(`"${f.column}" = ANY($${params.length})`);
+      }
+    } else if (f.type === 'ilike' && tableCfg.columns.has(f.column)) {
+      params.push(String(f.value));
+      clauses.push(`"${f.column}"::text ILIKE $${params.length}`);
+    } else if (f.type === 'or' && typeof f.expr === 'string') {
+      // Supports Supabase-style "col1.ilike.%q%,col2.ilike.%q%"
+      const parts = f.expr.split(',').map(p => p.trim()).filter(Boolean);
+      const orClauses = [];
+      for (const part of parts) {
+        const m = part.match(/^([a-zA-Z0-9_]+)\.(ilike|eq)\.(.+)$/);
+        if (!m) continue;
+        const [, col, op, val] = m;
+        if (!tableCfg.columns.has(col)) continue;
+        params.push(val);
+        if (op === 'ilike') {
+          orClauses.push(`"${col}"::text ILIKE $${params.length}`);
+        } else {
+          orClauses.push(`"${col}" = $${params.length}`);
+        }
+      }
+      if (orClauses.length > 0) {
+        clauses.push(`(${orClauses.join(' OR ')})`);
+      }
+    }
+  }
+
+  return clauses.length > 0 ? `WHERE ${clauses.join(' AND ')}` : '';
+}
+
+function normalizeWriteValue(table, key, value) {
+  if (table === 'orders' && (key === 'items' || key === 'shipping_details')) {
+    return typeof value === 'string' ? value : JSON.stringify(value ?? (key === 'items' ? [] : {}));
+  }
+  if (table === 'settings' && key === 'config') {
+    return typeof value === 'string' ? value : JSON.stringify(value ?? {});
+  }
+  if (table === 'products' && key === 'images') {
+    return Array.isArray(value) ? value : [];
+  }
+  if (value === '') {
+    if (key === 'expires_at' || key === 'original_price' || key === 'usage_limit' || key === 'max_spend') {
+      return null;
+    }
+  }
+  return value;
+}
+
+export default async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*');
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: { message: 'Method Not Allowed' } });
+  }
+
+  try {
+    const {
+      table,
+      action = 'select',
+      columns = '*',
+      filters = [],
+      order = null,
+      limit = null,
+      range = null,
+      single = false,
+      count = null,
+      payload = null,
+    } = req.body || {};
+
+    const tableCfg = TABLE_CONFIG[table];
+    if (!tableCfg) {
+      return res.status(400).json({ data: null, error: { message: `Invalid table: ${table}` } });
+    }
+
+    const session = getAdminSession(req);
+    const isAdmin = Boolean(session);
+
+    if ((action !== 'select' || !tableCfg.publicRead) && !isAdmin) {
+      return res.status(401).json({ data: null, error: { message: 'Unauthorized' } });
+    }
+
+    if (action === 'select') {
+      const params = [];
+      const selectCols = sanitizeColumns(tableCfg, columns);
+      const effectiveFilters = [...(filters || [])];
+
+      // Public reads of coupons only see active coupons
+      if (!isAdmin && table === 'coupons') {
+        effectiveFilters.push({ type: 'eq', column: 'status', value: 'active' });
+      }
+      // Public reads of blog_posts only see published posts
+      if (!isAdmin && table === 'blog_posts') {
+        effectiveFilters.push({ type: 'eq', column: 'status', value: 'published' });
+      }
+
+      const whereSql = buildWhereClause(tableCfg, effectiveFilters, params);
+
+      let totalCount = null;
+      if (count === 'exact') {
+        const countRes = await query(`SELECT COUNT(*)::int AS cnt FROM public."${table}" ${whereSql}`, params);
+        totalCount = countRes.rows[0]?.cnt ?? 0;
+      }
+
+      let orderSql = '';
+      if (order && tableCfg.columns.has(order.column)) {
+        const dir = order.ascending === false ? 'DESC' : 'ASC';
+        orderSql = `ORDER BY "${order.column}" ${dir}`;
+      }
+
+      let limitSql = '';
+      if (range && Number.isInteger(range.from) && Number.isInteger(range.to) && range.to >= range.from) {
+        const lim = range.to - range.from + 1;
+        params.push(lim, range.from);
+        limitSql = `LIMIT $${params.length - 1} OFFSET $${params.length}`;
+      } else if (Number.isInteger(limit) && limit > 0) {
+        params.push(limit);
+        limitSql = `LIMIT $${params.length}`;
+      }
+
+      const sql = `SELECT ${selectCols} FROM public."${table}" ${whereSql} ${orderSql} ${limitSql}`;
+      const result = await query(sql, params);
+
+      if (single) {
+        if (result.rows.length === 0) {
+          return res.status(200).json({ data: null, count: totalCount, error: { message: 'Row not found', code: 'PGRST116' } });
+        }
+        return res.status(200).json({ data: result.rows[0], count: totalCount, error: null });
+      }
+
+      return res.status(200).json({ data: result.rows, count: totalCount, error: null });
+    }
+
+    if (action === 'insert') {
+      const rows = Array.isArray(payload) ? payload : [payload];
+      const inserted = [];
+      for (const rawRow of rows) {
+        const row = { ...rawRow };
+        if (table === 'products' && !row.id) {
+          row.id = row.slug || `prod-${crypto.randomUUID().slice(0, 8)}`;
+        }
+        if (table === 'categories' && !row.id) {
+          row.id = String(row.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        }
+        const entries = Object.entries(row).filter(([k]) => tableCfg.columns.has(k));
+        if (entries.length === 0) continue;
+
+        const cols = entries.map(([k]) => `"${k}"`).join(', ');
+        const params = entries.map(([k, v]) => normalizeWriteValue(table, k, v));
+        const placeholders = params.map((_, idx) => `$${idx + 1}`).join(', ');
+        const r = await query(
+          `INSERT INTO public."${table}" (${cols}) VALUES (${placeholders}) RETURNING *`,
+          params
+        );
+        if (r.rows[0]) inserted.push(r.rows[0]);
+      }
+      return res.status(200).json({ data: single ? inserted[0] || null : inserted, error: null });
+    }
+
+    if (action === 'update') {
+      const entries = Object.entries(payload || {}).filter(
+        ([k]) => tableCfg.columns.has(k) && k !== tableCfg.pk
+      );
+      if (entries.length === 0) {
+        return res.status(200).json({ data: [], error: null });
+      }
+      const params = [];
+      const sets = entries.map(([k, v]) => {
+        params.push(normalizeWriteValue(table, k, v));
+        return `"${k}" = $${params.length}`;
+      });
+      const whereSql = buildWhereClause(tableCfg, filters, params);
+      if (!whereSql) {
+        return res.status(400).json({ data: null, error: { message: 'Update requires a filter.' } });
+      }
+      const r = await query(
+        `UPDATE public."${table}" SET ${sets.join(', ')} ${whereSql} RETURNING *`,
+        params
+      );
+      return res.status(200).json({ data: single ? r.rows[0] || null : r.rows, error: null });
+    }
+
+    if (action === 'delete') {
+      const params = [];
+      const whereSql = buildWhereClause(tableCfg, filters, params);
+      if (!whereSql) {
+        return res.status(400).json({ data: null, error: { message: 'Delete requires a filter.' } });
+      }
+      const r = await query(`DELETE FROM public."${table}" ${whereSql} RETURNING *`, params);
+      return res.status(200).json({ data: r.rows, error: null });
+    }
+
+    return res.status(400).json({ data: null, error: { message: `Invalid action: ${action}` } });
+  } catch (err) {
+    console.error('Data API error:', err);
+    return res.status(500).json({ data: null, error: { message: err.message } });
+  }
+}

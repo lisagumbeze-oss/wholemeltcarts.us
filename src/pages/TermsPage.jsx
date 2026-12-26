@@ -93,7 +93,7 @@ export default function TermsPage() {
               <div style={{ borderTop: '1px solid var(--glass-border)', paddingTop: '2rem', marginTop: '4rem', textAlign: 'center' }}>
                 <h3 style={{ fontSize: '1.25rem', marginBottom: '1rem', fontFamily: 'var(--font-serif)' }}>Legal Inquiries</h3>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: '1.6', maxWidth: '500px', margin: '0 auto' }}>
-                  If you have any questions regarding these Terms, please contact our legal department at <a href="mailto:sales@wholemeltscarts.us" style={{ color: 'var(--primary)', textDecoration: 'none' }}>sales@wholemeltscarts.us</a>.
+                  If you have any questions regarding these Terms, please contact our legal department at <a href="mailto:sales@wholemeltcarts.us" style={{ color: 'var(--primary)', textDecoration: 'none' }}>sales@wholemeltcarts.us</a>.
                 </p>
               </div>
             </div>

@@ -22,13 +22,13 @@ export default function BlogPostPage() {
         title={`${post.title} | Whole Melt Extracts Official Blog`}
         description={post.excerpt}
         canonical={`/blog/${post.slug}`}
-        ogImage={post.image || 'https://wholemeltscarts.us/images/products/authentic-nerds-live-resin.jpeg'}
+        ogImage={post.image || 'https://wholemeltcarts.us/images/products/authentic-nerds-live-resin.jpeg'}
         ogType="article"
         schema={{
           "@context": "https://schema.org",
           "@type": "Article",
           "headline": post.title,
-          "image": [post.image || 'https://wholemeltscarts.us/images/products/authentic-nerds-live-resin.jpeg'],
+          "image": [post.image || 'https://wholemeltcarts.us/images/products/authentic-nerds-live-resin.jpeg'],
           "datePublished": post.date,
           "author": {
             "@type": "Person",
@@ -37,7 +37,7 @@ export default function BlogPostPage() {
           "publisher": {
             "@type": "Organization",
             "name": "Whole Melt Extracts",
-            "logo": "https://wholemeltscarts.us/images/brand/hero-banner.png"
+            "logo": "https://wholemeltcarts.us/images/brand/hero-banner.png"
           },
           "description": post.excerpt
         }}

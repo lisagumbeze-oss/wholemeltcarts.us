@@ -5,7 +5,6 @@ import {
   MoreVertical, Download, Plus, CheckCircle2,
   Clock, X, Mail as MailIcon, Phone
 } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
 import { useToast } from '../../context/ToastContext';
 import AdminModal from '../../components/admin/AdminModal';
 

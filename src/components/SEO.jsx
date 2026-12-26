@@ -14,13 +14,13 @@ export default function SEO({
   title, 
   description, 
   canonical, 
-  ogImage = 'https://wholemeltscarts.us/images/brand/hero-banner.png', 
+  ogImage = 'https://wholemeltcarts.us/images/brand/hero-banner.png', 
   ogType = 'website',
   schema 
 }) {
   const siteName = 'Whole Melt Extracts Official';
   const fullTitle = title ? `${title} | ${siteName}` : siteName;
-  const url = canonical ? `https://wholemeltscarts.us${canonical}` : 'https://wholemeltscarts.us';
+  const url = canonical ? `https://wholemeltcarts.us${canonical}` : 'https://wholemeltcarts.us';
 
   return (
     <Helmet>

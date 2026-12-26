@@ -5,7 +5,6 @@ import {
   CheckCircle2, MoreVertical, ChevronRight,
   Shield, UserCheck, MessageCircle, Mail
 } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
 import { useToast } from '../../context/ToastContext';
 
 export default function AdminSupport() {

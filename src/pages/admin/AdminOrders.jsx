@@ -9,7 +9,7 @@ import {
   ShoppingBag,
   ArrowRight
 } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
+import { db } from '../../lib/db';
 import { useToast } from '../../context/ToastContext';
 import AdminModal from '../../components/admin/AdminModal';
 
@@ -39,7 +39,7 @@ export default function AdminOrders() {
   const fetchOrders = useCallback(async () => {
     setIsLoading(true);
     try {
-      let query = supabase.from('orders').select('*', { count: 'exact' });
+      let query = db.from('orders').select('*', { count: 'exact' });
       
       if (searchQuery) {
         query = query.or(`customer_name.ilike.%${searchQuery}%,email.ilike.%${searchQuery}%`);
@@ -70,7 +70,7 @@ export default function AdminOrders() {
   const updateOrderStatus = async (id, newStatus, extraData = {}) => {
     setIsUpdating(true);
     try {
-      const { error } = await supabase
+      const { error } = await db
         .from('orders')
         .update({ status: newStatus, ...extraData })
         .eq('id', id);
@@ -105,7 +105,7 @@ export default function AdminOrders() {
 
   const handleDelete = async () => {
     try {
-      const { error } = await supabase.from('orders').delete().eq('id', orderToDelete.id);
+      const { error } = await db.from('orders').delete().eq('id', orderToDelete.id);
       if (error) throw error;
       
       addToast('Deleted', 'Order removed from database', 'info');

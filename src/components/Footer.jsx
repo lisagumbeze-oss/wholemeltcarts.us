@@ -11,7 +11,7 @@ export default function Footer() {
             live resin, and carts from the official store.
           </p>
           <p className="footer__contact">
-            sales@wholemeltscarts.us<br />
+            sales@wholemeltcarts.us<br />
             Telegram: @wholemeltscartsus
           </p>
         </div>

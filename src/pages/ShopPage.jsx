@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
-import { supabase } from '../lib/supabase';
+import { db } from '../lib/db';
 import { products as localProducts } from '../data/products';
 import lifestyleBanner from '../assets/images/lifestyle-disposable.png';
 import { X } from 'lucide-react';
@@ -28,8 +28,8 @@ export default function ShopPage() {
       setLoading(true);
       try {
         const [prodRes, catRes] = await Promise.all([
-          supabase.from('products').select('*'),
-          supabase.from('categories').select('*')
+          db.from('products').select('*'),
+          db.from('categories').select('*')
         ]);
 
         let finalProducts = prodRes.data || [];

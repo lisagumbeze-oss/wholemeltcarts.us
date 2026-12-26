@@ -150,7 +150,7 @@ export const getBaseTemplate = (content) => `
         </div>
         <div class="footer">
             &copy; ${new Date().getFullYear()} Whole Melt Extracts. Distributed by Authorized Hubs.<br>
-            Official Online Store & Security Verification: <a href="https://wholemeltscarts.us" style="color: #D4AF37; text-decoration: none; font-weight: 600;">wholemeltscarts.us</a>
+            Official Online Store & Security Verification: <a href="https://wholemeltcarts.us" style="color: #D4AF37; text-decoration: none; font-weight: 600;">wholemeltcarts.us</a>
             <p style="margin-top: 20px; color: #6F6B63;">
                 This email was sent to you because you interacted with our official distribution system.
             </p>
@@ -217,7 +217,7 @@ export const getOrderConfirmationTemplate = (orderId, customerName, items, total
         ${isBitcoinPayment(paymentMethod) ? getBitcoinPaymentInstructions(orderId, total) : `
         <div class="highlight-box">
             <strong style="color: #D4AF37; text-transform: uppercase; display: block; margin-bottom: 8px;">Action Required:</strong> 
-            If you selected a manual payment gateway (Zelle, CashApp, etc.), please dispatch a screenshot of your successful transaction to <a href="mailto:sales@wholemeltscarts.us" style="color: #fff; text-decoration: underline;">sales@wholemeltscarts.us</a> along with your <strong>Manifest ID</strong> to avoid dispatch delays.
+            If you selected a manual payment gateway (Zelle, CashApp, etc.), please dispatch a screenshot of your successful transaction to <a href="mailto:sales@wholemeltcarts.us" style="color: #fff; text-decoration: underline;">sales@wholemeltcarts.us</a> along with your <strong>Manifest ID</strong> to avoid dispatch delays.
         </div>
         `}
         
@@ -273,7 +273,7 @@ export const getAdminOrderAlertTemplate = (orderId, customerName, customerEmail,
         </div>
 
         <div style="text-align: center;">
-            <a href="https://wholemeltscarts.us/admin" class="btn">Access Command Center</a>
+            <a href="https://wholemeltcarts.us/admin" class="btn">Access Command Center</a>
         </div>
     `);
 }
@@ -312,7 +312,7 @@ export const getPaymentClaimedAdminTemplate = (orderId, customerName, customerEm
         </div>
 
         <div style="text-align: center;">
-            <a href="https://wholemeltscarts.us/admin" class="btn">Review Order</a>
+            <a href="https://wholemeltcarts.us/admin" class="btn">Review Order</a>
         </div>
     `);
 }

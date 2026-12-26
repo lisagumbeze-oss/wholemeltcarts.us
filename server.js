@@ -11,9 +11,12 @@ import {
   getPaymentClaimedAdminTemplate
 } from './api/utils/emailTemplates.js';
 import dotenv from 'dotenv';
-import { createClient } from '@supabase/supabase-js';
+import { query } from './api/utils/db.js';
 import { products as localCatalog } from './src/data/products.js';
 import handleAiConcierge from './api/ai-concierge.js';
+import handleDataApi from './api/data.js';
+import handleAdminAuth from './api/admin-auth.js';
+import handlePingDb from './api/ping-db.js';
 import {
   getFeedOrigin,
   buildProductFeedItems,
@@ -93,15 +96,15 @@ app.post('/api/wholesale', async (req, res) => {
     const { name, email, business_name, location, estimated_volume, message } = req.body;
     
     await transporter.sendMail({
-      from: '"Whole Melt Master Hub" <sales@wholemeltscarts.us>',
-      to: 'sales@wholemeltscarts.us',
+      from: '"Whole Melt Master Hub" <sales@wholemeltcarts.us>',
+      to: 'sales@wholemeltcarts.us',
       replyTo: email,
       subject: `[WHOLESALE INQUIRY] ${business_name} - ${location}`,
       html: getWholesaleInquiryTemplate(name, email, business_name, location, estimated_volume, message)
     });
 
     await transporter.sendMail({
-      from: '"Whole Melt Master Hub" <sales@wholemeltscarts.us>',
+      from: '"Whole Melt Master Hub" <sales@wholemeltcarts.us>',
       to: email,
       subject: 'Application Received: Whole Melt Extracts Distribution',
       html: getWholesaleConfirmationTemplate(name)
@@ -120,15 +123,15 @@ app.post('/api/contact', async (req, res) => {
     const { name, email, subject, message } = req.body;
     
     await transporter.sendMail({
-      from: '"Whole Melt Extracts Support" <sales@wholemeltscarts.us>',
-      to: 'sales@wholemeltscarts.us',
+      from: '"Whole Melt Extracts Support" <sales@wholemeltcarts.us>',
+      to: 'sales@wholemeltcarts.us',
       replyTo: email,
       subject: `New Customer Inquiry: ${subject || 'No Subject'}`,
       html: getContactFormTemplate(name, email, subject, message)
     });
 
     await transporter.sendMail({
-      from: '"Whole Melt Extracts Support" <sales@wholemeltscarts.us>',
+      from: '"Whole Melt Extracts Support" <sales@wholemeltcarts.us>',
       to: email,
       subject: 'We have received your message!',
       html: getContactConfirmationTemplate(name)
@@ -144,13 +147,12 @@ app.post('/api/contact', async (req, res) => {
 // ═══ AI Concierge ═══
 app.post('/api/chat', handleAiConcierge);
 
-const PORT = process.env.PORT || 3000;
+// ═══ Neon Data & Admin Auth APIs ═══
+app.all('/api/data', handleDataApi);
+app.all('/api/admin-auth', handleAdminAuth);
+app.get('/api/ping-db', handlePingDb);
 
-// Initialize Supabase
-const supabase = createClient(
-  process.env.VITE_SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
+const PORT = process.env.PORT || 3000;
 
 // Email Transporter (SMTP)
 const transporter = nodemailer.createTransport({
@@ -174,22 +176,22 @@ app.post('/api/checkout', async (req, res) => {
   }
 
   try {
-    // 1. Save order to Supabase
-    const { data, error } = await supabase
-      .from('orders')
-      .insert({
-        id: orderId,
-        customer_name: `${form.firstName} ${form.lastName}`,
-        email: form.email,
-        total: finalTotal,
-        payment_method: paymentMethod,
-        account_detail: form.email, // Or any other relevant info
-        items: cart,
-        shipping_details: form,
-        status: 'pending'
-      });
-
-    if (error) throw error;
+    // 1. Save order to Neon Postgres
+    await query(
+      `INSERT INTO public.orders
+        (id, customer_name, email, total, payment_method, account_detail, items, shipping_details, status)
+       VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, 'pending')`,
+      [
+        orderId,
+        `${form.firstName} ${form.lastName}`,
+        form.email,
+        finalTotal,
+        paymentMethod,
+        form.email,
+        JSON.stringify(cart ?? []),
+        JSON.stringify(form ?? {})
+      ]
+    );
 
     // 2. Prepare Emails with Premium Templates
     const customerEmailHtml = getOrderConfirmationTemplate(orderId, form.firstName, cart, finalTotal, form, paymentMethod);
@@ -202,7 +204,7 @@ app.post('/api/checkout', async (req, res) => {
     // 3. Send Emails
     // Send to Customer
     await transporter.sendMail({
-      from: '"Whole Melt Extracts" <sales@wholemeltscarts.us>',
+      from: '"Whole Melt Extracts" <sales@wholemeltcarts.us>',
       to: form.email,
       subject: `Order Confirmation - ${orderId}`,
       html: customerEmailHtml
@@ -210,8 +212,8 @@ app.post('/api/checkout', async (req, res) => {
 
     // Send to Admin
     await transporter.sendMail({
-      from: '"Whole Melt Extracts" <sales@wholemeltscarts.us>',
-      to: 'sales@wholemeltscarts.us',
+      from: '"Whole Melt Extracts" <sales@wholemeltcarts.us>',
+      to: 'sales@wholemeltcarts.us',
       subject: `New Order Alert - ${orderId}`,
       html: adminEmailHtml
     });
@@ -232,14 +234,13 @@ app.post('/api/confirm-payment', async (req, res) => {
   }
 
   try {
-    const { data: order, error: fetchError } = await supabase
-      .from('orders')
-      .select('*')
-      .eq('id', orderId)
-      .eq('email', email)
-      .single();
+    const orderRes = await query(
+      'SELECT * FROM public.orders WHERE id = $1 AND email = $2 LIMIT 1',
+      [orderId, email]
+    );
+    const order = orderRes.rows[0];
 
-    if (fetchError || !order) {
+    if (!order) {
       return res.status(404).json({ success: false, error: 'Order not found.' });
     }
 
@@ -249,16 +250,14 @@ app.post('/api/confirm-payment', async (req, res) => {
 
     const paymentClaimedAt = new Date().toISOString();
     const updatedShippingDetails = {
-      ...order.shipping_details,
+      ...(order.shipping_details || {}),
       paymentClaimedAt
     };
 
-    const { error: updateError } = await supabase
-      .from('orders')
-      .update({ shipping_details: updatedShippingDetails })
-      .eq('id', orderId);
-
-    if (updateError) throw updateError;
+    await query(
+      'UPDATE public.orders SET shipping_details = $1::jsonb WHERE id = $2',
+      [JSON.stringify(updatedShippingDetails), orderId]
+    );
 
     const adminEmailHtml = getPaymentClaimedAdminTemplate(
       orderId,
@@ -270,8 +269,8 @@ app.post('/api/confirm-payment', async (req, res) => {
     );
 
     await transporter.sendMail({
-      from: '"Whole Melt Extracts" <sales@wholemeltscarts.us>',
-      to: 'sales@wholemeltscarts.us',
+      from: '"Whole Melt Extracts" <sales@wholemeltcarts.us>',
+      to: 'sales@wholemeltcarts.us',
       subject: `Payment Reported - ${orderId}`,
       html: adminEmailHtml
     });
