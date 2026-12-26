@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2026-12-26",
+  "questions": [
+    {
+      "id": "q-where-buy",
+      "type": "where",
+      "intent": "transactional",
+      "appliesTo": ["home", "product"],
+      "question": "Where can I buy authentic Whole Melt Extracts online?",
+      "answer": "You can order directly from our official storefront at wholemeltcarts.us, with verified catalog stock, discreet shipping, and direct support at sales@wholemeltcarts.us.",
+      "answerSource": "brand.website",
+      "status": "ready"
+    },
+    {
+      "id": "q-verify-real",
+      "type": "how",
+      "intent": "informational",
+      "appliesTo": ["home", "product"],
+      "question": "How do I verify if Whole Melt Extracts are real or fake?",
+      "answer": "Check the tamper-evident seal, crisp laser etching, and scratch-off authentication code on your box. You can review batch reports and verify authenticity on our Lab Hub (/lab-results).",
+      "answerSource": "verification.method",
+      "status": "ready"
+    },
+    {
+      "id": "q-turn-on",
+      "type": "how",
+      "intent": "informational",
+      "appliesTo": ["product"],
+      "question": "How do I turn on and preheat a Whole Melt disposable?",
+      "answer": "For button-activated models, press the button 5 times quickly to power on and 2 times quickly to preheat thick oil. Auto-draw models activate smoothly on inhale.",
+      "answerSource": "usage.turnOn",
+      "status": "ready"
+    },
+    {
+      "id": "q-bulk-order",
+      "type": "how",
+      "intent": "commercial",
+      "appliesTo": ["home", "product"],
+      "question": "How do I order Whole Melt Extracts in bulk or wholesale?",
+      "answer": "Visit the Wholesale page (/wholesale) to mix and match 6 or more eligible units for automatic tier discounts from 10% up to 30% off, and download a Proforma Invoice before checkout.",
+      "answerSource": "wholesale.tiers",
+      "status": "ready"
+    },
+    {
+      "id": "q-shipping-time",
+      "type": "how",
+      "intent": "informational",
+      "appliesTo": ["home", "product"],
+      "question": "How long does shipping take and how is my order packaged?",
+      "answer": "Priority US orders typically arrive in 2–3 business days inside discreet, multi-layered packaging. Orders over $150 qualify for free shipping during the New Year 2027 Event.",
+      "answerSource": "shipping.deliveryTime",
+      "status": "ready"
+    },
+    {
+      "id": "q-payments",
+      "type": "what",
+      "intent": "transactional",
+      "appliesTo": ["home", "product"],
+      "question": "What payment methods are accepted?",
+      "answer": "Orders under $100 are paid with Bitcoin. Orders of $100 or more support Bitcoin, Zelle, CashApp, Venmo, Apple Cash, and Chime.",
+      "answerSource": "payments",
+      "status": "ready"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import ProductCard from '../components/ProductCard';
 import VerificationGuide from '../components/VerificationGuide';
 import { db } from '../lib/db';
 import SEO from '../components/SEO';
+import QuestionFaqSection from '../components/QuestionFaqSection';
 
 /* ─── Golden Smoke Particles ─── */
 function GoldenSmoke() {
@@ -336,6 +337,12 @@ export default function HomePage() {
               ))}
             </div>
           </RevealSection>
+
+          <QuestionFaqSection
+            appliesTo="home"
+            heading="Frequently Asked Questions About Whole Melt Extracts"
+            maxItems={5}
+          />
         </div>
       </section>
     </>

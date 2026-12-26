@@ -8,6 +8,7 @@ import { products as localProducts } from '../data/products';
 import SEO from '../components/SEO';
 import WhatsAppProductIcon from '../components/WhatsAppProductIcon';
 import RelatedInternalLinks from '../components/RelatedInternalLinks';
+import QuestionFaqSection from '../components/QuestionFaqSection';
 
 export default function ProductPage() {
   const { slug } = useParams();
@@ -345,6 +346,13 @@ export default function ProductPage() {
               </div>
             </div>
           )}
+
+          <QuestionFaqSection
+            appliesTo="product"
+            productName={product.name}
+            heading={`Questions About ${product.name}`}
+            maxItems={5}
+          />
         </div>
       </section>
     </>

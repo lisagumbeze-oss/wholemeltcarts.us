@@ -1,0 +1,38 @@
+{
+  "updatedAt": "2026-12-26",
+  "brand": {
+    "name": "Whole Melt Extracts",
+    "website": "https://wholemeltcarts.us/",
+    "email": "sales@wholemeltcarts.us",
+    "telegram": "@wholemeltscartsus"
+  },
+  "shipping": {
+    "areas": ["United States", "Canada", "Europe"],
+    "deliveryTime": "2–3 business days (priority US transit)",
+    "packaging": "Discreet multi-layered stealth packaging",
+    "freeShippingPromo": "Free shipping on orders over $150 during the New Year 2027 Event"
+  },
+  "payments": [
+    "Bitcoin (required for orders under $100)",
+    "Zelle",
+    "CashApp",
+    "Venmo",
+    "Apple Cash",
+    "Chime"
+  ],
+  "wholesale": {
+    "moq": 6,
+    "topDiscountPercent": 30,
+    "tiers": "6–11: 10% off, 12–24: 15% off, 25–49: 20% off, 50–99: 25% off, 100+: 30% off",
+    "invoiceBeforeCheckout": "Downloadable Proforma Invoice (PDF/print) and email delivery before checkout"
+  },
+  "verification": {
+    "portal": "/lab-results",
+    "method": "Unique scratch-off authentication code & QR seal checked via the official Lab Hub"
+  },
+  "usage": {
+    "turnOn": "Press the power button 5 times rapidly (auto-draw models activate by inhaling).",
+    "preheat": "Press the button 2 times rapidly for a gentle preheat cycle.",
+    "charge": "Recharge with a standard 5V USB-C cable; store upright at room temperature."
+  }
+}
