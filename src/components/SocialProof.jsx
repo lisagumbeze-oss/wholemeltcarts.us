@@ -3,10 +3,10 @@ import { Link, useLocation } from 'react-router-dom';
 import { X } from 'lucide-react';
 
 const CONFIG = {
-  displayMs: 4000,
-  startDelayMs: 9000,
-  intervalMs: 30000,
-  maxPerSession: 4,
+  displayMs: 6000,
+  startDelayMs: 2500,
+  intervalMs: 14000,
+  maxPerSession: 8,
   excludePrefixes: ['/cart', '/checkout', '/privacy', '/terms', '/admin', '/login'],
 };
 
@@ -175,16 +175,7 @@ export default function SocialProof() {
       }
     };
 
-    if (typeof window.requestIdleCallback === 'function') {
-      const idleId = window.requestIdleCallback(loadAndStart, { timeout: 4000 });
-      return () => {
-        mountedRef.current = false;
-        window.cancelIdleCallback?.(idleId);
-        clearTimers();
-      };
-    }
-
-    const startTimer = setTimeout(loadAndStart, 2000);
+    const startTimer = setTimeout(loadAndStart, 400);
     return () => {
       mountedRef.current = false;
       clearTimeout(startTimer);

@@ -318,7 +318,9 @@ main>.hero-video {
   padding: 0.75rem 0.75rem 0.75rem 0.85rem !important;
   border-radius: var(--radius-md);
   max-width: min(340px, calc(100vw - 2rem)) !important;
-  z-index: 920 !important;
+  z-index: 950 !important;
+  bottom: 10.5rem !important;
+  left: 1.5rem !important;
 }
 
 .social-proof-popup__link {
