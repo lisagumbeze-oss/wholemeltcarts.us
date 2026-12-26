@@ -21,6 +21,7 @@ import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
 import ShippingPage from './pages/ShippingPage';
 import WholesalePage from './pages/WholesalePage';
+import DealsPage from './pages/DealsPage';
 import StrainLibraryPage from './pages/StrainLibraryPage';
 import LabHubPage from './pages/LabHubPage';
 import WishlistPage from './pages/WishlistPage';
@@ -63,6 +64,7 @@ const router = createBrowserRouter([
           { path: 'terms', element: <TermsPage /> },
           { path: 'shipping', element: <ShippingPage /> },
           { path: 'wholesale', element: <WholesalePage /> },
+          { path: 'deals', element: <DealsPage /> },
           { path: 'strains', element: <StrainLibraryPage /> },
           { path: 'lab-results', element: <LabHubPage /> },
           { path: '*', element: <Navigate to="/" replace /> },

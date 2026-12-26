@@ -9,6 +9,7 @@ import BackToTop from './components/BackToTop';
 import AIConcierge from './components/AIConcierge';
 import BottomNav from './components/BottomNav';
 import GlobalScrollObserver from './components/GlobalScrollObserver';
+import PromoBar from './components/PromoBar';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -22,6 +23,7 @@ export default function App() {
       <ScrollToTop />
       <GlobalScrollObserver />
       <div className="scroll-progress-bar" aria-hidden="true" />
+      <PromoBar />
       <Navbar />
       <CartDrawer />
       <SocialProof />

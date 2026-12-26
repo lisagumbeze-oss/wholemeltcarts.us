@@ -1,0 +1,13 @@
+{
+  "campaigns": [
+    {
+      "id": "nye-2027-refresh",
+      "name": "New Year 2027 Event",
+      "start": "2026-12-26T00:00:00Z",
+      "end": "2027-01-03T23:59:59Z",
+      "mechanics": ["free_shipping_threshold_150", "bulk_tier_spotlight"],
+      "status": "active",
+      "notes": "Paired with recent permanent 10%-15% retail catalog price cut (adj-2026-12-26T12-15-57-824Z)."
+    }
+  ]
+}

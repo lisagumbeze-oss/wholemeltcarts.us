@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-12-26",
+  "market": "US",
+  "currency": "USD",
+  "season": "Winter",
+  "activeCampaign": {
+    "id": "nye-2027-refresh",
+    "enabled": true,
+    "name": "New Year 2027 Event",
+    "badge": "Winter Season Offer",
+    "headline": "Ring In 2027 With Free Shipping & Fresh Catalog Pricing",
+    "subheadline": "Automatic Free Shipping on orders over $150, plus mix-and-match bulk savings up to 30% off at 6+ units.",
+    "freeShippingThreshold": 150,
+    "start": "2026-12-26T00:00:00Z",
+    "end": "2027-01-03T23:59:59Z",
+    "stacking": {
+      "allowCouponStacking": false,
+      "allowBulkStacking": false,
+      "freeShippingCombinesWithBulk": true
+    },
+    "guardrails": {
+      "maxSingleItemDiscountPercent": 20,
+      "excludeWholesaleMasterCases": true
+    }
+  },
+  "occasions": [
+    {
+      "name": "New Year's Eve / New Year 2027",
+      "date": "2026-12-31",
+      "endDate": "2027-01-03",
+      "type": "holiday_shopping",
+      "priority": 1,
+      "leadDays": 0,
+      "recommendedMechanic": "Free shipping over $150 + catalog refresh + bulk tier spotlight"
+    },
+    {
+      "name": "MLK Jr. Day Long Weekend",
+      "date": "2027-01-18",
+      "type": "long_weekend",
+      "priority": 3,
+      "leadDays": 7,
+      "recommendedMechanic": "Weekend bundle spotlight"
+    },
+    {
+      "name": "January Payday Restock",
+      "date": "2027-01-29",
+      "endDate": "2027-02-01",
+      "type": "payday",
+      "priority": 2,
+      "leadDays": 5,
+      "recommendedMechanic": "Spend-and-save tiers ($100/$200/$350)"
+    },
+    {
+      "name": "Valentine's Day & Super Bowl Weekend",
+      "date": "2027-02-14",
+      "type": "gifting_event",
+      "priority": 2,
+      "leadDays": 14,
+      "recommendedMechanic": "Curated duo/trio bundles"
+    },
+    {
+      "name": "Presidents' Day Sale",
+      "date": "2027-02-15",
+      "type": "holiday_shopping",
+      "priority": 3,
+      "leadDays": 10,
+      "recommendedMechanic": "Category flash spotlight"
+    }
+  ]
+}
