@@ -2,6 +2,8 @@ import crypto from 'crypto';
 import { query } from './_utils/db.js';
 import { getAdminSession } from './_utils/auth.js';
 import { getSocialProofNotifications } from './_utils/socialProof.js';
+import { sendEmail } from './_utils/resend.js';
+import { getOrderStatusEmail } from './_utils/statusEmailTemplate.js';
 
 const TABLE_CONFIG = {
   products: {
@@ -267,10 +269,53 @@ export default async function handler(req, res) {
       if (!whereSql) {
         return res.status(400).json({ data: null, error: { message: 'Update requires a filter.' } });
       }
+      // Capture previous statuses before updating orders so we only email on REAL transitions
+      let previousOrdersById = null;
+      if (table === 'orders' && payload && Object.prototype.hasOwnProperty.call(payload, 'status')) {
+        const preParams = [];
+        const preWhere = buildWhereClause(tableCfg, filters, preParams);
+        const preRes = await query(
+          `SELECT id, status, email, customer_name, total FROM public.orders ${preWhere}`,
+          preParams
+        );
+        previousOrdersById = new Map(preRes.rows.map(row => [row.id, row]));
+      }
+
       const r = await query(
         `UPDATE public."${table}" SET ${sets.join(', ')} ${whereSql} RETURNING *`,
         params
       );
+
+      // Strict rule: status change emails go to the CUSTOMER ONLY (never admin, never CC/BCC)
+      if (previousOrdersById && r.rows.length > 0) {
+        for (const updated of r.rows) {
+          const prev = previousOrdersById.get(updated.id);
+          if (!prev) continue;
+          const oldStatus = String(prev.status || '').toLowerCase();
+          const newStatus = String(updated.status || '').toLowerCase();
+          if (!newStatus || oldStatus === newStatus) continue;
+
+          const mail = getOrderStatusEmail({
+            orderId: updated.id,
+            customerName: updated.customer_name,
+            status: newStatus,
+            total: updated.total,
+            trackingNumber: payload?.tracking_number || updated.shipping_details?.tracking_number || null,
+          });
+          if (!mail) continue;
+
+          await sendEmail({
+            to: updated.email,
+            subject: mail.subject,
+            html: mail.html,
+            text: mail.text,
+            idempotencyKey: `${updated.id}:status:${newStatus}:customer`,
+            orderId: updated.id,
+            template: `order_status_${newStatus}_customer`,
+          });
+        }
+      }
+
       return res.status(200).json({ data: single ? r.rows[0] || null : r.rows, error: null });
     }
 

@@ -1,16 +1,6 @@
-import nodemailer from 'nodemailer';
 import { query } from './_utils/db.js';
+import { sendEmail, getAdminEmail } from './_utils/resend.js';
 import { getPaymentClaimedAdminTemplate } from './_utils/emailTemplates.js';
-
-const transporter = nodemailer.createTransport({
-  host: 'server551.iseencloud.net',
-  port: 465,
-  secure: true,
-  auth: {
-    user: 'sales@wholemeltscarts.us',
-    pass: 'o28!iZY}POdRJ*iK'
-  }
-});
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -49,7 +39,7 @@ export default async function handler(req, res) {
     const paymentClaimedAt = new Date().toISOString();
     const updatedShippingDetails = {
       ...(order.shipping_details || {}),
-      paymentClaimedAt
+      paymentClaimedAt,
     };
 
     await query(
@@ -66,16 +56,18 @@ export default async function handler(req, res) {
       paymentClaimedAt
     );
 
-    await transporter.sendMail({
-      from: '"Whole Melt Extracts" <sales@wholemeltcarts.us>',
-      to: 'sales@wholemeltcarts.us',
+    await sendEmail({
+      to: getAdminEmail(),
       subject: `Payment Reported - ${orderId}`,
-      html: adminEmailHtml
+      html: adminEmailHtml,
+      idempotencyKey: `${orderId}:payment_claimed:admin`,
+      orderId,
+      template: 'payment_claimed_admin',
     });
 
     return res.status(200).json({
       success: true,
-      message: 'Payment reported. Our team will verify your transaction shortly.'
+      message: 'Payment reported. Our team will verify your transaction shortly.',
     });
   } catch (err) {
     console.error('Confirm Payment Error:', err);
