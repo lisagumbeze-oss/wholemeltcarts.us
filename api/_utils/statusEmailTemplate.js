@@ -131,9 +131,9 @@ export function getOrderStatusEmail({ orderId, customerName, status, total, trac
         <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#FFFFFF;border:1px solid #EAE4D8;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(24,22,18,0.06);">
           <!-- Header -->
           <tr>
-            <td style="padding:28px 32px;background:#181612;text-align:center;border-bottom:3px solid #9A7422;">
-              <div style="font-family:Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;color:#F0D999;letter-spacing:0.04em;">Whole Melt Extracts</div>
-              <div style="font-size:10px;color:#C4BEB0;letter-spacing:0.22em;text-transform:uppercase;margin-top:5px;">Official Store · Atelier Collection</div>
+            <td style="padding:28px 32px;background:#FAF8F4;text-align:center;border-bottom:3px solid #9A7422;">
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;color:#9A7422;letter-spacing:0.04em;">Whole Melt Extracts</div>
+              <div style="font-size:10px;color:#766F63;letter-spacing:0.22em;text-transform:uppercase;margin-top:5px;">Official Store · Atelier Collection</div>
             </td>
           </tr>
 
