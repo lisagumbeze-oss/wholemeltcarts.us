@@ -10,6 +10,7 @@ import AIConcierge from './components/AIConcierge';
 import BottomNav from './components/BottomNav';
 import GlobalScrollObserver from './components/GlobalScrollObserver';
 import PromoBar from './components/PromoBar';
+import WhatsAppButton from './components/WhatsAppButton';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -29,6 +30,7 @@ export default function App() {
       <SocialProof />
       <AbandonedCartReminder />
       <BackToTop />
+      <WhatsAppButton />
       <AIConcierge />
       <main style={{ minHeight: '60vh' }}>
         <Outlet />

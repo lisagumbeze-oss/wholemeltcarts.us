@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Send, Mail, MessageSquare, MapPin, CheckCircle2 } from 'lucide-react';
+import { Send, Mail, MessageSquare, MapPin, CheckCircle2, MessageCircle } from 'lucide-react';
+import { WHATSAPP_URL } from '../lib/contact';
 import SEO from '../components/SEO';
 
 export default function ContactPage() {
@@ -88,7 +89,19 @@ export default function ContactPage() {
             </div>
 
             <div className="glass-card" style={{ padding: '1.5rem', display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '1rem' }}>
-              <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--primary-gradient)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#000', flexShrink: 0 }}>
+              <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#25D366', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', flexShrink: 0 }}>
+                <MessageCircle size={24} aria-hidden="true" />
+              </div>
+              <div>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.25rem' }}>WhatsApp Support</div>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>
+                  Chat on WhatsApp →
+                </a>
+              </div>
+            </div>
+
+            <div className="glass-card" style={{ padding: '1.5rem', display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '1rem' }}>
+              <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--primary-gradient)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', flexShrink: 0 }}>
                 <MessageSquare size={24} />
               </div>
               <div>
