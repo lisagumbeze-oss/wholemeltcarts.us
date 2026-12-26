@@ -6,6 +6,7 @@ import ProductCard from '../components/ProductCard';
 import { db } from '../lib/db';
 import { products as localProducts } from '../data/products';
 import SEO from '../components/SEO';
+import WhatsAppProductIcon from '../components/WhatsAppProductIcon';
 
 export default function ProductPage() {
   const { slug } = useParams();
@@ -220,6 +221,13 @@ export default function ProductPage() {
                 >
                   <ShoppingBag size={18} /> Add to Cart — ${(activePrice * qty).toFixed(2)}
                 </button>
+                <WhatsAppProductIcon
+                  product={product}
+                  qty={qty}
+                  variant={selectedVariation?.name || null}
+                  size="lg"
+                  location="product_page"
+                />
               </div>
 
               <div className="pdp__trust">

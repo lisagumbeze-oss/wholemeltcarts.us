@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { ShoppingBag, Heart } from 'lucide-react';
+import WhatsAppProductIcon from './WhatsAppProductIcon';
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
@@ -71,14 +72,17 @@ export default function ProductCard({ product }) {
               </span>
             )}
           </div>
-          <button
-            type="button"
-            className="btn btn-primary btn-sm"
-            onClick={() => addToCart(product)}
-            title="Add to Cart"
-          >
-            <ShoppingBag size={14} /> Add
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+            <WhatsAppProductIcon product={product} size="sm" location="product_card" />
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => addToCart(product)}
+              title="Add to Cart"
+            >
+              <ShoppingBag size={14} /> Add
+            </button>
+          </div>
         </div>
       </div>
     </div>

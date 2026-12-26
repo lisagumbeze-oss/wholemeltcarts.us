@@ -5,9 +5,10 @@ export default function WhatsAppButton() {
     <a
       href={WHATSAPP_URL}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="nofollow noopener noreferrer"
       aria-label="Chat on WhatsApp"
       title="Chat on WhatsApp"
+      data-wa-location="floating_button"
       className="whatsapp-fab"
       style={{
         position: 'fixed',
@@ -16,7 +17,7 @@ export default function WhatsAppButton() {
         width: '54px',
         height: '54px',
         borderRadius: '50%',
-        background: '#25D366',
+        background: '#128C7E',
         color: '#FFFFFF',
         display: 'flex',
         alignItems: 'center',
