@@ -6,13 +6,17 @@
    ═══════════════════════════════════════════════════════ */
 
 :root {
-  --dur-instant: 100ms;  /* press feedback */
-  --dur-fast:    180ms;  /* hover, toggles, micro UI */
-  --dur-base:    280ms;  /* cards, menus, drawers */
-  --dur-slow:    450ms;  /* section reveals, transitions */
+  --dur-instant: 100ms;
+  /* press feedback */
+  --dur-fast: 180ms;
+  /* hover, toggles, micro UI */
+  --dur-base: 280ms;
+  /* cards, menus, drawers */
+  --dur-slow: 450ms;
+  /* section reveals, transitions */
 
-  --ease-motion-out:   cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-motion-in:    cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-motion-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-motion-in: cubic-bezier(0.64, 0, 0.78, 0);
   --ease-motion-inout: cubic-bezier(0.65, 0, 0.35, 1);
 
   --dist-sm: 8px;
@@ -37,9 +41,15 @@
       animation: wmScrollProgress linear both;
       animation-timeline: scroll(root);
     }
+
     @keyframes wmScrollProgress {
-      from { transform: scaleX(0); }
-      to   { transform: scaleX(1); }
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
     }
   }
 }
@@ -81,14 +91,17 @@ html.js [data-animate="fade-up"]:not(.is-visible) {
   opacity: 0;
   transform: translate3d(0, var(--dist-md), 0);
 }
+
 html.js [data-animate="fade-in"]:not(.is-visible) {
   opacity: 0;
   transform: none;
 }
+
 html.js [data-animate="scale-in"]:not(.is-visible) {
   opacity: 0;
   transform: scale(0.96);
 }
+
 html.js [data-animate].is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
@@ -106,6 +119,7 @@ html.js [data-animate].is-visible {
     background-color var(--dur-fast) var(--ease-motion-out),
     color var(--dur-fast) var(--ease-motion-out);
 }
+
 .btn:active:not(:disabled) {
   transform: scale(0.97);
 }
@@ -115,18 +129,23 @@ html.js [data-animate].is-visible {
   .product-card {
     transition: transform var(--dur-base) var(--ease-motion-out);
   }
+
   .product-card:hover {
     transform: translate3d(0, -4px, 0);
   }
+
   .product-card:hover .product-card__image {
     transform: scale(1.045);
   }
+
   .category-card {
     transition: transform var(--dur-base) var(--ease-motion-out);
   }
+
   .category-card:hover {
     transform: translate3d(0, -4px, 0);
   }
+
   .glass-card {
     transition:
       transform var(--dur-base) var(--ease-motion-out),
@@ -135,11 +154,13 @@ html.js [data-animate].is-visible {
 }
 
 @media (hover: none) {
+
   .product-card:hover,
   .category-card:hover,
   .glass-card:hover {
     transform: none;
   }
+
   .product-card:hover .product-card__image {
     transform: none;
   }
@@ -147,10 +168,19 @@ html.js [data-animate].is-visible {
 
 /* ═══ 5. Signature Feedback Keyframes ═══ */
 @keyframes wmHeartPop {
-  0%   { transform: scale(1); }
-  45%  { transform: scale(1.26); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.26);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
+
 .product-card__wishlist-btn.is-saved {
   animation: wmHeartPop 280ms var(--ease-motion-out);
 }
@@ -160,11 +190,13 @@ html.js [data-animate].is-visible {
     opacity: 0;
     transform: translate3d(0, -8px, 0);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 }
+
 .navbar__mobile-panel {
   animation: wmMobileMenuIn var(--dur-fast) var(--ease-motion-out) both;
 }
@@ -174,20 +206,28 @@ html.js [data-animate].is-visible {
     opacity: 0.9;
     transform: translate3d(24px, 0, 0);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 }
+
 .cart-drawer.is-open,
 .cart-drawer.open {
   animation: wmDrawerSlideIn var(--dur-base) var(--ease-motion-out) both;
 }
 
 @keyframes wmDividerDraw {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
 }
+
 .section-divider-animated {
   transform-origin: left center;
   animation: wmDividerDraw var(--dur-slow) var(--ease-motion-out) both;
@@ -195,14 +235,21 @@ html.js [data-animate].is-visible {
 
 /* ═══ 6. Skeleton Shimmer (transform-based, zero layout thrash) ═══ */
 @keyframes wmSkeletonShimmer {
-  from { transform: translate3d(-100%, 0, 0); }
-  to   { transform: translate3d(100%, 0, 0); }
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
 }
+
 .skeleton-shimmer {
   position: relative;
   overflow: hidden;
   background: var(--bg-surface);
 }
+
 .skeleton-shimmer::after {
   content: '';
   position: absolute;
@@ -217,15 +264,18 @@ html.js [data-animate].is-visible {
     opacity: 0.92;
     transform: translate3d(0, var(--dist-sm), 0);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 }
-main > * {
+
+main>* {
   animation: wmPageEnter 240ms var(--ease-motion-out) both;
 }
-main > .hero-video {
+
+main>.hero-video {
   animation: none;
 }
 
@@ -234,19 +284,25 @@ main > .hero-video {
   html {
     scroll-behavior: auto !important;
   }
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
   .scroll-progress-bar,
   .golden-smoke {
     display: none !important;
   }
+
   .hero-video__bg {
     animation: none !important;
     transform: translate(-50%, -50%) !important;
   }
+
   html.js .scroll-reveal:not(.is-visible),
   html.js .animate-reveal:not(.is-visible),
   html.js [data-animate]:not(.is-visible) {
@@ -264,6 +320,7 @@ main > .hero-video {
   max-width: min(340px, calc(100vw - 2rem)) !important;
   z-index: 920 !important;
 }
+
 .social-proof-popup__link {
   display: flex;
   align-items: center;
@@ -274,10 +331,12 @@ main > .hero-video {
   text-decoration: none;
   border-radius: var(--radius-sm);
 }
+
 .social-proof-popup__link:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+
 .social-proof-popup__close {
   flex-shrink: 0;
   width: 28px;
@@ -292,12 +351,14 @@ main > .hero-video {
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease-motion-out), color var(--dur-fast) var(--ease-motion-out);
 }
+
 .social-proof-popup__close:hover,
 .social-proof-popup__close:focus-visible {
   background: var(--bg-surface);
   color: var(--text-primary);
   outline: none;
 }
+
 @media (max-width: 768px) {
   .social-proof-popup {
     left: 1rem !important;
