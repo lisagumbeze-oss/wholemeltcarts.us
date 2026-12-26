@@ -15,7 +15,7 @@ export default function ShopPage() {
   const query = searchParams.get('q') || '';
   const [search, setSearch] = useState(query);
   const [sortBy, setSortBy] = useState('featured');
-  const [priceRange, setPriceRange] = useState([0, 100]);
+  const [priceMax, setPriceMax] = useState(null);
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -63,6 +63,13 @@ export default function ShopPage() {
     fetchData();
   }, []);
 
+  const maxCatalogPrice = useMemo(() => {
+    const prices = products.map(p => parseFloat(p.price)).filter(n => Number.isFinite(n) && n > 0);
+    return prices.length > 0 ? Math.ceil(Math.max(...prices)) : 2000;
+  }, [products]);
+
+  const activeMaxPrice = priceMax !== null ? priceMax : maxCatalogPrice;
+
   const filtered = useMemo(() => {
     if (loading) return [];
     let result = [...products];
@@ -80,22 +87,24 @@ export default function ShopPage() {
       );
     }
 
-    result = result.filter(p => {
-      const price = parseFloat(p.price);
-      return price >= priceRange[0] && price <= priceRange[1];
-    });
+    if (priceMax !== null) {
+      result = result.filter(p => {
+        const price = parseFloat(p.price);
+        return Number.isFinite(price) && price <= priceMax;
+      });
+    }
 
     if (sortBy === 'price-low') result.sort((a, b) => parseFloat(a.price) - parseFloat(b.price));
     if (sortBy === 'price-high') result.sort((a, b) => parseFloat(b.price) - parseFloat(a.price));
     if (sortBy === 'newest') result.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
 
     return result;
-  }, [activeCategory, search, products, loading, sortBy, priceRange]);
+  }, [activeCategory, search, products, loading, sortBy, priceMax]);
 
   const clearFilters = () => {
     setSearchParams({});
     setSearch('');
-    setPriceRange([0, 100]);
+    setPriceMax(null);
   };
 
   return (
@@ -160,13 +169,18 @@ export default function ShopPage() {
 
             <div className="shop-toolbar__side">
               <div className="shop-toolbar__field">
-                <span className="shop-toolbar__label">Price up to ${priceRange[1]}</span>
+                <span className="shop-toolbar__label">
+                  {priceMax === null ? `All prices (up to $${maxCatalogPrice})` : `Price up to $${activeMaxPrice}`}
+                </span>
                 <input
                   type="range"
                   min="0"
-                  max="100"
-                  value={priceRange[1]}
-                  onChange={e => setPriceRange([0, parseInt(e.target.value, 10)])}
+                  max={maxCatalogPrice}
+                  value={activeMaxPrice}
+                  onChange={e => {
+                    const val = parseInt(e.target.value, 10);
+                    setPriceMax(val >= maxCatalogPrice ? null : val);
+                  }}
                   style={{ width: '150px', accentColor: 'var(--primary)' }}
                 />
               </div>

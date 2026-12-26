@@ -437,7 +437,7 @@ export default function WholesalePage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredCatalog.slice(0, 40).map((product) => {
+                  {filteredCatalog.map((product) => {
                     const qty = Number(quantities[product.id] || 0);
                     const unitDiscounted =
                       Math.round(Number(product.price) * (100 - summary.activeTier.discountPercent)) / 100;
