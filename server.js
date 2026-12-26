@@ -9,9 +9,9 @@ import {
   getContactFormTemplate,
   getContactConfirmationTemplate,
   getPaymentClaimedAdminTemplate
-} from './api/utils/emailTemplates.js';
+} from './api/_utils/emailTemplates.js';
 import dotenv from 'dotenv';
-import { query } from './api/utils/db.js';
+import { query } from './api/_utils/db.js';
 import { products as localCatalog } from './src/data/products.js';
 import handleAiConcierge from './api/ai-concierge.js';
 import handleDataApi from './api/data.js';
@@ -23,7 +23,7 @@ import {
   buildGoogleMerchantXml,
   buildGoogleMerchantCsv,
 } from './api/productFeed.js';
-import { isBitcoinPayment, requiresBitcoinOnly } from './api/utils/payments.js';
+import { isBitcoinPayment, requiresBitcoinOnly } from './api/_utils/payments.js';
 
 dotenv.config();
 

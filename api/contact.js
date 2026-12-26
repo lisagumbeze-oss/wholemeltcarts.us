@@ -1,5 +1,5 @@
 import nodemailer from 'nodemailer';
-import { getContactFormTemplate, getContactConfirmationTemplate } from './utils/emailTemplates.js';
+import { getContactFormTemplate, getContactConfirmationTemplate } from './_utils/emailTemplates.js';
 
 // Email Transporter (SMTP) - Using the provided credentials
 const transporter = nodemailer.createTransport({

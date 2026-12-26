@@ -1,4 +1,4 @@
-import { query } from './utils/db.js';
+import { query } from './_utils/db.js';
 
 export default async function handler(req, res) {
   try {

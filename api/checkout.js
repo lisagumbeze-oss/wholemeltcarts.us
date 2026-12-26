@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer';
-import { query } from './utils/db.js';
-import { getOrderConfirmationTemplate, getAdminOrderAlertTemplate } from './utils/emailTemplates.js';
-import { isBitcoinPayment, requiresBitcoinOnly } from './utils/payments.js';
+import { query } from './_utils/db.js';
+import { getOrderConfirmationTemplate, getAdminOrderAlertTemplate } from './_utils/emailTemplates.js';
+import { isBitcoinPayment, requiresBitcoinOnly } from './_utils/payments.js';
 
 // Email Transporter (SMTP) - Using the provided credentials
 const transporter = nodemailer.createTransport({

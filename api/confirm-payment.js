@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer';
-import { query } from './utils/db.js';
-import { getPaymentClaimedAdminTemplate } from './utils/emailTemplates.js';
+import { query } from './_utils/db.js';
+import { getPaymentClaimedAdminTemplate } from './_utils/emailTemplates.js';
 
 const transporter = nodemailer.createTransport({
   host: 'server551.iseencloud.net',

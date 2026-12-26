@@ -1,6 +1,6 @@
 import crypto from 'crypto';
-import { query } from './utils/db.js';
-import { getAdminSession } from './utils/auth.js';
+import { query } from './_utils/db.js';
+import { getAdminSession } from './_utils/auth.js';
 
 const TABLE_CONFIG = {
   products: {

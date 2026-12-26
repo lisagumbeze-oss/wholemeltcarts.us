@@ -1,11 +1,11 @@
-import { query } from './utils/db.js';
+import { query } from './_utils/db.js';
 import {
   verifyPassword,
   signSessionToken,
   getAdminSession,
   setSessionCookie,
   clearSessionCookie,
-} from './utils/auth.js';
+} from './_utils/auth.js';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*');
