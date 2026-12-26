@@ -7,7 +7,9 @@ import {
   MapPin, Phone, AlertCircle, ExternalLink,
   ChevronRight as ChevronRightIcon,
   ShoppingBag,
-  ArrowRight
+  ArrowRight,
+  Pencil,
+  Trash2
 } from 'lucide-react';
 import { db } from '../../lib/db';
 import { useToast } from '../../context/ToastContext';
@@ -37,6 +39,8 @@ export default function AdminOrders() {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [orderToDelete, setOrderToDelete] = useState(null);
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
+  const [editingOrder, setEditingOrder] = useState(null);
+  const [isSavingEdit, setIsSavingEdit] = useState(false);
 
   const fetchOrders = useCallback(async () => {
     setIsLoading(true);
@@ -98,6 +102,64 @@ export default function AdminOrders() {
     }
     updateOrderStatus(selectedOrder.id, 'shipped', { tracking_number: trackingNumber });
     setTrackingNumber('');
+  };
+
+  const handleOpenEdit = (order) => {
+    const sd = order.shipping_details || {};
+    setEditingOrder({
+      id: order.id,
+      customer_name: order.customer_name || '',
+      email: order.email || '',
+      total: Number(order.total || 0),
+      payment_method: order.payment_method || '',
+      status: order.status || 'pending',
+      address: sd.address || sd.street || '',
+      city: sd.city || '',
+      state: sd.state || '',
+      zip: sd.zip || sd.postalCode || '',
+      country: sd.country || 'United States',
+      phone: sd.phone || '',
+      tracking_number: sd.tracking_number || '',
+      _rawShipping: sd,
+    });
+  };
+
+  const handleSaveEdit = async (e) => {
+    e.preventDefault();
+    if (!editingOrder) return;
+    setIsSavingEdit(true);
+    try {
+      const updatedShipping = {
+        ...(editingOrder._rawShipping || {}),
+        address: editingOrder.address,
+        city: editingOrder.city,
+        state: editingOrder.state,
+        zip: editingOrder.zip,
+        country: editingOrder.country,
+        phone: editingOrder.phone,
+        tracking_number: editingOrder.tracking_number,
+      };
+      const updates = {
+        customer_name: editingOrder.customer_name,
+        email: editingOrder.email,
+        total: Number(editingOrder.total || 0),
+        payment_method: editingOrder.payment_method,
+        status: editingOrder.status,
+        shipping_details: updatedShipping,
+      };
+      const { error } = await db.from('orders').update(updates).eq('id', editingOrder.id);
+      if (error) throw error;
+      addToast('Order Updated', `Order #${editingOrder.id} saved.`, 'success');
+      if (selectedOrder?.id === editingOrder.id) {
+        setSelectedOrder({ ...selectedOrder, ...updates });
+      }
+      setEditingOrder(null);
+      fetchOrders();
+    } catch (err) {
+      addToast('Error', err.message || 'Failed to update order', 'error');
+    } finally {
+      setIsSavingEdit(false);
+    }
   };
 
   const confirmDelete = (order) => {
@@ -237,19 +299,21 @@ export default function AdminOrders() {
                 {orders.map(order => (
                   <tr key={order.id} className="admin-table-row" onClick={() => setSelectedOrder(order)} style={{ cursor: 'pointer' }}>
                     <td>
-                       <div style={{ fontWeight: 600, color: '#fff' }}>#{order.id.toString().slice(-4)}</div>
+                       <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>#{order.id.toString().slice(-6)}</div>
                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{new Date(order.created_at).toLocaleDateString()}</div>
                     </td>
                     <td>
-                       <div style={{ fontWeight: 500 }}>{order.customer_name}</div>
+                       <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{order.customer_name}</div>
                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{order.email}</div>
                     </td>
                     <td>
-                       <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>2 items</div>
+                       <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                         {Array.isArray(order.items) ? order.items.length : 0} {Array.isArray(order.items) && order.items.length === 1 ? 'item' : 'items'}
+                       </div>
                     </td>
-                    <td style={{ fontWeight: 600, color: '#fff' }}>${Number(order.total).toFixed(2)}</td>
+                    <td style={{ fontWeight: 700, color: 'var(--text-primary)' }}>${Number(order.total).toFixed(2)}</td>
                     <td>
-                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem' }}>
+                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                           <CreditCard size={14} color="var(--primary)" />
                           {order.payment_method}
                        </div>
@@ -258,7 +322,38 @@ export default function AdminOrders() {
                        <span className={`status-badge ${order.status}`}>{order.status}</span>
                     </td>
                     <td style={{ textAlign: 'right' }}>
-                       <button className="admin-topbar__icon" style={{ borderRadius: '8px' }}><Eye size={16} /></button>
+                       <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                         <button
+                           type="button"
+                           className="admin-topbar__icon"
+                           style={{ borderRadius: '8px' }}
+                           title="View Order"
+                           aria-label="View order"
+                           onClick={(e) => { e.stopPropagation(); setSelectedOrder(order); }}
+                         >
+                           <Eye size={16} />
+                         </button>
+                         <button
+                           type="button"
+                           className="admin-topbar__icon"
+                           style={{ borderRadius: '8px', color: 'var(--primary)' }}
+                           title="Edit Order"
+                           aria-label="Edit order"
+                           onClick={(e) => { e.stopPropagation(); handleOpenEdit(order); }}
+                         >
+                           <Pencil size={15} />
+                         </button>
+                         <button
+                           type="button"
+                           className="admin-topbar__icon"
+                           style={{ borderRadius: '8px', color: '#b33a3a' }}
+                           title="Delete Order"
+                           aria-label="Delete order"
+                           onClick={(e) => { e.stopPropagation(); confirmDelete(order); }}
+                         >
+                           <Trash2 size={15} />
+                         </button>
+                       </div>
                     </td>
                   </tr>
                 ))}
@@ -444,12 +539,17 @@ export default function AdminOrders() {
                )}
             </div>
 
-            <div className="admin-drawer__footer" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-               <button type="button" className="btn btn-outline" style={{ flex: 1 }} onClick={() => setIsUpdateModalOpen(true)}>
-                 <Mail size={16} /> Send Update
+            <div className="admin-drawer__footer" style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+               <button type="button" className="btn btn-outline btn-sm" onClick={() => handleOpenEdit(selectedOrder)}>
+                 <Pencil size={15} /> Edit
                </button>
-               <button className="btn btn-outline" style={{ flex: 1 }}><Printer size={16} /> Print</button>
-               <button className="btn btn-primary" style={{ flex: 1 }} onClick={() => setSelectedOrder(null)}>Done</button>
+               <button type="button" className="btn btn-outline btn-sm" style={{ color: '#b33a3a', borderColor: 'rgba(179,58,58,0.35)' }} onClick={() => confirmDelete(selectedOrder)}>
+                 <Trash2 size={15} /> Delete
+               </button>
+               <button type="button" className="btn btn-outline btn-sm" style={{ flex: 1 }} onClick={() => setIsUpdateModalOpen(true)}>
+                 <Mail size={15} /> Send Update
+               </button>
+               <button type="button" className="btn btn-primary btn-sm" onClick={() => setSelectedOrder(null)}>Done</button>
             </div>
           </div>
         </>
@@ -465,6 +565,90 @@ export default function AdminOrders() {
         confirmText="Permanently Delete"
         type="danger"
       />
+
+      {editingOrder && (
+        <div className="admin-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="edit-order-title">
+          <div className="admin-modal" style={{ maxWidth: '560px' }}>
+            <div className="admin-modal__header">
+              <h3 id="edit-order-title" className="admin-modal__title">Edit Order #{editingOrder.id}</h3>
+              <button type="button" className="admin-modal__close" onClick={() => setEditingOrder(null)} aria-label="Close">
+                <X size={20} />
+              </button>
+            </div>
+            <form onSubmit={handleSaveEdit}>
+              <div className="admin-modal__body" style={{ maxHeight: '68vh', overflowY: 'auto' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem', marginBottom: '0.85rem' }}>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">Customer Name</label>
+                    <input className="form-input" value={editingOrder.customer_name} onChange={(e) => setEditingOrder({ ...editingOrder, customer_name: e.target.value })} required />
+                  </div>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">Customer Email</label>
+                    <input type="email" className="form-input" value={editingOrder.email} onChange={(e) => setEditingOrder({ ...editingOrder, email: e.target.value })} required />
+                  </div>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.85rem', marginBottom: '0.85rem' }}>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">Status</label>
+                    <select className="form-select" value={editingOrder.status} onChange={(e) => setEditingOrder({ ...editingOrder, status: e.target.value })}>
+                      <option value="pending">pending</option>
+                      <option value="verified">verified</option>
+                      <option value="paid">paid</option>
+                      <option value="processing">processing</option>
+                      <option value="shipped">shipped</option>
+                      <option value="delivered">delivered</option>
+                      <option value="cancelled">cancelled</option>
+                      <option value="refunded">refunded</option>
+                    </select>
+                  </div>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">Total ($)</label>
+                    <input type="number" step="0.01" className="form-input" value={editingOrder.total} onChange={(e) => setEditingOrder({ ...editingOrder, total: e.target.value })} required />
+                  </div>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">Payment</label>
+                    <input className="form-input" value={editingOrder.payment_method} onChange={(e) => setEditingOrder({ ...editingOrder, payment_method: e.target.value })} />
+                  </div>
+                </div>
+                <div className="form-group" style={{ marginBottom: '0.85rem' }}>
+                  <label className="form-label">Street Address</label>
+                  <input className="form-input" value={editingOrder.address} onChange={(e) => setEditingOrder({ ...editingOrder, address: e.target.value })} />
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.85rem', marginBottom: '0.85rem' }}>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">City</label>
+                    <input className="form-input" value={editingOrder.city} onChange={(e) => setEditingOrder({ ...editingOrder, city: e.target.value })} />
+                  </div>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">State</label>
+                    <input className="form-input" value={editingOrder.state} onChange={(e) => setEditingOrder({ ...editingOrder, state: e.target.value })} />
+                  </div>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">ZIP</label>
+                    <input className="form-input" value={editingOrder.zip} onChange={(e) => setEditingOrder({ ...editingOrder, zip: e.target.value })} />
+                  </div>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">Phone</label>
+                    <input className="form-input" value={editingOrder.phone} onChange={(e) => setEditingOrder({ ...editingOrder, phone: e.target.value })} />
+                  </div>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">Tracking Number</label>
+                    <input className="form-input" value={editingOrder.tracking_number} onChange={(e) => setEditingOrder({ ...editingOrder, tracking_number: e.target.value })} />
+                  </div>
+                </div>
+              </div>
+              <div className="admin-modal__footer">
+                <button type="button" className="btn btn-outline btn-sm" onClick={() => setEditingOrder(null)}>Cancel</button>
+                <button type="submit" className="btn btn-primary btn-sm" disabled={isSavingEdit}>
+                  {isSavingEdit ? 'Saving…' : 'Save Changes'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {isUpdateModalOpen && selectedOrder && (
         <SendOrderUpdateModal
