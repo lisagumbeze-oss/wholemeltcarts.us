@@ -336,10 +336,10 @@ export default function AdminOrders() {
                   {/* Customer Card */}
                   <div>
                      <h3 style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.75rem', textTransform: 'uppercase' }}>Customer Details</h3>
-                     <div className="admin-card" style={{ padding: '1rem', background: 'rgba(255,255,255,0.02)' }}>
+                     <div className="admin-card" style={{ padding: '1rem' }}>
                         <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '0.75rem' }}>
                            <User size={16} color="var(--primary)" />
-                           <span style={{ color: '#fff', fontSize: '0.9rem' }}>{selectedOrder.customer_name}</span>
+                           <span style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9rem' }}>{selectedOrder.customer_name}</span>
                         </div>
                         <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '0.75rem' }}>
                            <Mail size={16} color="var(--primary)" />
@@ -347,53 +347,80 @@ export default function AdminOrders() {
                         </div>
                         <div style={{ display: 'flex', gap: '0.75rem' }}>
                            <CreditCard size={16} color="var(--primary)" />
-                           <span style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>{selectedOrder.payment_method}</span>
+                           <span style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
+                             {selectedOrder.payment_method}
+                             {selectedOrder.shipping_details?.cryptoDiscountApplied ? ' (10% Crypto Discount)' : ''}
+                           </span>
                         </div>
                      </div>
                   </div>
 
-                  {/* Shipping Address */}
+                  {/* Shipping Address (REAL data from Neon) */}
                   <div>
                      <h3 style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.75rem', textTransform: 'uppercase' }}>Shipping To</h3>
-                     <div className="admin-card" style={{ padding: '1rem', background: 'rgba(255,255,255,0.02)', fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                     <div className="admin-card" style={{ padding: '1rem', fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
                         <MapPin size={16} color="var(--primary)" style={{ marginBottom: '0.5rem' }} />
-                        <div>123 Luxury Lane, Suite 400</div>
-                        <div>Beverly Hills, CA 90210</div>
-                        <div>United States</div>
-                        <div style={{ marginTop: '0.5rem', color: 'var(--text-muted)' }}><Phone size={12} /> +1 (555) 000-0000</div>
+                        <div>{selectedOrder.shipping_details?.address || selectedOrder.shipping_details?.street || 'No street address'}</div>
+                        <div>
+                          {[selectedOrder.shipping_details?.city, selectedOrder.shipping_details?.state, selectedOrder.shipping_details?.zip || selectedOrder.shipping_details?.postalCode].filter(Boolean).join(', ') || '—'}
+                        </div>
+                        <div>{selectedOrder.shipping_details?.country || 'United States'}</div>
+                        {selectedOrder.shipping_details?.phone && (
+                          <div style={{ marginTop: '0.45rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                            <Phone size={12} /> {selectedOrder.shipping_details.phone}
+                          </div>
+                        )}
                      </div>
                   </div>
                </div>
 
-               {/* Item Breakdown */}
+               {/* Item Breakdown (REAL items from Neon) */}
                <div style={{ marginBottom: '2rem' }}>
-                  <h3 style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1rem', textTransform: 'uppercase' }}>Order Items</h3>
+                  <h3 style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1rem', textTransform: 'uppercase' }}>
+                    Order Items ({Array.isArray(selectedOrder.items) ? selectedOrder.items.length : 0})
+                  </h3>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                     {[1, 2].map(i => (
-                        <div key={i} style={{ display: 'flex', gap: '1rem', alignItems: 'center', padding: '0.75rem', background: 'rgba(255,255,255,0.02)', borderRadius: '10px' }}>
-                           <div style={{ width: '50px', height: '50px', borderRadius: '6px', background: 'rgba(255,255,255,0.05)', border: '1px solid var(--glass-border)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                              <ShoppingBag size={20} color="var(--primary)" opacity={0.5} />
+                     {(Array.isArray(selectedOrder.items) && selectedOrder.items.length > 0) ? (
+                       selectedOrder.items.map((item, idx) => {
+                         const qty = Number(item.qty || item.quantity || 1);
+                         const price = Number(item.price || 0);
+                         return (
+                           <div key={item.id || idx} className="admin-card" style={{ display: 'flex', gap: '1rem', alignItems: 'center', padding: '0.75rem' }}>
+                             <div style={{ width: '50px', height: '50px', borderRadius: '6px', overflow: 'hidden', background: 'var(--bg-surface)', border: '1px solid var(--glass-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                               {item.images?.[0] || item.image ? (
+                                 <img src={item.images?.[0] || item.image} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                               ) : (
+                                 <ShoppingBag size={20} color="var(--primary)" opacity={0.5} />
+                               )}
+                             </div>
+                             <div style={{ flex: 1 }}>
+                               <div style={{ color: 'var(--text-primary)', fontSize: '0.9rem', fontWeight: 600 }}>{item.name || 'Product'}</div>
+                               <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Quantity: {qty} &middot; Unit: ${price.toFixed(2)}</div>
+                             </div>
+                             <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>${(price * qty).toFixed(2)}</div>
                            </div>
-                           <div style={{ flex: 1 }}>
-                              <div style={{ color: '#fff', fontSize: '0.9rem', fontWeight: 600 }}>Whole Melts Live Resin - {i === 1 ? 'Blue Dream' : 'Gelato 41'}</div>
-                              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Quantity: 1</div>
-                           </div>
-                           <div style={{ fontWeight: 600, color: '#fff' }}>$35.00</div>
-                        </div>
-                     ))}
+                         );
+                       })
+                     ) : (
+                       <div style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>No items recorded for this order.</div>
+                     )}
                   </div>
                </div>
 
                {/* Totals */}
-               <div className="admin-card" style={{ padding: '1.25rem', background: 'var(--primary-glow)', border: '1px solid var(--primary)' }}>
+               <div className="admin-card" style={{ padding: '1.25rem', background: 'var(--bg-surface)', border: '1px solid var(--primary)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', fontSize: '0.9rem' }}>
-                     <span style={{ color: 'rgba(0,0,0,0.6)', fontWeight: 600 }}>Subtotal</span>
-                     <span style={{ color: '#000', fontWeight: 700 }}>$70.00</span>
+                     <span style={{ color: 'var(--text-secondary)', fontWeight: 600 }}>Items Subtotal</span>
+                     <span style={{ color: 'var(--text-primary)', fontWeight: 700 }}>
+                       ${(Array.isArray(selectedOrder.items) ? selectedOrder.items.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || it.quantity || 1), 0) : Number(selectedOrder.total || 0)).toFixed(2)}
+                     </span>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.75rem', fontSize: '0.9rem' }}>
-                     <span style={{ color: 'rgba(0,0,0,0.6)', fontWeight: 600 }}>Shipping</span>
-                     <span style={{ color: '#000', fontWeight: 700 }}>$15.00</span>
-                  </div>
+                  {selectedOrder.shipping_details?.cryptoDiscountApplied && (
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', fontSize: '0.9rem', color: 'var(--accent)', fontWeight: 700 }}>
+                      <span>Crypto Discount (10%)</span>
+                      <span>Applied</span>
+                    </div>
+                  )}
                   <div style={{ borderTop: '1px solid rgba(0,0,0,0.1)', paddingTop: '0.75rem', display: 'flex', justifyContent: 'space-between' }}>
                      <span style={{ color: '#000', fontSize: '1.1rem', fontWeight: 800 }}>Order Total</span>
                      <span style={{ color: '#000', fontSize: '1.1rem', fontWeight: 800 }}>${Number(selectedOrder.total).toFixed(2)}</span>
