@@ -21,9 +21,9 @@ export default function LabHubPage() {
 
   return (
     <div className="lab-hub-page">
-      <SEO 
-        title="Official Lab Reports & COA Hub | Whole Melt Extracts"
-        description="Verify your Whole Melt Extracts batch. Access real-time lab reports, COAs, and purity tests. Solventless concentrates with 100% transparency and safety."
+      <SEO
+        title="Verify Whole Melt Extracts | Real or Fake Check & Lab Reports (COA)"
+        description="Check if your Whole Melt Extracts 2G disposable or cart is real or fake. Verify batch codes, access official lab reports and COAs, and confirm authenticity."
         canonical="/lab-results"
       />
 

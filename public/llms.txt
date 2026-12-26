@@ -27,3 +27,11 @@
 - [Product Feed (JSON)](https://wholemeltcarts.us/feed/products.json)
 - [Product Feed (XML)](https://wholemeltcarts.us/feed/products.xml)
 - [Product Feed (CSV)](https://wholemeltcarts.us/feed/products.csv)
+
+## Product Lines & Key Topics
+
+- **Whole Melt Carts & 2G Disposables:** Authentic Whole Melt 2G disposable vapes, carts, and pen formats.
+- **Dual Chamber Vaporizers:** Dual-flavor 2G dual chamber disposables with flavor-switching functionality.
+- **Editions:** V5, V6, V7, Phase 5, and limited edition drops (Candy Shop, Passport, Havana).
+- **Live Resin & Wax Jars:** Live resin badder, sugar wax, and concentrate jars.
+- **Authenticity Verification:** Verify whether Whole Melt Extracts carts and 2G disposables are real or fake via the Lab Hub (`/lab-results`).

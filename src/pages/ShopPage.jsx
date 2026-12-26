@@ -110,8 +110,8 @@ export default function ShopPage() {
   return (
     <>
       <SEO
-        title={activeCategory !== 'all' ? `Shop ${activeCategory.replace('-', ' ')} | Whole Melt Extracts` : 'Shop Whole Melt Extracts | Official Store for Carts & Disposables'}
-        description="Browse the complete catalog of official Whole Melt Extracts. Shop premium disposables, live resin carts, badder, and solventless concentrates. Fast shipping."
+        title={activeCategory !== 'all' ? `Whole Melt ${activeCategory.replace('-', ' ')} | Whole Melt Extracts Official` : 'Shop Whole Melt Carts, 2G Disposables, Dual Chamber & Live Resin Wax Jars'}
+        description="Browse all 95 authentic Whole Melt Extracts products: Whole Melt carts, 2G disposables, dual chamber vapes, V6/V7 editions, live resin, and wax jars. Fast discreet US shipping."
         canonical="/shop"
       />
 

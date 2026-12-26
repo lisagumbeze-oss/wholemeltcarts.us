@@ -110,18 +110,23 @@ export default function HomePage() {
   return (
     <>
       <SEO
-        title="Whole Melt Extracts Official | Premium 2G Disposables"
-        description="Shop authentic Whole Melt Extracts. Discover premium 2G disposables, live resin, carts, and solventless concentrates. Lab-tested, pure, and potent."
+        title="Whole Melt Extracts Official | Whole Melt Carts, 2G Disposables & Dual Chamber"
+        description="Official Whole Melt Extracts website. Shop authentic Whole Melt carts, 2G disposables, dual chamber vapes, V6/V7 editions, and live resin wax jars with lab verification."
         schema={{
           "@context": "https://schema.org",
           "@type": "WebSite",
           "name": "Whole Melt Extracts Official",
           "url": "https://wholemeltcarts.us",
-          "description": "Premium solventless cannabis concentrates and disposable vapes.",
+          "description": "Official store for authentic Whole Melt Extracts carts, 2G disposables, dual chamber vaporizers, live resin, and wax jars.",
           "publisher": {
             "@type": "Organization",
             "name": "Whole Melt Extracts",
-            "logo": "https://wholemeltcarts.us/images/brand/hero-banner.png"
+            "logo": "https://wholemeltcarts.us/images/brand/hero-banner.png",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "sales@wholemeltcarts.us",
+              "contactType": "customer support"
+            }
           }
         }}
       />

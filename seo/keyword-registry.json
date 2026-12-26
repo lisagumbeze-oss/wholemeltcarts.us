@@ -1,0 +1,124 @@
+{
+  "source": "whole melt extracts keyword research export (802 rows)",
+  "updatedAt": "2026-12-26",
+  "clusters": [
+    {
+      "name": "Brand Core & Official Website",
+      "targetUrl": "/",
+      "totalSampledVolume": 48940,
+      "primaryKeywords": [
+        { "keyword": "whole melts", "volume": 18100, "kd": 15, "intent": "Informational" },
+        { "keyword": "whole melt extracts", "volume": 9900, "kd": 14, "intent": "Informational" },
+        { "keyword": "whole melt", "volume": 8100, "kd": 10, "intent": "Informational" },
+        { "keyword": "wholemelts", "volume": 8100, "kd": 18, "intent": "Commercial" },
+        { "keyword": "whole melts official website", "volume": 140, "kd": 32, "intent": "Informational" }
+      ]
+    },
+    {
+      "name": "Carts & 2G Disposables",
+      "targetUrl": "/shop",
+      "totalSampledVolume": 14190,
+      "primaryKeywords": [
+        { "keyword": "whole melt carts", "volume": 2900, "kd": 4, "intent": "Informational" },
+        { "keyword": "whole melts carts", "volume": 2900, "kd": 12, "intent": "Commercial" },
+        { "keyword": "whole melt cart", "volume": 1600, "kd": 16, "intent": "Informational" },
+        { "keyword": "whole melt disposable", "volume": 1000, "kd": 18, "intent": "Informational" },
+        { "keyword": "whole melts 2g", "volume": 1000, "kd": 17, "intent": "Informational" },
+        { "keyword": "whole melts cart", "volume": 1000, "kd": 3, "intent": "Informational" },
+        { "keyword": "whole melts dispo", "volume": 720, "kd": 6, "intent": "Informational" },
+        { "keyword": "whole melts 2g disposable", "volume": 480, "kd": 8, "intent": "Informational" }
+      ]
+    },
+    {
+      "name": "Dual Chamber (Ultra-Low KD Goldmine)",
+      "targetUrl": "/shop?category=disposables",
+      "totalSampledVolume": 5260,
+      "primaryKeywords": [
+        { "keyword": "whole melt dual chamber", "volume": 1900, "kd": 6, "intent": "Informational" },
+        { "keyword": "whole melts dual chamber", "volume": 1300, "kd": 5, "intent": "Commercial" },
+        { "keyword": "dual chamber whole melt", "volume": 720, "kd": 0, "intent": "Commercial" },
+        { "keyword": "wholemelt dual chamber", "volume": 720, "kd": 3, "intent": "Informational" },
+        { "keyword": "whole melts dual chamber flavors", "volume": 320, "kd": 0, "intent": "Informational" },
+        { "keyword": "whole melt dual chamber how to use", "volume": 210, "kd": 0, "intent": "Informational" }
+      ]
+    },
+    {
+      "name": "Editions: V7, V6 & Phase 5",
+      "targetUrl": "/shop?category=disposables",
+      "totalSampledVolume": 4850,
+      "primaryKeywords": [
+        { "keyword": "whole melt v7", "volume": 1300, "kd": 8, "intent": "Informational" },
+        { "keyword": "whole melt v6", "volume": 1000, "kd": 0, "intent": "Informational" },
+        { "keyword": "whole melt phase 5", "volume": 880, "kd": 25, "intent": "Informational" },
+        { "keyword": "whole melts v6", "volume": 720, "kd": 0, "intent": "Informational" },
+        { "keyword": "whole melts phase 5", "volume": 590, "kd": 0, "intent": "Informational" },
+        { "keyword": "whole melts v7", "volume": 480, "kd": 0, "intent": "Commercial" }
+      ]
+    },
+    {
+      "name": "Authenticity & Real vs Fake Verification",
+      "targetUrl": "/lab-results",
+      "totalSampledVolume": 1570,
+      "primaryKeywords": [
+        { "keyword": "whole melt extracts real or fake", "volume": 590, "kd": 24, "intent": "Informational" },
+        { "keyword": "whole melt extracts 2g disposable real or fake", "volume": 390, "kd": 18, "intent": "Informational" },
+        { "keyword": "are whole melts real", "volume": 210, "kd": 10, "intent": "Informational" },
+        { "keyword": "is whole melt extracts legit", "volume": 170, "kd": 17, "intent": "Informational" },
+        { "keyword": "whole melts verify", "volume": 140, "kd": 10, "intent": "Informational" }
+      ]
+    },
+    {
+      "name": "Wax, Badder & Live Resin",
+      "targetUrl": "/shop?category=live-resin",
+      "totalSampledVolume": 1850,
+      "primaryKeywords": [
+        { "keyword": "whole melts wax", "volume": 720, "kd": 16, "intent": "Informational" },
+        { "keyword": "live diamond vaporizer", "volume": 480, "kd": 4, "intent": "Informational" },
+        { "keyword": "whole melt wax", "volume": 390, "kd": 24, "intent": "Informational" },
+        { "keyword": "whole melt wax jars", "volume": 140, "kd": 4, "intent": "Commercial" }
+      ]
+    },
+    {
+      "name": "How-To & Usage Guides (Blog Queue)",
+      "targetUrl": "/blog",
+      "totalSampledVolume": 650,
+      "primaryKeywords": [
+        { "keyword": "how to turn on whole melts disposable", "volume": 170, "kd": 13, "intent": "Informational" },
+        { "keyword": "how to turn on a whole melt cart", "volume": 110, "kd": 10, "intent": "Informational" },
+        { "keyword": "how to preheat whole melt", "volume": 90, "kd": 22, "intent": "Informational" },
+        { "keyword": "how to switch flavors on whole melt dual chamber", "volume": 70, "kd": 0, "intent": "Informational" },
+        { "keyword": "whole melt extracts instructions", "volume": 40, "kd": 20, "intent": "Informational" }
+      ]
+    }
+  ],
+  "recommendedNewContentBriefs": [
+    {
+      "slug": "whole-melt-dual-chamber-guide",
+      "title": "Whole Melt Dual Chamber 2G Guide: Flavors, How to Switch & Preheat",
+      "targetKeywords": ["whole melt dual chamber", "whole melts dual chamber flavors", "how to switch flavors on whole melt dual chamber"],
+      "intent": "Informational + Commercial",
+      "schema": "Article + FAQPage"
+    },
+    {
+      "slug": "whole-melt-v6-vs-v7-vs-phase-5",
+      "title": "Whole Melt V6 vs V7 vs Phase 5: What's Different?",
+      "targetKeywords": ["whole melt v7", "whole melt v6", "whole melt phase 5"],
+      "intent": "Informational + Commercial",
+      "schema": "Article + FAQPage"
+    },
+    {
+      "slug": "whole-melt-extracts-real-or-fake",
+      "title": "How to Tell If Whole Melt Extracts Are Real or Fake (2026 Verification Guide)",
+      "targetKeywords": ["whole melt extracts real or fake", "whole melts verify", "are whole melts real"],
+      "intent": "Informational (high trust)",
+      "schema": "Article + FAQPage"
+    },
+    {
+      "slug": "how-to-turn-on-whole-melt-disposable",
+      "title": "How to Turn On, Charge & Preheat a Whole Melt Disposable (Step-by-Step)",
+      "targetKeywords": ["how to turn on whole melts disposable", "how to preheat whole melt", "whole melt extracts instructions"],
+      "intent": "Informational",
+      "schema": "Article + FAQPage"
+    }
+  ]
+}
