@@ -46,7 +46,7 @@ export function ensureSmartsuppOnStorefront() {
   
   // Natively tell Smartsupp API to elevate the widget on mobile so it clears the bottom nav (64px + 24px)
   const isMobile = window.innerWidth <= 768;
-  window._smartsupp.offsetY = isMobile ? 88 : 20;
+  window._smartsupp.offsetY = isMobile ? 92 : 20;
 
   const existingLoader = document.querySelector(`script[${SCRIPT_ATTR}]`);
   if (existingLoader) {

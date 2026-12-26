@@ -370,3 +370,39 @@ main>.hero-video {
     max-width: none !important;
   }
 }
+
+/* ═══ 10. Floating Action Alignment (WhatsApp + Back-to-Top left, Smartsupp right) ═══ */
+.whatsapp-fab {
+  bottom: 5.75rem !important;
+  left: var(--fab-offset, 24px) !important;
+  right: auto !important;
+}
+
+.back-to-top {
+  bottom: 5.75rem !important;
+  left: calc(var(--fab-offset, 24px) + 64px) !important;
+  right: auto !important;
+  width: 54px !important;
+  height: 54px !important;
+}
+
+@media (max-width: 768px) {
+  .whatsapp-fab {
+    bottom: 5.75rem !important;
+    left: 16px !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .back-to-top {
+    bottom: 5.75rem !important;
+    left: 72px !important;
+    right: auto !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+  body:not(.admin-route) #smartsupp-widget-container,
+  body:not(.admin-route) [id^="smartsupp-widget"] {
+    bottom: 5.75rem !important;
+    right: 12px !important;
+  }
+}
