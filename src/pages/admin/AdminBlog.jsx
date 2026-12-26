@@ -9,6 +9,7 @@ import { db } from '../../lib/db';
 import { useToast } from '../../context/ToastContext';
 import AdminModal from '../../components/admin/AdminModal';
 import { blogPosts as fallbackPosts } from '../../data/blogs';
+import contentCalendar from '../../../seo/content-calendar.json';
 
 export default function AdminBlog() {
   const { addToast } = useToast();
@@ -18,6 +19,7 @@ export default function AdminBlog() {
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
+  const [activeView, setActiveView] = useState('published'); // 'published' | 'scheduled'
 
   // Sidebar/Editor States
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -58,12 +60,26 @@ export default function AdminBlog() {
 
   // Filtering Logic
   const filteredPosts = useMemo(() => {
-    return posts.filter(post => {
-      const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesStatus = statusFilter === 'all' || post.status === statusFilter;
-      return matchesSearch && matchesStatus;
-    });
+    return [...posts]
+      .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0) || Number(b.id || 0) - Number(a.id || 0))
+      .filter(post => {
+        const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase());
+        const matchesStatus = statusFilter === 'all' || (post.status || 'published') === statusFilter;
+        return matchesSearch && matchesStatus;
+      });
   }, [posts, searchQuery, statusFilter]);
+
+  const scheduledTopics = useMemo(() => {
+    const topics = contentCalendar?.topics || [];
+    if (!searchQuery.trim()) return topics;
+    const q = searchQuery.toLowerCase();
+    return topics.filter(
+      t =>
+        t.workingTitle.toLowerCase().includes(q) ||
+        t.keyword.toLowerCase().includes(q) ||
+        t.contentType.toLowerCase().includes(q)
+    );
+  }, [searchQuery]);
 
   // Handlers
   const handleOpenDrawer = (post = null) => {
@@ -157,47 +173,127 @@ export default function AdminBlog() {
   return (
     <div className="admin-blog-container">
       {/* ═══ Header & Actions ═══ */}
-      <div className="admin-header" style={{ border: 'none', marginBottom: '1.5rem' }}>
+      <div className="admin-header" style={{ border: 'none', marginBottom: '1rem' }}>
         <div>
-          <div style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Editorial Content</div>
-          <h1 className="admin-title" style={{ fontSize: '1.5rem', marginTop: '0.25rem' }}>Daily Info & Blog Posts</h1>
+          <div style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Editorial Content &amp; Auto-Blog Engine</div>
+          <h1 className="admin-title" style={{ fontSize: '1.5rem', marginTop: '0.25rem' }}>Daily Info &amp; Blog Posts</h1>
         </div>
         <button onClick={() => handleOpenDrawer()} className="btn btn-primary" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
           <Plus size={18} /> New Article
         </button>
       </div>
 
+      {/* ═══ View Tabs: Published vs Auto-Scheduled 12-Week Calendar ═══ */}
+      <div className="admin-tabs" style={{ marginBottom: '1.25rem' }}>
+        <button
+          type="button"
+          className={`admin-tab-btn${activeView === 'published' ? ' active' : ''}`}
+          onClick={() => setActiveView('published')}
+          style={{
+            border: 'none',
+            borderBottom: activeView === 'published' ? '2px solid var(--primary)' : '2px solid transparent',
+            color: activeView === 'published' ? 'var(--primary)' : 'var(--text-secondary)',
+            fontWeight: 700,
+            cursor: 'pointer',
+          }}
+        >
+          Published Articles ({posts.length})
+        </button>
+        <button
+          type="button"
+          className={`admin-tab-btn${activeView === 'scheduled' ? ' active' : ''}`}
+          onClick={() => setActiveView('scheduled')}
+          style={{
+            border: 'none',
+            borderBottom: activeView === 'scheduled' ? '2px solid var(--primary)' : '2px solid transparent',
+            color: activeView === 'scheduled' ? 'var(--primary)' : 'var(--text-secondary)',
+            fontWeight: 700,
+            cursor: 'pointer',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+          }}
+        >
+          <Calendar size={15} /> Auto-Scheduled Calendar ({contentCalendar?.topics?.length || 0})
+        </button>
+      </div>
+
       {/* ═══ Filters ═══ */}
-      <div className="admin-card" style={{ marginBottom: '1.5rem', padding: '1rem', background: 'rgba(255,255,255,0.01)' }}>
+      <div className="admin-card" style={{ marginBottom: '1.5rem', padding: '1rem' }}>
         <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
           <div className="search-box" style={{ flex: 1, position: 'relative' }}>
             <Search size={18} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
             <input 
               type="text" 
-              placeholder="Search posts by title..." 
+              placeholder={activeView === 'scheduled' ? 'Search scheduled topics or keywords...' : 'Search posts by title...'} 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="admin-input" 
+              className="form-input" 
               style={{ width: '100%', paddingLeft: '3rem' }}
             />
           </div>
-          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-            <Filter size={16} color="var(--primary)" />
-            <select 
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="admin-input" 
-              style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', fontWeight: 600 }}
-            >
-              <option value="all">All Status</option>
-              <option value="published">Published</option>
-              <option value="draft">Drafts</option>
-            </select>
-          </div>
+          {activeView === 'published' && (
+            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+              <Filter size={16} color="var(--primary)" />
+              <select 
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="form-select" 
+                style={{ fontWeight: 600 }}
+              >
+                <option value="all">All Status</option>
+                <option value="published">Published</option>
+                <option value="draft">Drafts</option>
+              </select>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* ═══ Blog List Table ═══ */}
+      {/* ═══ Auto-Scheduled 12-Week Calendar View ═══ */}
+      {activeView === 'scheduled' ? (
+        <div className="admin-card" style={{ overflowX: 'auto' }}>
+          <div style={{ marginBottom: '1rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+            Cadence: <strong>{contentCalendar?.postsPerWeek || 3} posts/week</strong> (Mon, Wed, Fri) &middot; Total planned: <strong>{scheduledTopics.length}</strong> topics over {contentCalendar?.totalWeeks || 12} weeks.
+          </div>
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>Week / Date</th>
+                <th>Working Title</th>
+                <th>Keyword</th>
+                <th>Type</th>
+                <th>Target Page</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {scheduledTopics.map(topic => (
+                <tr key={topic.id} className="admin-table-row">
+                  <td>
+                    <div style={{ fontWeight: 700, color: 'var(--primary)' }}>Week {topic.week}</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{topic.publishAt}</div>
+                  </td>
+                  <td style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{topic.workingTitle}</td>
+                  <td>
+                    <span style={{ fontSize: '0.8rem', padding: '0.2rem 0.55rem', borderRadius: '999px', background: 'var(--bg-surface)', color: 'var(--text-secondary)' }}>
+                      {topic.keyword}
+                    </span>
+                  </td>
+                  <td style={{ fontSize: '0.82rem', textTransform: 'capitalize', color: 'var(--text-secondary)' }}>{topic.contentType}</td>
+                  <td style={{ fontSize: '0.8rem', color: 'var(--primary)', fontFamily: 'monospace' }}>{topic.targetPage}</td>
+                  <td>
+                    <span className={`status-badge ${topic.status === 'published' ? 'paid' : 'pending'}`}>
+                      {topic.status}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+      /* ═══ Blog List Table ═══ */
       <div className="admin-card">
         <table className="admin-table">
           <thead>
@@ -214,19 +310,19 @@ export default function AdminBlog() {
               <tr key={post.id} className="admin-table-row">
                 <td>
                   <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                    <div style={{ width: '48px', height: '48px', borderRadius: '8px', overflow: 'hidden', background: 'rgba(255,255,255,0.05)', flexShrink: 0 }}>
+                    <div style={{ width: '48px', height: '48px', borderRadius: '8px', overflow: 'hidden', background: 'var(--bg-surface)', flexShrink: 0 }}>
                        <img 
-                        src={post.image || 'https://images.unsplash.com/photo-1512314889357-e157c22f938d?auto=format&fit=crop&w=100&q=80'} 
+                        src={post.image || '/images/products/authentic-nerds-live-resin.jpeg'} 
                         alt="" 
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                         onError={(e) => {
                           e.target.onerror = null;
-                          e.target.src = 'https://images.unsplash.com/photo-1512314889357-e157c22f938d?auto=format&fit=crop&w=100&q=80';
+                          e.target.src = '/images/products/authentic-nerds-live-resin.jpeg';
                         }}
                        />
                     </div>
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontWeight: 600, color: '#fff', fontSize: '0.95rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{post.title}</div>
+                      <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.95rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{post.title}</div>
                       <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>/{post.slug}</div>
                     </div>
                   </div>
@@ -266,6 +362,7 @@ export default function AdminBlog() {
           </tbody>
         </table>
       </div>
+      )}
 
       {/* ═══ Edit Sidebar Drawer ═══ */}
       {isDrawerOpen && (
