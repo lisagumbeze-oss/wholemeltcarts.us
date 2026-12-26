@@ -1,0 +1,29 @@
+# Whole Melt Extracts Official
+
+> Official storefront for Whole Melt Extracts — lab-tested 2G disposables, live resin, carts, and solventless concentrates shipped across the United States.
+
+- Website: https://wholemeltcarts.us/
+- Official Email: sales@wholemeltcarts.us
+- Catalog Size: 95 products (disposables, live resin, carts, fusion, wholesale master cases)
+- Currency: USD
+
+## Key Pages
+
+- [Home](https://wholemeltcarts.us/): Official storefront overview and featured drops.
+- [Shop](https://wholemeltcarts.us/shop): Full catalog of 95 Whole Melt Extracts products with category and price filters.
+- [Wholesale & Bulk Orders](https://wholemeltcarts.us/wholesale): Public mix-and-match bulk pricing from 6+ units (10% off) up to 100+ units (30% off) with downloadable Proforma Invoices before checkout.
+- [Seasonal Deals](https://wholemeltcarts.us/deals): Current seasonal promotions and free shipping thresholds.
+- [Strain Library](https://wholemeltcarts.us/strains): Strain profiles and characteristics.
+- [Lab Hub](https://wholemeltcarts.us/lab-results): Lab verification and authenticity hub.
+- [About](https://wholemeltcarts.us/about): Brand background and standards.
+- [Blog](https://wholemeltcarts.us/blog): Product guides and concentrate education.
+- [FAQs](https://wholemeltcarts.us/faq): Shipping, payment, and product FAQs.
+- [Contact](https://wholemeltcarts.us/contact): Support channels and inquiry form.
+- [Shipping Policy](https://wholemeltcarts.us/shipping): Discreet packaging and delivery information.
+
+## Machine-Readable Feeds
+
+- [XML Sitemap](https://wholemeltcarts.us/sitemap.xml)
+- [Product Feed (JSON)](https://wholemeltcarts.us/feed/products.json)
+- [Product Feed (XML)](https://wholemeltcarts.us/feed/products.xml)
+- [Product Feed (CSV)](https://wholemeltcarts.us/feed/products.csv)

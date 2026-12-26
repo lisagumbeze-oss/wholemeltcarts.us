@@ -2,582 +2,740 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://wholemeltcarts.us</loc>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/shop</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://wholemeltcarts.us/wholesale</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://wholemeltcarts.us/deals</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wholemeltcarts.us/cart</loc>
+    <loc>https://wholemeltcarts.us/strains</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://wholemeltcarts.us/checkout</loc>
+    <loc>https://wholemeltcarts.us/lab-results</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wholemeltcarts.us/about</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wholemeltcarts.us/blog</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/faq</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://wholemeltcarts.us/blog</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/contact</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wholemeltcarts.us/about</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://wholemeltcarts.us/shipping</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/privacy</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://wholemeltcarts.us/terms</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://wholemeltcarts.us/product/authentic-nerds-live-resin</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wholemeltcarts.us/product/authentic-nerds-live-resin</loc>
+    <loc>https://wholemeltcarts.us/product/badder-garlic-cocktail-2</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wholemeltcarts.us/product/badder-garlic-cocktail</loc>
+    <loc>https://wholemeltcarts.us/product/badder-garlic-cookies-3</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wholemeltcarts.us/product/badder-garlic-cookies</loc>
+    <loc>https://wholemeltcarts.us/product/badder-garlic-juice-4</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://wholemeltcarts.us/product/badder-garlic-juice</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/badder-fatso</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/badder-grape-and-cream-live-resin</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/badder-lemon-royale-live-rosin</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/badder-papaya-live-rosin</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/blue-nerdz-hash-rosin</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/buy-whole-melt-extracts-candy-fumez-2g-epic-standout-flavor-premium-extracts</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/cherrynana-whole-melt</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/disposables-v6</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/dual-chamber-blackberry-fire</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/dual-chamber-devil-fruit</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/dual-chamber-watermelon-sour-flavor</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/fusion-grape-ape</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/fusion-x-whole-melt-extracts-disposable</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/huckleberry-cookies-whole-melt</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/new-whole-melt-phase-4-mixed-varieties</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/peanut-butter-breath-live-resin</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/pink-zugar-whole-melt-available</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/slurricane-cake-live-resin</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/v5-whole-melts-pop-rocks</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/v6-acai-tangie</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/v6-bubblegum-gelato</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/v6-jet-fuel-gelato</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/v6-pineapple-pop</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/v6-sour-apple-suckle</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-5050s-resin</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-5050s-resin-box-frozen-grapes-x-octane-99</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-5050s-resin-box-mimosa-mints-x-sunset-zerbet</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-bugatti-og</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-cherry-belts</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-disposables</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-dual-chamber-phase-3-disposable-50-pack-variety-box</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-exotic-edition</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extract-liquid-diamond-disposable</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-buy-girl-scout-cookie</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-carbon-fiber</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-gelonade</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-grape-jolly-rancher</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-grape-pie</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-jealousy</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-runtz</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-summers-eve</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-watermelon-starburst</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-honey-buns-live-resin-sugar</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-apple-fritter-1-ounce</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-badder</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-bluemosa</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wholemeltcarts.us/product/whole-melt-extracts-carts-wholesale-52</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-carts-wholesale</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://wholemeltcarts.us/product/whole-melt-extracts-carts-wholesale-1</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-cookies</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-gelato</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-gelato-41</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-georgia-pie</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-grape-fuel-1-ounce</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-hash-rosin-baller</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-lemon-head-1-ounce</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-now-n-laters</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-oreoz</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-purple-slushie-1-ounce</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-the-candy-shop-2g-disposable</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-tropical</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wholemeltcarts.us/product/whole-melt-extracts-v5-disposable-vape-cart-66</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-v5-disposable-vape-cart</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://wholemeltcarts.us/product/whole-melt-extracts-v5-disposable-vape-cart-1</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-extracts-wholesale</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-orange-petrol</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-phase-three-dual-chamber-2g-disposable</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-rosin-rainbelts</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-shatter</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-shatter-grand-daddy-purple-shatter</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-skittlez</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-starburst-og</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-sugar-diamonds</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-v5-disposables</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melt-winter-edition</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melts-50-packs</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melts-candy-chrome</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melts-candy-edition</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melts-extracts-candy-flavors</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melts-extracts-disposable</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melts-extracts-v7-dual-chamber</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melts-frozen-lemonade</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melts-havana-edition</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melts-hawaiian-dew</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melts-now-and-laters</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melts-oasis-edition</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melts-rainbow-berries</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melts-sprinklez-edition</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melts-wax-passport-edition</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/whole-melts-zayaya</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/wholemelt-blue-day-dream-hydrid</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/product/wholemelt-sugar-wax-candy-edition</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/blog/global-e-commerce-hub-launch-setting-a-new-standard-for-authenticity-in-the-premium-cannabis-concentrate-market</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/blog/authenticity-matters</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/blog/whole-melts-flavors</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/blog/whole-melts-carts-the-ultimate-buyers-guide-2025</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/blog/whole-melts-wax</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/blog/whole-melts-flavors-ranked-top-picks-in-2025</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/blog/how-to-spot-fake-whole-melts-buyers-guide-2025</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/blog/whole-melts-product-review-and-buyers-guide-2025-update</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/blog/whole-melt-fusion-review</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/blog/the-future-of-cannabis-wholemelts-extracts-3-most-important-roles</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/blog/whole-melt-disposable-review-is-it-worth-it</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wholemeltcarts.us/blog/are-whole-melt-carts-good</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wholemeltcarts.us/blog/whole-melts-live-resin-vs-hash-rosin-the-connoisseurs-guide</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wholemeltcarts.us/blog/whole-melt-wholesale-mastering-master-cases-for-bulk-distribution</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wholemeltcarts.us/blog/whole-melt-v6-review-hardware-deep-dive</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
