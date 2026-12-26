@@ -38,7 +38,15 @@ export default function BlogPage() {
               <Link key={post.id} to={`/blog/${post.slug}`} className="blog-card-link animate-reveal" style={{ animationDelay: `${idx * 0.1}s` }}>
                 <div className="blog-card-link__media">
                   {post.image ? (
-                    <img src={post.image} alt={post.title} loading="lazy" />
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = '/images/products/authentic-nerds-live-resin.jpeg';
+                      }}
+                    />
                   ) : (
                     <img src="/images/products/authentic-nerds-live-resin.jpeg" alt="" loading="lazy" style={{ opacity: 0.5 }} />
                   )}
