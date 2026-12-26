@@ -1,12 +1,13 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { db } from '../lib/db';
 import { products as localProducts } from '../data/products';
 import lifestyleBanner from '../assets/images/lifestyle-disposable.png';
-import { X } from 'lucide-react';
+import { X, PackageCheck } from 'lucide-react';
 import SEO from '../components/SEO';
 import ProductSkeleton from '../components/ProductSkeleton';
+import { WHOLESALE_MOQ, getTopDiscountPercent } from '../lib/wholesalePricing';
 
 export default function ShopPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -107,11 +108,11 @@ export default function ShopPage() {
 
       <div
         className="shop-hero"
-        style={{ backgroundImage: `linear-gradient(180deg, rgba(6,6,6,0.72), rgba(6,6,6,0.92)), url(${lifestyleBanner})` }}
+        style={{ backgroundImage: `linear-gradient(180deg, rgba(24,22,18,0.52), rgba(24,22,18,0.72)), url(${lifestyleBanner})`, color: '#FFFFFF' }}
       >
         <div className="container">
-          <h1 className="page-header__title">Shop</h1>
-          <p className="page-header__desc">
+          <h1 className="page-header__title" style={{ color: '#FFFFFF' }}>Shop</h1>
+          <p className="page-header__desc" style={{ color: 'rgba(255,255,255,0.88)' }}>
             Disposables, carts, and solventless concentrates — curated from the official catalog.
           </p>
         </div>
@@ -119,6 +120,31 @@ export default function ShopPage() {
 
       <section className="section" style={{ paddingTop: '2rem' }}>
         <div className="container">
+          <Link
+            to="/wholesale"
+            className="glass-card"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '1rem',
+              padding: '0.9rem 1.25rem',
+              marginBottom: '1.5rem',
+              flexWrap: 'wrap',
+              borderColor: 'rgba(154,116,34,0.28)',
+              background: 'linear-gradient(90deg, #FAF8F4 0%, #F2EFE8 100%)',
+              color: 'var(--text-primary)',
+            }}
+          >
+            <span style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.92rem', fontWeight: 600 }}>
+              <PackageCheck size={18} color="var(--primary)" aria-hidden="true" />
+              Buying in bulk? Mix &amp; match {WHOLESALE_MOQ}+ units to save up to {getTopDiscountPercent()}% per unit.
+            </span>
+            <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              See Wholesale Pricing →
+            </span>
+          </Link>
+
           <div className="shop-toolbar">
             <div className="shop-toolbar__search">
               <label className="shop-toolbar__label" htmlFor="shop-search">Search</label>
