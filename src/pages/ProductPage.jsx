@@ -7,6 +7,7 @@ import { db } from '../lib/db';
 import { products as localProducts } from '../data/products';
 import SEO from '../components/SEO';
 import WhatsAppProductIcon from '../components/WhatsAppProductIcon';
+import RelatedInternalLinks from '../components/RelatedInternalLinks';
 
 export default function ProductPage() {
   const { slug } = useParams();
@@ -236,6 +237,12 @@ export default function ProductPage() {
                 <div>2–3 day shipping</div>
                 <div>Discreet packaging</div>
               </div>
+
+              <RelatedInternalLinks
+                currentPath={`/product/${product.slug || product.id}`}
+                maxLinks={6}
+                heading="Browse Related Collections"
+              />
             </div>
           </div>
 

@@ -3,6 +3,7 @@ import { ArrowLeft, Calendar, User, Clock, ArrowRight } from 'lucide-react';
 import { blogPosts } from '../data/blogs';
 import SEO from '../components/SEO';
 import { WHATSAPP_URL } from '../lib/contact';
+import RelatedInternalLinks from '../components/RelatedInternalLinks';
 
 function estimateReadTime(html = '') {
   const words = html.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length;
@@ -205,6 +206,11 @@ export default function BlogPostPage() {
                 </a>
               </div>
             </div>
+            <RelatedInternalLinks
+              currentPath={`/blog/${post.slug}`}
+              maxLinks={6}
+              heading="Explore Official Whole Melt Extracts"
+            />
           </div>
         </div>
 

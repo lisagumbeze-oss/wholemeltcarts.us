@@ -1,0 +1,78 @@
+{
+  "mode": "provided",
+  "updatedAt": "2026-12-26T14:06:00Z",
+  "keywords": [
+    {
+      "keyword": "whole melt extracts",
+      "variants": ["whole melts", "whole melt", "whole melts official website"],
+      "priority": 1,
+      "intent": "navigational",
+      "target": "/",
+      "source": "provided",
+      "notes": "Homepage brand head terms (48,940+ combined monthly volume)."
+    },
+    {
+      "keyword": "whole melt carts",
+      "variants": ["whole melts carts", "whole melt cart", "whole melt 2g disposable"],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/shop",
+      "source": "provided",
+      "notes": "Main catalog hub (14,190+ combined monthly volume)."
+    },
+    {
+      "keyword": "whole melt dual chamber",
+      "variants": ["dual chamber whole melt", "whole melts v6", "whole melt v7"],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/shop?category=disposables",
+      "source": "provided",
+      "notes": "Ultra-low KD (0-8) disposable & dual-chamber cluster."
+    },
+    {
+      "keyword": "whole melt wax jars",
+      "variants": ["whole melts wax", "whole melt live resin", "live diamond vaporizer"],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/shop?category=live-resin",
+      "source": "provided",
+      "notes": "Concentrate and wax jars cluster (KD 4-24)."
+    },
+    {
+      "keyword": "whole melt wholesale",
+      "variants": ["whole melts bulk orders", "whole melt master cases"],
+      "priority": 2,
+      "intent": "transactional",
+      "target": "/wholesale",
+      "source": "provided",
+      "notes": "Public bulk tier pricing (6+ units, up to 30% off)."
+    },
+    {
+      "keyword": "whole melt extracts real or fake",
+      "variants": ["verify whole melts", "are whole melts real"],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/lab-results",
+      "source": "provided",
+      "notes": "High-trust verification and COA hub (KD 10-24)."
+    },
+    {
+      "keyword": "whole melt flavors",
+      "variants": ["whole melt strains", "whole melts dual chamber flavors"],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/strains",
+      "source": "provided",
+      "notes": "Strain & flavor library."
+    },
+    {
+      "keyword": "whole melt deals",
+      "variants": ["whole melts seasonal offers", "free shipping over $150"],
+      "priority": 3,
+      "intent": "transactional",
+      "target": "/deals",
+      "source": "provided",
+      "notes": "Permanent seasonal promotions hub."
+    }
+  ]
+}

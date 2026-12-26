@@ -1,0 +1,24 @@
+{
+  "updatedAt": "2026-12-26",
+  "policy": "2 to 3 reputable, non-competitor educational or standards links per editorial page; never reuse target keywords as outbound anchors.",
+  "sources": [
+    {
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "topic": "Peer-reviewed cannabinoid and terpene research",
+      "status": "vetted"
+    },
+    {
+      "domain": "www.nccih.nih.gov",
+      "url": "https://www.nccih.nih.gov/health/cannabis-marijuana-and-cannabinoids-what-you-need-to-know",
+      "topic": "NIH overview of cannabis and cannabinoids",
+      "status": "vetted"
+    },
+    {
+      "domain": "www.astm.org",
+      "url": "https://www.astm.org/",
+      "topic": "Laboratory testing and quality standards",
+      "status": "vetted"
+    }
+  ]
+}

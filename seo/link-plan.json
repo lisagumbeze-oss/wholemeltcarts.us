@@ -1,0 +1,363 @@
+{
+  "generatedAt": "2026-12-26T13:06:45.488Z",
+  "mode": "provided",
+  "totalKeywords": 8,
+  "totalPlannedLinks": 50,
+  "outboundSourcesCount": 3,
+  "validation": {
+    "selfLinks": 0,
+    "excludedTargets": 0
+  },
+  "links": [
+    {
+      "source": "/",
+      "target": "/shop",
+      "anchor": "whole melt carts",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/",
+      "target": "/shop?category=disposables",
+      "anchor": "dual chamber whole melt",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/",
+      "target": "/shop?category=live-resin",
+      "anchor": "whole melt live resin",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/",
+      "target": "/wholesale",
+      "anchor": "whole melt wholesale",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/",
+      "target": "/lab-results",
+      "anchor": "verify whole melts",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/",
+      "target": "/strains",
+      "anchor": "whole melts dual chamber flavors",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/",
+      "target": "/deals",
+      "anchor": "whole melt deals",
+      "type": "contextual_hub",
+      "priority": 3
+    },
+    {
+      "source": "/shop",
+      "target": "/",
+      "anchor": "whole melt extracts",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/shop",
+      "target": "/shop?category=disposables",
+      "anchor": "dual chamber whole melt",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/shop",
+      "target": "/shop?category=live-resin",
+      "anchor": "whole melt live resin",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/shop",
+      "target": "/wholesale",
+      "anchor": "whole melt wholesale",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/shop",
+      "target": "/lab-results",
+      "anchor": "verify whole melts",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/shop",
+      "target": "/strains",
+      "anchor": "whole melts dual chamber flavors",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/shop",
+      "target": "/deals",
+      "anchor": "whole melt deals",
+      "type": "contextual_hub",
+      "priority": 3
+    },
+    {
+      "source": "/wholesale",
+      "target": "/",
+      "anchor": "whole melt extracts",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/wholesale",
+      "target": "/shop",
+      "anchor": "whole melts carts",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/wholesale",
+      "target": "/shop?category=disposables",
+      "anchor": "whole melts v6",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/wholesale",
+      "target": "/shop?category=live-resin",
+      "anchor": "live diamond vaporizer",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/wholesale",
+      "target": "/lab-results",
+      "anchor": "verify whole melts",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/wholesale",
+      "target": "/strains",
+      "anchor": "whole melts dual chamber flavors",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/wholesale",
+      "target": "/deals",
+      "anchor": "whole melt deals",
+      "type": "contextual_hub",
+      "priority": 3
+    },
+    {
+      "source": "/deals",
+      "target": "/",
+      "anchor": "whole melt extracts",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/deals",
+      "target": "/shop",
+      "anchor": "whole melts carts",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/deals",
+      "target": "/shop?category=disposables",
+      "anchor": "whole melts v6",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/deals",
+      "target": "/shop?category=live-resin",
+      "anchor": "live diamond vaporizer",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/deals",
+      "target": "/wholesale",
+      "anchor": "whole melts bulk orders",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/deals",
+      "target": "/lab-results",
+      "anchor": "are whole melts real",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/deals",
+      "target": "/strains",
+      "anchor": "whole melt flavors",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/lab-results",
+      "target": "/",
+      "anchor": "whole melt extracts",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/lab-results",
+      "target": "/shop",
+      "anchor": "whole melts carts",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/lab-results",
+      "target": "/shop?category=disposables",
+      "anchor": "whole melts v6",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/lab-results",
+      "target": "/shop?category=live-resin",
+      "anchor": "live diamond vaporizer",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/lab-results",
+      "target": "/wholesale",
+      "anchor": "whole melts bulk orders",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/lab-results",
+      "target": "/strains",
+      "anchor": "whole melts dual chamber flavors",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/lab-results",
+      "target": "/deals",
+      "anchor": "whole melt deals",
+      "type": "contextual_hub",
+      "priority": 3
+    },
+    {
+      "source": "/strains",
+      "target": "/",
+      "anchor": "whole melt extracts",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/strains",
+      "target": "/shop",
+      "anchor": "whole melts carts",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/strains",
+      "target": "/shop?category=disposables",
+      "anchor": "whole melts v6",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/strains",
+      "target": "/shop?category=live-resin",
+      "anchor": "live diamond vaporizer",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/strains",
+      "target": "/wholesale",
+      "anchor": "whole melts bulk orders",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/strains",
+      "target": "/lab-results",
+      "anchor": "are whole melts real",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/strains",
+      "target": "/deals",
+      "anchor": "whole melt deals",
+      "type": "contextual_hub",
+      "priority": 3
+    },
+    {
+      "source": "/blog",
+      "target": "/",
+      "anchor": "whole melt extracts",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/blog",
+      "target": "/shop",
+      "anchor": "whole melts carts",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/blog",
+      "target": "/shop?category=disposables",
+      "anchor": "whole melts v6",
+      "type": "contextual_hub",
+      "priority": 1
+    },
+    {
+      "source": "/blog",
+      "target": "/shop?category=live-resin",
+      "anchor": "live diamond vaporizer",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/blog",
+      "target": "/wholesale",
+      "anchor": "whole melts bulk orders",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/blog",
+      "target": "/lab-results",
+      "anchor": "are whole melts real",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/blog",
+      "target": "/strains",
+      "anchor": "whole melt flavors",
+      "type": "contextual_hub",
+      "priority": 2
+    },
+    {
+      "source": "/blog",
+      "target": "/deals",
+      "anchor": "whole melts seasonal offers",
+      "type": "contextual_hub",
+      "priority": 3
+    }
+  ]
+}
