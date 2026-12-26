@@ -183,10 +183,11 @@ async function runApply() {
   let appliedCount = 0;
   let skippedAlreadyApplied = 0;
 
-  await query('BEGIN');
+  const client = await getPool().connect();
   try {
+    await client.query('BEGIN');
     for (const r of changed) {
-      const existing = await query(
+      const existing = await client.query(
         'SELECT id FROM public.price_adjustments WHERE product_id = $1 AND seed_id = $2 LIMIT 1',
         [r.id, config.seed]
       );
@@ -195,20 +196,22 @@ async function runApply() {
         continue;
       }
 
-      await query(
+      await client.query(
         `INSERT INTO public.price_adjustments
           (adjustment_id, product_id, original_price, percent, new_price, effective_percent, mode, seed_id)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
         [adjustmentId, r.id, r.oldPrice, r.percent, r.newPrice, r.effectivePercent, config.mode, config.seed]
       );
 
-      await query('UPDATE public.products SET price = $1 WHERE id = $2', [r.newPrice, r.id]);
+      await client.query('UPDATE public.products SET price = $1 WHERE id = $2', [r.newPrice, r.id]);
       appliedCount += 1;
     }
-    await query('COMMIT');
+    await client.query('COMMIT');
   } catch (err) {
-    await query('ROLLBACK');
+    await client.query('ROLLBACK');
     throw err;
+  } finally {
+    client.release();
   }
 
   console.log(`\nApplied ${appliedCount} price adjustments (${skippedAlreadyApplied} already applied for seed ${config.seed}).`);
@@ -227,16 +230,19 @@ async function runRollback(adjustmentId) {
   if (res.rows.length === 0) {
     throw new Error(`No adjustments found for ID: ${adjustmentId}`);
   }
-  await query('BEGIN');
+  const client = await getPool().connect();
   try {
+    await client.query('BEGIN');
     for (const row of res.rows) {
-      await query('UPDATE public.products SET price = $1 WHERE id = $2', [row.original_price, row.product_id]);
+      await client.query('UPDATE public.products SET price = $1 WHERE id = $2', [row.original_price, row.product_id]);
     }
-    await query('DELETE FROM public.price_adjustments WHERE adjustment_id = $1', [adjustmentId]);
-    await query('COMMIT');
+    await client.query('DELETE FROM public.price_adjustments WHERE adjustment_id = $1', [adjustmentId]);
+    await client.query('COMMIT');
   } catch (err) {
-    await query('ROLLBACK');
+    await client.query('ROLLBACK');
     throw err;
+  } finally {
+    client.release();
   }
   console.log(`Rolled back ${res.rows.length} product prices for adjustment ID: ${adjustmentId}`);
 }
