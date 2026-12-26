@@ -1,10 +1,17 @@
 export const BITCOIN_ADDRESS = '1CED26bTSz4JVWzrQCe3vCoxYfAwj95bFN';
 
 export const FULL_PAYMENT_THRESHOLD = 100;
+export const CRYPTO_DISCOUNT_PERCENT = 10;
 
 export const isBitcoinPayment = (paymentMethod = '') => {
   const name = paymentMethod.toLowerCase();
-  return name.includes('bitcoin') || name.includes('btc');
+  return name.includes('bitcoin') || name.includes('btc') || name.includes('crypto');
+};
+
+export const getCryptoDiscountAmount = (subtotalAfterCoupon = 0, paymentMethod = '') => {
+  if (!isBitcoinPayment(paymentMethod)) return 0;
+  const base = Math.max(0, Number(subtotalAfterCoupon) || 0);
+  return Number((base * (CRYPTO_DISCOUNT_PERCENT / 100)).toFixed(2));
 };
 
 export const requiresBitcoinOnly = (orderTotal = 0) => orderTotal < FULL_PAYMENT_THRESHOLD;

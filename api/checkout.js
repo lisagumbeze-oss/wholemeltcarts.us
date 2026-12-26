@@ -26,6 +26,13 @@ export default async function handler(req, res) {
   }
 
   try {
+    const cryptoApplied = isBitcoinPayment(paymentMethod);
+    const shippingDetailsPayload = {
+      ...(form ?? {}),
+      cryptoDiscountApplied: cryptoApplied,
+      cryptoDiscountPercent: cryptoApplied ? 10 : 0,
+    };
+
     // 1. Save order to Neon Postgres (never blocked by email failures)
     await query(
       `INSERT INTO public.orders
@@ -39,7 +46,7 @@ export default async function handler(req, res) {
         paymentMethod,
         form.email,
         JSON.stringify(cart ?? []),
-        JSON.stringify(form ?? {}),
+        JSON.stringify(shippingDetailsPayload),
       ]
     );
 

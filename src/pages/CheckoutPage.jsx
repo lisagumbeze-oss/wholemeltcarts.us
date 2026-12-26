@@ -68,9 +68,15 @@ export default function CheckoutPage() {
     }
   }
 
-  const finalTotal = Math.max(0, cartTotal - discountAmount + calculatedShipping);
-  const availablePaymentOptions = getAvailablePaymentOptions(paymentOptions, finalTotal);
-  const cryptoOnlyCheckout = requiresBitcoinOnly(finalTotal);
+  const preCryptoSubtotal = Math.max(0, cartTotal - discountAmount);
+  const preCryptoTotal = Math.max(0, preCryptoSubtotal + calculatedShipping);
+  const availablePaymentOptions = getAvailablePaymentOptions(paymentOptions, preCryptoTotal);
+  const cryptoOnlyCheckout = requiresBitcoinOnly(preCryptoTotal);
+  const isCryptoSelected = isBitcoinPayment(paymentMethod);
+  const cryptoDiscountAmount = isCryptoSelected
+    ? Number((preCryptoSubtotal * 0.10).toFixed(2))
+    : 0;
+  const finalTotal = Math.max(0, Number((preCryptoTotal - cryptoDiscountAmount).toFixed(2)));
 
   useEffect(() => {
     if (availablePaymentOptions.length === 0) return;
@@ -369,6 +375,20 @@ export default function CheckoutPage() {
 
               <div className="checkout-section">
                 <h2 className="checkout-section__title">Payment method</h2>
+                <div
+                  style={{
+                    background: 'rgba(31, 95, 74, 0.08)',
+                    border: '1px solid rgba(31, 95, 74, 0.22)',
+                    borderRadius: '8px',
+                    padding: '0.7rem 0.95rem',
+                    fontSize: '0.88rem',
+                    color: '#1F5F4A',
+                    fontWeight: 600,
+                    marginBottom: '1rem',
+                  }}
+                >
+                  Save 10% automatically when you pay with Crypto (Bitcoin).
+                </div>
                 {cryptoOnlyCheckout && (
                   <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1rem', lineHeight: 1.7 }}>
                     Orders under ${FULL_PAYMENT_THRESHOLD} are available with Bitcoin only. Choose another payment method once your total reaches ${FULL_PAYMENT_THRESHOLD} or more.
@@ -424,6 +444,12 @@ export default function CheckoutPage() {
                 <div className="order-summary__row order-summary__row--accent">
                   <span>Discount</span>
                   <span>-${discountAmount.toFixed(2)}</span>
+                </div>
+              )}
+              {isCryptoSelected && cryptoDiscountAmount > 0 && (
+                <div className="order-summary__row" style={{ color: 'var(--accent)', fontWeight: 700 }}>
+                  <span>Crypto Discount (10%)</span>
+                  <span>-${cryptoDiscountAmount.toFixed(2)}</span>
                 </div>
               )}
               <div className="order-summary__row">
