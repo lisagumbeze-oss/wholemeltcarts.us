@@ -6,7 +6,6 @@ import CartDrawer from './components/CartDrawer';
 import SocialProof from './components/SocialProof';
 import AbandonedCartReminder from './components/AbandonedCartReminder';
 import BackToTop from './components/BackToTop';
-import AIConcierge from './components/AIConcierge';
 import BottomNav from './components/BottomNav';
 import GlobalScrollObserver from './components/GlobalScrollObserver';
 import PromoBar from './components/PromoBar';
@@ -31,7 +30,6 @@ export default function App() {
       <AbandonedCartReminder />
       <BackToTop />
       <WhatsAppButton />
-      <AIConcierge />
       <main style={{ minHeight: '60vh' }}>
         <Outlet />
       </main>

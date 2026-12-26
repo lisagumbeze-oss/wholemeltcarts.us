@@ -1,5 +1,5 @@
 /** Smartsupp live chat — only active on storefront routes (not /admin). */
-const KEY = '066c33c30d5a0cddcfb7a8750f96fe6b77709e72';
+const KEY = '0bdb3fb9e0920fff6f5fa54237b5821e00ff112f';
 const SCRIPT_ATTR = 'data-wme-smartsupp-loader';
 
 let paintTimers = [];
@@ -10,10 +10,10 @@ function paintSmartsuppLauncher() {
 
   const buttons = container.querySelectorAll('button, [role="button"]');
   buttons.forEach((el) => {
-    el.style.setProperty('background', 'linear-gradient(135deg, #E8C547 0%, #D4AF37 50%, #8B7A2E 100%)', 'important');
-    el.style.setProperty('box-shadow', '0 4px 20px rgba(212, 175, 55, 0.18), 0 8px 32px rgba(0, 0, 0, 0.45)', 'important');
-    el.style.setProperty('border-color', '#D4AF37', 'important');
-    el.style.setProperty('color', '#050505', 'important');
+    el.style.setProperty('background', 'linear-gradient(135deg, #B88F30 0%, #9A7422 55%, #755615 100%)', 'important');
+    el.style.setProperty('box-shadow', '0 6px 20px rgba(154, 116, 34, 0.28), 0 8px 24px rgba(24, 22, 18, 0.14)', 'important');
+    el.style.setProperty('border-color', '#9A7422', 'important');
+    el.style.setProperty('color', '#FFFFFF', 'important');
   });
 }
 
@@ -42,7 +42,7 @@ export function ensureSmartsuppOnStorefront() {
 
   window._smartsupp = window._smartsupp || {};
   window._smartsupp.key = KEY;
-  window._smartsupp.color = '#D4AF37';
+  window._smartsupp.color = '#9A7422';
   
   // Natively tell Smartsupp API to elevate the widget on mobile so it clears the bottom nav (64px + 24px)
   const isMobile = window.innerWidth <= 768;
