@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import { query } from './_utils/db.js';
 import { getAdminSession } from './_utils/auth.js';
+import { getSocialProofNotifications } from './_utils/socialProof.js';
 
 const TABLE_CONFIG = {
   products: {
@@ -154,6 +155,12 @@ export default async function handler(req, res) {
       count = null,
       payload = null,
     } = req.body || {};
+
+    if (action === 'social_proof') {
+      const sp = await getSocialProofNotifications();
+      res.setHeader('Cache-Control', 'public, s-maxage=180, stale-while-revalidate=300');
+      return res.status(200).json(sp);
+    }
 
     const tableCfg = TABLE_CONFIG[table];
     if (!tableCfg) {

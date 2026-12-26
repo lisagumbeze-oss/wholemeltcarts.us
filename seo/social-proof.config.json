@@ -1,0 +1,44 @@
+{
+  "enabled": true,
+  "displaySeconds": 4,
+  "startDelaySeconds": 9,
+  "intervalSeconds": 30,
+  "maxPerSession": 4,
+  "dataWindowDays": 30,
+  "minimumDelayMinutes": 15,
+  "minOrdersToEnablePurchases": 5,
+  "kThreshold": 3,
+  "locationGranularityByCountry": {
+    "US": "state",
+    "United States": "state",
+    "GB": "region",
+    "UK": "region",
+    "CA": "province",
+    "AU": "state",
+    "default": "country"
+  },
+  "productKindsEnabled": {
+    "retail": true,
+    "wholesale": false,
+    "promo": true
+  },
+  "showQuantity": false,
+  "excludeCategories": [],
+  "excludeProducts": [],
+  "excludePages": [
+    "/cart",
+    "/checkout",
+    "/privacy",
+    "/terms",
+    "/admin",
+    "/admin/login"
+  ],
+  "fallbackTypesEnabled": {
+    "promo": true,
+    "newArrival": true,
+    "deliveryInfo": true
+  },
+  "position": "bottom-left",
+  "theme": "light",
+  "previewMode": false
+}

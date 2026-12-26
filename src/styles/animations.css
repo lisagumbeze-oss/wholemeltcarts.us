@@ -254,3 +254,56 @@ main > .hero-video {
     transform: none !important;
   }
 }
+
+/* ═══ 9. Real, Clickable Social Proof Toast (Atelier Ivory) ═══ */
+.social-proof-popup {
+  pointer-events: auto !important;
+  gap: 0.5rem !important;
+  padding: 0.75rem 0.75rem 0.75rem 0.85rem !important;
+  border-radius: var(--radius-md);
+  max-width: min(340px, calc(100vw - 2rem)) !important;
+  z-index: 920 !important;
+}
+.social-proof-popup__link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+.social-proof-popup__link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.social-proof-popup__close {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-motion-out), color var(--dur-fast) var(--ease-motion-out);
+}
+.social-proof-popup__close:hover,
+.social-proof-popup__close:focus-visible {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  outline: none;
+}
+@media (max-width: 768px) {
+  .social-proof-popup {
+    left: 1rem !important;
+    right: 1rem !important;
+    bottom: 4.75rem !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+}
