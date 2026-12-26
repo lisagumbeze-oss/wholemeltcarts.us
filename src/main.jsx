@@ -4,6 +4,7 @@ import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async';
 import { CartProvider } from './context/CartContext';
 import './index.css';
+import './styles/animations.css';
 
 import App from './App';
 import HomePage from './pages/HomePage';

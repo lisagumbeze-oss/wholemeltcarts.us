@@ -21,6 +21,7 @@ export default function App() {
     <>
       <ScrollToTop />
       <GlobalScrollObserver />
+      <div className="scroll-progress-bar" aria-hidden="true" />
       <Navbar />
       <CartDrawer />
       <SocialProof />

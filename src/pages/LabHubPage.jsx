@@ -148,7 +148,7 @@ export default function LabHubPage() {
           </div>
 
           {/* ═══ Service Strip ═══ */}
-          <div className="service-strip animate-reveal" style={{ marginTop: '5rem', background: 'rgba(13,13,13,0.4)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--glass-border)' }}>
+          <div className="service-strip animate-reveal" style={{ marginTop: '5rem', background: 'var(--bg-surface)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--glass-border)' }}>
             {[
               { icon: <ShieldCheck size={28} />, title: '3rd Party Verified', desc: 'ISO/IEC 17025 accredited facilities.' },
               { icon: <Award size={28} />, title: 'Quality Control', desc: 'Internal inspection before lab submission.' },

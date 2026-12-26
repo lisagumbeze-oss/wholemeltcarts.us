@@ -1,64 +1,94 @@
 import { useEffect } from 'react';
 
+const TARGET_SELECTORS = [
+  '.animate-reveal',
+  '.scroll-reveal',
+  '[data-animate]',
+  '.product-card',
+  '.category-card',
+  '.section-header',
+  '.feature-card',
+  '.about-block',
+  '.info-panel',
+].join(', ');
+
+const MAX_STAGGER_INDEX = 5;
+
 /**
- * Automatically applies scroll-reveal animations to elements across the entire app.
- * Targets specific classes dynamically as they are mounted by React.
+ * Single shared IntersectionObserver for progressive-enhancement scroll reveals.
+ * - Immediately unobserves elements after first reveal
+ * - Respects prefers-reduced-motion
+ * - Caps simultaneous stagger delays (max 225ms)
+ * - Batches MutationObserver rescans via requestAnimationFrame
  */
 export default function GlobalScrollObserver() {
   useEffect(() => {
-    const intersectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          intersectionObserver.unobserve(entry.target);
-        }
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const revealAll = () => {
+      document.querySelectorAll(TARGET_SELECTORS).forEach((el) => {
+        el.classList.add('is-visible');
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    };
 
-    // The classes we want to automatically animate when they scroll into view
-    const targetSelectors = [
-      '.animate-reveal',
-      '.scroll-reveal',
-      '.product-card',
-      '.category-card',
-      '.section-header',
-      '.feature-card',
-      '.about-block',
-      '.info-panel'
-    ].join(', ');
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      revealAll();
+      return;
+    }
 
-    // 1. Observe elements currently in the DOM
+    const observer = new IntersectionObserver(
+      (entries) => {
+        let batchIdx = 0;
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const stagger = Math.min(batchIdx, MAX_STAGGER_INDEX);
+          el.style.setProperty('--stagger-idx', String(stagger));
+          el.classList.add('is-visible');
+          observer.unobserve(el);
+          batchIdx += 1;
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+
     const observeExisting = () => {
-      document.querySelectorAll(targetSelectors).forEach((el) => {
-        if (!el.classList.contains('is-visible')) {
-          // Pre-add the animate-reveal base class if it's not already there
-          // so it gets the CSS transition rules
-          el.classList.add('animate-reveal');
-          intersectionObserver.observe(el);
+      document.querySelectorAll(TARGET_SELECTORS).forEach((el) => {
+        if (el.dataset.revealInit || el.classList.contains('is-visible')) return;
+        // Never hide hero LCP containers
+        if (el.closest('.hero-video')) {
+          el.classList.add('is-visible');
+          el.dataset.revealInit = '1';
+          return;
         }
+        el.dataset.revealInit = '1';
+        if (!el.hasAttribute('data-animate') && !el.classList.contains('scroll-reveal')) {
+          el.classList.add('animate-reveal');
+        }
+        observer.observe(el);
       });
     };
 
     observeExisting();
 
-    // 2. Observe elements as React mounts them (Route changes, etc)
+    let rafId = null;
     const mutationObserver = new MutationObserver((mutations) => {
-      let shouldScan = false;
-      mutations.forEach((mutation) => {
-        if (mutation.addedNodes.length > 0) {
-          shouldScan = true;
-        }
-      });
-      
-      if (shouldScan) {
+      if (rafId !== null) return;
+      const hasAdded = mutations.some((m) => m.addedNodes.length > 0);
+      if (!hasAdded) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
         observeExisting();
-      }
+      });
     });
 
     mutationObserver.observe(document.body, { childList: true, subtree: true });
 
     return () => {
-      intersectionObserver.disconnect();
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      observer.disconnect();
       mutationObserver.disconnect();
     };
   }, []);
