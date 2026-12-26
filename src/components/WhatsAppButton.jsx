@@ -13,7 +13,7 @@ export default function WhatsAppButton() {
       style={{
         position: 'fixed',
         bottom: '5.75rem',
-        right: 'var(--fab-offset, 24px)',
+        left: 'var(--fab-offset, 24px)',
         width: '54px',
         height: '54px',
         borderRadius: '50%',
