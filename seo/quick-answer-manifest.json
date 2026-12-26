@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-26",
+  "entries": [
+    {
+      "url": "/",
+      "templateType": "home",
+      "status": "done",
+      "question": "What is Whole Melt Extracts and what does it offer?",
+      "wordCount": 47,
+      "source": "seo/facts.json"
+    },
+    {
+      "url": "/shop",
+      "templateType": "catalog",
+      "status": "done",
+      "question": "Which Whole Melt Extracts products are available to order online?",
+      "wordCount": 46,
+      "source": "neon:public.products"
+    },
+    {
+      "url": "/wholesale",
+      "templateType": "wholesale",
+      "status": "done",
+      "question": "How do I order Whole Melt Extracts in bulk or wholesale?",
+      "wordCount": 51,
+      "source": "src/lib/wholesalePricing.js"
+    },
+    {
+      "url": "/deals",
+      "templateType": "promo",
+      "status": "done",
+      "question": "What is the current seasonal offer at Whole Melt Extracts?",
+      "wordCount": 45,
+      "source": "seo/promo-calendar.json"
+    },
+    {
+      "url": "/lab-results",
+      "templateType": "verification",
+      "status": "done",
+      "question": "How can I verify if Whole Melt Extracts products are real or fake?",
+      "wordCount": 48,
+      "source": "seo/facts.json"
+    },
+    { "url": "/cart", "templateType": "utility", "status": "excluded", "exclusionReason": "utility" },
+    { "url": "/checkout", "templateType": "utility", "status": "excluded", "exclusionReason": "utility" },
+    { "url": "/wishlist", "templateType": "utility", "status": "excluded", "exclusionReason": "utility" },
+    { "url": "/privacy", "templateType": "legal", "status": "excluded", "exclusionReason": "legal" },
+    { "url": "/terms", "templateType": "legal", "status": "excluded", "exclusionReason": "legal" },
+    { "url": "/admin", "templateType": "utility", "status": "excluded", "exclusionReason": "noindex" }
+  ]
+}

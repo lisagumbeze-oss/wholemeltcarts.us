@@ -6,6 +6,7 @@ import VerificationGuide from '../components/VerificationGuide';
 import { db } from '../lib/db';
 import SEO from '../components/SEO';
 import QuestionFaqSection from '../components/QuestionFaqSection';
+import QuickAnswer from '../components/QuickAnswer';
 
 /* ─── Golden Smoke Particles ─── */
 function GoldenSmoke() {
@@ -337,6 +338,14 @@ export default function HomePage() {
               ))}
             </div>
           </RevealSection>
+
+          <QuickAnswer
+            id="home"
+            question="What is Whole Melt Extracts and what does it offer?"
+            answer="Whole Melt Extracts is the official online store for authentic Whole Melt carts, 2G disposables, dual chamber vaporizers, live resin, and wax jars. Every order ships discreetly with batch verification resources and direct customer support at sales@wholemeltcarts.us."
+            linkTo="/shop"
+            linkLabel="Explore all 95 products."
+          />
 
           <QuestionFaqSection
             appliesTo="home"

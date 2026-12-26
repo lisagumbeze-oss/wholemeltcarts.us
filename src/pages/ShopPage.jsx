@@ -8,6 +8,7 @@ import { X, PackageCheck } from 'lucide-react';
 import SEO from '../components/SEO';
 import ProductSkeleton from '../components/ProductSkeleton';
 import { WHOLESALE_MOQ, getTopDiscountPercent } from '../lib/wholesalePricing';
+import QuickAnswer from '../components/QuickAnswer';
 
 export default function ShopPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -129,6 +130,14 @@ export default function ShopPage() {
 
       <section className="section" style={{ paddingTop: '2rem' }}>
         <div className="container">
+          <QuickAnswer
+            id="shop"
+            question="Which Whole Melt Extracts products are available to order online?"
+            answer="The official catalog carries 95 Whole Melt Extracts products across 2G disposables, dual chamber vapes, V6 and V7 editions, carts, live resin, wax jars, and wholesale master cases. All items feature transparent pricing and discreet US delivery."
+            linkTo="/wholesale"
+            linkLabel="See bulk tier discounts."
+          />
+
           <Link
             to="/wholesale"
             className="glass-card"

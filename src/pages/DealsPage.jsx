@@ -6,6 +6,7 @@ import ProductCard from '../components/ProductCard';
 import { db } from '../lib/db';
 import { products as localProducts } from '../data/products';
 import promoCalendar from '../../seo/promo-calendar.json';
+import QuickAnswer from '../components/QuickAnswer';
 
 function getRemainingTime(endIso) {
   const diff = Math.max(0, new Date(endIso).getTime() - Date.now());
@@ -137,6 +138,13 @@ export default function DealsPage() {
       {/* ═══ Active Offer Package ═══ */}
       <section className="section">
         <div className="container">
+          <QuickAnswer
+            id="deals"
+            question="What is the current seasonal offer at Whole Melt Extracts?"
+            answer="During the New Year 2027 Event (through January 3, 2027 UTC), orders over $150 qualify for automatic Free Shipping with no code required. Shoppers also benefit from freshly reduced retail catalog pricing and automatic mix-and-match bulk savings up to 30% off."
+            linkTo="/wholesale"
+            linkLabel="View wholesale tiers."
+          />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' }}>
             <div className="glass-card" style={{ padding: '2rem' }}>
               <Truck size={28} color="var(--accent)" style={{ marginBottom: '1rem' }} />

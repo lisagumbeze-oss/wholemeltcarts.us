@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import SEO from '../components/SEO';
+import QuickAnswer from '../components/QuickAnswer';
 import { db } from '../lib/db';
 import { useCart } from '../context/CartContext';
 import { products as localProducts } from '../data/products';
@@ -338,6 +339,13 @@ export default function WholesalePage() {
       {/* ═══ 2. Tier Pricing Ladder ═══ */}
       <section className="section">
         <div className="container">
+          <QuickAnswer
+            id="wholesale"
+            question="How do I order Whole Melt Extracts in bulk or wholesale?"
+            answer="Anyone can order Whole Melt Extracts in bulk without a login or approval gate. Mix and match 6 or more eligible units in the bulk builder below to unlock automatic tier discounts from 10% up to 30% off at 100+ units, and download a Proforma Invoice before checkout."
+            linkTo="/shop"
+            linkLabel="Browse the full catalog."
+          />
           <div className="text-center" style={{ marginBottom: '2.5rem' }}>
             <h2 style={{ fontSize: '2.2rem', marginBottom: '0.6rem' }}>Quantity Tier Pricing</h2>
             <p style={{ color: 'var(--text-secondary)' }}>Mix-and-match across all eligible products. Every unit lowers your price.</p>

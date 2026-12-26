@@ -1,5 +1,6 @@
 import { Microscope, ShieldCheck, CheckCircle2, FlaskConical, Award, FileText, AlertCircle, Search } from 'lucide-react';
 import SEO from '../components/SEO';
+import QuickAnswer from '../components/QuickAnswer';
 
 export default function LabHubPage() {
   const currentBatch = {
@@ -42,6 +43,13 @@ export default function LabHubPage() {
 
       <div className="section bg-deep">
         <div className="container content-page">
+          <QuickAnswer
+            id="lab-hub"
+            question="How can I verify if Whole Melt Extracts products are real or fake?"
+            answer="Inspect the tamper-evident seal, sharp laser etching, and scratch-off authentication code on your Whole Melt Extracts packaging. Use this Lab Hub to review batch testing panels covering pesticides, heavy metals, microbials, residual solvents, and HPLC potency."
+            linkTo="/blog/whole-melt-extracts-real-or-fake"
+            linkLabel="Read the full verification guide."
+          />
 
           {/* ═══ Verification Dashboard ═══ */}
           <div className="about-split" style={{ marginBottom: '4rem', alignItems: 'start', gap: '3rem' }}>
