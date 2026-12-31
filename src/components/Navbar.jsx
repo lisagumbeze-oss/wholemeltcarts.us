@@ -36,7 +36,6 @@ export default function Navbar() {
     { to: '/wholesale', label: 'Wholesale' },
     { to: '/strains', label: 'Strains' },
     { to: '/lab-results', label: 'Lab Hub' },
-    { to: '/how-to-pay-with-crypto', label: 'Pay with Crypto' },
     { to: '/about', label: 'About' },
     { to: '/blog', label: 'Blog' },
     { to: '/faq', label: 'FAQs' },
