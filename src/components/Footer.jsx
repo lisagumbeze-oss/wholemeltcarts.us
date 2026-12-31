@@ -35,6 +35,7 @@ export default function Footer() {
           <ul className="footer__links">
             <li><Link to="/about">About</Link></li>
             <li><Link to="/faq">FAQs</Link></li>
+            <li><Link to="/how-to-pay-with-crypto">How to Pay with Crypto</Link></li>
             <li><Link to="/blog">Journal</Link></li>
             <li><Link to="/contact">Contact</Link></li>
             <li><Link to="/deals">Deals</Link></li>
@@ -48,6 +49,7 @@ export default function Footer() {
         <div>
           <h4 className="footer__heading">Payment</h4>
           <ul className="footer__links">
+            <li><Link to="/how-to-pay-with-crypto">Bitcoin (BTC) — 10% Off</Link></li>
             <li><span>Zelle</span></li>
             <li><span>CashApp</span></li>
             <li><span>Venmo</span></li>

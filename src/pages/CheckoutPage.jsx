@@ -279,7 +279,13 @@ export default function CheckoutPage() {
             )}
 
             <p style={{ marginTop: '1rem', fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
-              After sending BTC, click the button above so we can prioritize verifying your payment.
+              After sending BTC, click the button above so we can prioritize verifying your payment.{' '}
+              <Link
+                to="/how-to-pay-with-crypto"
+                style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'underline' }}
+              >
+                Need help paying with Bitcoin? View our step-by-step guide →
+              </Link>
             </p>
           </div>
         ) : (
@@ -385,9 +391,28 @@ export default function CheckoutPage() {
                     color: '#1F5F4A',
                     fontWeight: 600,
                     marginBottom: '1rem',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.5rem',
                   }}
                 >
-                  Save 10% automatically when you pay with Crypto (Bitcoin).
+                  <span>Save 10% automatically when you pay with Crypto (Bitcoin).</span>
+                  <Link
+                    to="/how-to-pay-with-crypto"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      color: '#1F5F4A',
+                      textDecoration: 'underline',
+                      fontWeight: 700,
+                      fontSize: '0.84rem',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    How to pay with Crypto →
+                  </Link>
                 </div>
                 {cryptoOnlyCheckout && (
                   <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1rem', lineHeight: 1.7 }}>

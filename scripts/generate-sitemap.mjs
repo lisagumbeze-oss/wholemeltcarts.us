@@ -21,6 +21,7 @@ const STATIC_ROUTES = [
   { loc: '/faq', changefreq: 'monthly', priority: '0.7' },
   { loc: '/contact', changefreq: 'monthly', priority: '0.6' },
   { loc: '/shipping', changefreq: 'monthly', priority: '0.6' },
+  { loc: '/how-to-pay-with-crypto', changefreq: 'monthly', priority: '0.7' },
   { loc: '/privacy', changefreq: 'yearly', priority: '0.3' },
   { loc: '/terms', changefreq: 'yearly', priority: '0.3' },
 ];

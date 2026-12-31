@@ -18,6 +18,7 @@
 - [About](https://wholemeltcarts.us/about): Brand background and standards.
 - [Blog](https://wholemeltcarts.us/blog): Product guides and concentrate education.
 - [FAQs](https://wholemeltcarts.us/faq): Shipping, payment, and product FAQs.
+- [How to Pay with Crypto](https://wholemeltcarts.us/how-to-pay-with-crypto): Step-by-step Bitcoin (BTC) payment guide (MoonPay, buy.bitcoin.com, Coinbase) with automatic 10% crypto discount.
 - [Contact](https://wholemeltcarts.us/contact): Support channels and inquiry form.
 - [Shipping Policy](https://wholemeltcarts.us/shipping): Discreet packaging and delivery information.
 
