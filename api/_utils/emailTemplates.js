@@ -1,4 +1,5 @@
 import { getBitcoinPaymentInstructions, isBitcoinPayment } from './payments.js';
+import { signOrderToken } from './contactToken.js';
 
 function esc(v) {
   return String(v ?? '')
@@ -39,7 +40,12 @@ function renderItemsRows(items = []) {
     .join('');
 }
 
-export const getBaseTemplate = (content, preheader = 'Update from Whole Melt Extracts Official') => `<!doctype html>
+export const getBaseTemplate = (content, preheader = 'Update from Whole Melt Extracts Official', orderId = '') => {
+  const token = orderId ? signOrderToken(String(orderId)) : '';
+  const contactQuery = token ? `ctx=order&t=${encodeURIComponent(token)}&loc=email` : 'loc=email';
+  const waHref = `https://wholemeltcarts.us/contact/whatsapp?${contactQuery}`;
+  const tgHref = `https://wholemeltcarts.us/contact/telegram?${contactQuery}`;
+  return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -64,11 +70,14 @@ export const getBaseTemplate = (content, preheader = 'Update from Whole Melt Ext
               ${content}
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:26px;">
                 <tr>
-                  <td width="50%" align="center" style="padding:0 4px;">
-                    <a href="https://wholemeltcarts.us/wholesale" style="display:block;padding:11px 10px;border:1px solid #D8D1C2;border-radius:8px;font-size:12px;font-weight:700;color:#181612;text-decoration:none;text-align:center;">Bulk Deals (Up to 30% Off)</a>
+                  <td width="34%" align="center" style="padding:0 4px;">
+                    <a href="https://wholemeltcarts.us/wholesale" style="display:block;padding:11px 8px;border:1px solid #D8D1C2;border-radius:8px;font-size:12px;font-weight:700;color:#181612;text-decoration:none;text-align:center;">Bulk Deals</a>
                   </td>
-                  <td width="50%" align="center" style="padding:0 4px;">
-                    <a href="https://wa.me/19128389469" style="display:block;padding:11px 10px;border:1px solid #128C7E;border-radius:8px;font-size:12px;font-weight:700;color:#128C7E;text-decoration:none;text-align:center;">Chat on WhatsApp</a>
+                  <td width="33%" align="center" style="padding:0 4px;">
+                    <a href="${waHref}" style="display:block;padding:11px 8px;border:1px solid #128C7E;border-radius:8px;font-size:12px;font-weight:700;color:#128C7E;text-decoration:none;text-align:center;">WhatsApp</a>
+                  </td>
+                  <td width="33%" align="center" style="padding:0 4px;">
+                    <a href="${tgHref}" style="display:block;padding:11px 8px;border:1px solid #0088CC;border-radius:8px;font-size:12px;font-weight:700;color:#0088CC;text-decoration:none;text-align:center;">Telegram</a>
                   </td>
                 </tr>
               </table>
@@ -89,6 +98,7 @@ export const getBaseTemplate = (content, preheader = 'Update from Whole Melt Ext
   </table>
 </body>
 </html>`;
+};
 
 export const getOrderConfirmationTemplate = (orderId, customerName, items, total, shippingDetails = {}, paymentMethod = '') => {
   const isBtc = isBitcoinPayment(paymentMethod);

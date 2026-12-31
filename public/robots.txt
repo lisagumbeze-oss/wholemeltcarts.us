@@ -4,6 +4,8 @@ Disallow: /admin
 Disallow: /cart
 Disallow: /checkout
 Disallow: /api/
+Disallow: /contact/whatsapp
+Disallow: /contact/telegram
 
 # AI Search & Retrieval Crawlers (explicitly allowed)
 User-agent: OAI-SearchBot

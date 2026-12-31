@@ -18,6 +18,14 @@
       "source": "/feed/products.csv",
       "destination": "/api/feed-products?format=csv"
     },
+    {
+      "source": "/contact/whatsapp",
+      "destination": "/api/contact/whatsapp"
+    },
+    {
+      "source": "/contact/telegram",
+      "destination": "/api/contact/telegram"
+    },
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]

@@ -26,6 +26,7 @@ import StrainLibraryPage from './pages/StrainLibraryPage';
 import LabHubPage from './pages/LabHubPage';
 import WishlistPage from './pages/WishlistPage';
 import HowToPayCryptoPage from './pages/HowToPayCryptoPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 // Admin Components
 import AdminLayout from './components/admin/AdminLayout';
@@ -69,7 +70,7 @@ const router = createBrowserRouter([
           { path: 'strains', element: <StrainLibraryPage /> },
           { path: 'lab-results', element: <LabHubPage /> },
           { path: 'how-to-pay-with-crypto', element: <HowToPayCryptoPage /> },
-          { path: '*', element: <Navigate to="/" replace /> },
+          { path: '*', element: <NotFoundPage /> },
         ],
       },
       {

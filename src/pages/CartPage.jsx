@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Trash2, Minus, Plus, ArrowRight } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { FULL_PAYMENT_THRESHOLD } from '../config/payments';
+import ContactChannelIcons from '../components/ContactChannelIcons';
 
 export default function CartPage() {
   const { cart, updateQty, removeFromCart, cartTotal, cartCount } = useCart();
@@ -148,6 +149,15 @@ export default function CartPage() {
               <Link to="/shop" className="btn btn-outline" style={{ width: '100%', marginTop: '0.75rem' }}>
                 Continue Shopping
               </Link>
+              <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid var(--glass-border)' }}>
+                <ContactChannelIcons
+                  mode="cart"
+                  variant="icons"
+                  location="cart"
+                  cart={cart}
+                  caption="Need help with your order?"
+                />
+              </div>
             </aside>
           </div>
         </div>

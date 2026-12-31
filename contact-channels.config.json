@@ -1,0 +1,47 @@
+{
+  "enabled": true,
+  "linkMode": "server",
+  "brand": "Whole Melt Extracts",
+  "siteUrl": "https://wholemeltcarts.us",
+  "currency": "USD",
+  "currencySymbol": "$",
+  "whatsapp": {
+    "enabled": true
+  },
+  "telegram": {
+    "enabled": true
+  },
+  "dock": {
+    "side": "left",
+    "backToTop": true,
+    "showAfterScrollPx": 300
+  },
+  "iconStyle": "brand",
+  "showPriceInMessage": true,
+  "messageTemplates": {
+    "product": {
+      "greeting": "Hello {Brand}, I'm interested in this product:",
+      "closing": "Is it available?"
+    },
+    "cart": {
+      "greeting": "Hello {Brand}, I need help with my cart:"
+    },
+    "wholesale": {
+      "greeting": "Hello {Brand}, I'm inquiring about a wholesale order:",
+      "emptyCategory": "Hello {Brand}, I'm interested in bulk pricing for {Category}."
+    },
+    "order": {
+      "greeting": "Hello {Brand}, I have a question about my order #{OrderId}."
+    },
+    "crypto": {
+      "greeting": "Hello {Brand}, I'm ready to send my completed Bitcoin payment screenshot for my order on wholemeltcarts.us."
+    },
+    "general": {
+      "greeting": "Hello {Brand}, I have a question."
+    }
+  },
+  "excludePages": [
+    "/admin"
+  ],
+  "telegramClipboardFallback": false
+}

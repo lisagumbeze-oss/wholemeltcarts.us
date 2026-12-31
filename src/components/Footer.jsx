@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { WHATSAPP_URL } from '../lib/contact';
+import ContactChannelIcons from './ContactChannelIcons';
 
 export default function Footer() {
   return (
@@ -12,10 +12,16 @@ export default function Footer() {
             live resin, and carts from the official store.
           </p>
           <p className="footer__contact">
-            <a href="mailto:sales@wholemeltcarts.us" style={{ color: 'inherit' }}>sales@wholemeltcarts.us</a><br />
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontWeight: 600 }}>Chat on WhatsApp</a><br />
-            Telegram: @wholemeltscartsus
+            <a href="mailto:sales@wholemeltcarts.us" style={{ color: 'inherit' }}>sales@wholemeltcarts.us</a>
           </p>
+          <div style={{ marginTop: '0.85rem' }}>
+            <ContactChannelIcons
+              mode="general"
+              variant="icons"
+              location="footer"
+              page="/"
+            />
+          </div>
         </div>
 
         <div>

@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import QuickAnswer from '../components/QuickAnswer';
+import ContactChannelIcons from '../components/ContactChannelIcons';
+import { setLiveContactContext } from '../lib/contact';
 import { db } from '../lib/db';
 import { useCart } from '../context/CartContext';
 import { products as localProducts } from '../data/products';
@@ -159,6 +161,7 @@ export default function WholesalePage() {
   const [search, setSearch] = useState('');
   const [catFilter, setCatFilter] = useState('all');
   const [quantities, setQuantities] = useState({});
+  const [lastInvoiceNo, setLastInvoiceNo] = useState('');
 
   // Email Invoice Modal
   const [invoiceModalOpen, setInvoiceModalOpen] = useState(false);
@@ -217,6 +220,16 @@ export default function WholesalePage() {
     return computeOrderSummary(entries);
   }, [catalog, quantities]);
 
+  useEffect(() => {
+    setLiveContactContext({
+      type: 'wholesale',
+      lines: summary.lines,
+      category: catFilter,
+      invoiceNo: lastInvoiceNo,
+    });
+    return () => setLiveContactContext(null);
+  }, [summary.lines, catFilter, lastInvoiceNo]);
+
   const updateQty = (productId, rawVal) => {
     const val = Math.max(0, Math.floor(Number(rawVal) || 0));
     setQuantities((prev) => ({ ...prev, [productId]: val }));
@@ -233,6 +246,7 @@ export default function WholesalePage() {
   const handleDownloadInvoice = () => {
     if (summary.lines.length === 0) return;
     const invNo = generateInvoiceNumber();
+    setLastInvoiceNo(invNo);
     openProformaInvoiceWindow(summary, invNo);
   };
 
@@ -242,6 +256,7 @@ export default function WholesalePage() {
     setInvoiceSending(true);
     setInvoiceStatus(null);
     const invNo = generateInvoiceNumber();
+    setLastInvoiceNo(invNo);
     const linesText = summary.lines
       .map(
         (l) =>
@@ -566,6 +581,15 @@ export default function WholesalePage() {
                   Select products to create your invoice.
                 </p>
               )}
+              <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid rgba(24,22,18,0.08)' }}>
+                <ContactChannelIcons
+                  mode="wholesale"
+                  variant="icons"
+                  location="wholesale"
+                  wholesale={{ lines: summary.lines, category: catFilter, invoiceNo: lastInvoiceNo }}
+                  caption="Ask about this bulk order"
+                />
+              </div>
             </aside>
           </div>
         </div>
@@ -645,6 +669,15 @@ export default function WholesalePage() {
                       {loading ? 'Submitting...' : 'Submit Inquiry'}
                     </button>
                   </form>
+                  <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid rgba(24,22,18,0.08)' }}>
+                    <ContactChannelIcons
+                      mode="wholesale"
+                      variant="icons"
+                      location="wholesale"
+                      wholesale={{ lines: summary.lines, category: catFilter, invoiceNo: lastInvoiceNo }}
+                      caption="Or message our wholesale desk directly"
+                    />
+                  </div>
                 </>
               )}
             </aside>

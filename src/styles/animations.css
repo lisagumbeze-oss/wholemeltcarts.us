@@ -363,46 +363,352 @@ main>.hero-video {
 
 @media (max-width: 768px) {
   .social-proof-popup {
-    left: 1rem !important;
-    right: 1rem !important;
-    bottom: 4.75rem !important;
+    left: 72px !important;
+    right: 12px !important;
+    bottom: calc(80px + env(safe-area-inset-bottom) + var(--floating-bottom-offset, 0px)) !important;
     width: auto !important;
     max-width: none !important;
   }
 }
 
-/* ═══ 10. Floating Action Alignment (WhatsApp + Back-to-Top left, Smartsupp right) ═══ */
-.whatsapp-fab {
-  bottom: 5.75rem !important;
-  left: var(--fab-offset, 24px) !important;
-  right: auto !important;
+/* ═══ 10. Floating Contact Dock (Left: WhatsApp + Telegram + Back to Top; Smartsupp Right) ═══ */
+:root {
+  --floating-bottom-offset: 0px;
 }
 
-.back-to-top {
-  bottom: 5.75rem !important;
-  left: calc(var(--fab-offset, 24px) + 64px) !important;
-  right: auto !important;
-  width: 54px !important;
-  height: 54px !important;
+.contact-dock {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom) + var(--floating-bottom-offset, 0px));
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.contact-dock--left {
+  left: 16px;
+  right: auto;
+}
+
+.contact-dock--right {
+  right: 16px;
+  left: auto;
+}
+
+.contact-dock.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.contact-dock__slot {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-dock__btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(24, 22, 18, 0.18), 0 2px 6px rgba(24, 22, 18, 0.1);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.contact-dock__btn:hover {
+  transform: translateY(-2px);
+}
+
+.contact-dock__btn:focus-visible {
+  outline: 2px solid var(--primary, #9A7422);
+  outline-offset: 3px;
+}
+
+.contact-dock__svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+/* Brand icon style (default) */
+.contact-dock--style-brand .contact-dock__btn--whatsapp {
+  background: #128C7E;
+}
+.contact-dock--style-brand .contact-dock__btn--telegram {
+  background: #0088CC;
+}
+
+/* Mono icon style */
+.contact-dock--style-mono .contact-dock__btn--whatsapp,
+.contact-dock--style-mono .contact-dock__btn--telegram {
+  background: #22201C;
+}
+
+/* Themed icon style */
+.contact-dock--style-themed .contact-dock__btn--whatsapp,
+.contact-dock--style-themed .contact-dock__btn--telegram {
+  background: var(--primary, #9A7422);
+}
+
+.contact-dock__btn--top {
+  background: var(--primary-gradient, linear-gradient(135deg, #9A7422, #B8913A));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.contact-dock__btn--top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ═══ Product Card, PDP, Cart, Wholesale, Footer, Contact & 404 Channel Icons ═══ */
+.contact-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.contact-channels__caption {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted, #6B655B);
+  letter-spacing: 0.02em;
+}
+
+.contact-channels__row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Product card reserved slot: no layout shift, 44px touch target, 36px visual */
+.product-card__contact-slot {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid rgba(24, 22, 18, 0.06);
+}
+
+.contact-channels--card {
+  width: 100%;
+}
+
+.contact-channels--card .contact-channels__row {
+  gap: 0.25rem;
+}
+
+.contact-channel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-channel-btn:hover {
+  transform: translateY(-2px);
+}
+
+.contact-channel-btn:focus-visible {
+  outline: 2px solid var(--primary, #9A7422);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.contact-channel-btn--card {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+}
+
+.contact-channel-btn--card .contact-channel-btn__visual {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(24, 22, 18, 0.12);
+}
+
+.contact-channel-btn--card .contact-channel-btn__svg {
+  width: 18px;
+  height: 18px;
+}
+
+.contact-channel-btn--pdp,
+.contact-channel-btn--icons {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.contact-channel-btn--pdp .contact-channel-btn__visual,
+.contact-channel-btn--icons .contact-channel-btn__visual {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(24, 22, 18, 0.14);
+}
+
+.contact-channel-btn--pdp .contact-channel-btn__svg,
+.contact-channel-btn--icons .contact-channel-btn__svg {
+  width: 21px;
+  height: 21px;
+}
+
+.pdp__contact-row {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(24, 22, 18, 0.08);
+}
+
+.contact-channels--pdp {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Text-labelled buttons (Contact, Order confirmation, 404) */
+.contact-channel-btn--buttons {
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(24, 22, 18, 0.12);
+}
+
+.contact-channel-btn--buttons .contact-channel-btn__visual {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.contact-channel-btn--buttons .contact-channel-btn__svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Brand colors (3:1+ contrast against white & ivory surfaces) */
+.contact-channels--style-brand .contact-channel-btn--whatsapp .contact-channel-btn__visual,
+.contact-channels--style-brand .contact-channel-btn--whatsapp.contact-channel-btn--buttons {
+  background: #128C7E;
+}
+
+.contact-channels--style-brand .contact-channel-btn--telegram .contact-channel-btn__visual,
+.contact-channels--style-brand .contact-channel-btn--telegram.contact-channel-btn--buttons {
+  background: #0088CC;
+}
+
+.contact-channels--style-mono .contact-channel-btn .contact-channel-btn__visual,
+.contact-channels--style-mono .contact-channel-btn--buttons {
+  background: #22201C;
+}
+
+.contact-channels--style-themed .contact-channel-btn .contact-channel-btn__visual,
+.contact-channels--style-themed .contact-channel-btn--buttons {
+  background: var(--primary, #9A7422);
+}
+
+/* Crypto guide Telegram button matching existing WhatsApp button */
+.crypto-guide-tg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: 999px;
+  background: #0088CC;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+.crypto-guide-tg-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+.crypto-guide-tg-btn--sm {
+  padding: 0.58rem 1rem;
+  font-size: 0.84rem;
+}
+
+/* Desktop collision clearance for bottom-left toasts & reminders */
+@media (min-width: 769px) {
+  .social-proof-popup,
+  .abandoned-cart-reminder {
+    left: 80px !important;
+  }
 }
 
 @media (max-width: 768px) {
-  .whatsapp-fab {
-    bottom: 5.75rem !important;
-    left: 16px !important;
-    width: 48px !important;
-    height: 48px !important;
+  :root {
+    --floating-bottom-offset: 72px;
   }
-  .back-to-top {
-    bottom: 5.75rem !important;
+  .contact-dock--left {
+    left: 12px;
+  }
+  .contact-dock--right {
+    right: 12px;
+  }
+  .contact-dock.is-checkout {
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .contact-dock__slot,
+  .contact-dock__btn {
+    width: 44px;
+    height: 44px;
+  }
+  .abandoned-cart-reminder {
     left: 72px !important;
-    right: auto !important;
-    width: 48px !important;
-    height: 48px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: none !important;
   }
   body:not(.admin-route) #smartsupp-widget-container,
   body:not(.admin-route) [id^="smartsupp-widget"] {
-    bottom: 5.75rem !important;
+    bottom: calc(76px + env(safe-area-inset-bottom)) !important;
     right: 12px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-dock,
+  .contact-dock__btn,
+  .contact-channel-btn {
+    transition: none !important;
+  }
+  .contact-dock__btn:hover,
+  .contact-channel-btn:hover {
+    transform: none !important;
   }
 }

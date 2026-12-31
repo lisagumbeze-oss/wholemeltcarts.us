@@ -5,6 +5,7 @@ import { CheckCircle, Truck, ShieldCheck, Bitcoin, Copy, Check } from 'lucide-re
 import { Link } from 'react-router-dom';
 import { db } from '../lib/db';
 import { isBitcoinPayment, BITCOIN_ADDRESS, getAvailablePaymentOptions, requiresBitcoinOnly, FULL_PAYMENT_THRESHOLD } from '../config/payments';
+import ContactChannelIcons from '../components/ContactChannelIcons';
 
 const COUNTRIES = [
   "United States", "Canada", "United Kingdom", "Australia", "Germany", "France", "Italy", "Spain", "Netherlands", "Norway", "Sweden", "Other"
@@ -199,7 +200,8 @@ export default function CheckoutPage() {
           id: orderId,
           total: finalTotal,
           paymentMethod,
-          email: form.email
+          email: form.email,
+          orderToken: result.orderToken || ''
         });
         setSubmitted(true);
         clearCart();
@@ -301,7 +303,17 @@ export default function CheckoutPage() {
           </>
         )}
 
-        <Link to="/" className="btn btn-outline" style={{ marginTop: '2rem' }}>Return Home</Link>
+        <div style={{ marginTop: '1.75rem' }}>
+          <ContactChannelIcons
+            mode="order"
+            variant="buttons"
+            location="order"
+            orderToken={orderDetails.orderToken}
+            caption="Questions about your order?"
+          />
+        </div>
+
+        <Link to="/" className="btn btn-outline" style={{ marginTop: '1.5rem' }}>Return Home</Link>
       </div>
     );
   }

@@ -7,6 +7,7 @@ import lifestyleBanner from '../assets/images/lifestyle-disposable.png';
 import { X, PackageCheck } from 'lucide-react';
 import SEO from '../components/SEO';
 import ProductSkeleton from '../components/ProductSkeleton';
+import ContactChannelIcons from '../components/ContactChannelIcons';
 import { WHOLESALE_MOQ, getTopDiscountPercent } from '../lib/wholesalePricing';
 import QuickAnswer from '../components/QuickAnswer';
 
@@ -268,6 +269,15 @@ export default function ShopPage() {
             <div className="empty-state" style={{ minHeight: '30vh' }}>
               <p>No products found matching your search.</p>
               <button type="button" className="btn btn-outline" onClick={clearFilters}>Reset filters</button>
+              <div style={{ marginTop: '1.5rem' }}>
+                <ContactChannelIcons
+                  mode="general"
+                  variant="icons"
+                  location="empty_search"
+                  page="/shop"
+                  caption="Need help finding a strain? Message us"
+                />
+              </div>
             </div>
           )}
         </div>

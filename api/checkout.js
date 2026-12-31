@@ -2,6 +2,7 @@ import { query } from './_utils/db.js';
 import { sendEmail, getAdminEmail } from './_utils/resend.js';
 import { getOrderConfirmationTemplate, getAdminOrderAlertTemplate } from './_utils/emailTemplates.js';
 import { isBitcoinPayment, requiresBitcoinOnly } from './_utils/payments.js';
+import { signOrderToken } from './_utils/contactToken.js';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -91,6 +92,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       success: true,
+      orderToken: signOrderToken(orderId),
       message: 'Order processed and emails queued via Resend.',
     });
   } catch (err) {

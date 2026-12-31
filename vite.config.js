@@ -8,6 +8,8 @@ export default defineConfig({
     proxy: {
       '/api': 'http://localhost:3000',
       '/feed': 'http://localhost:3000',
+      '/contact/whatsapp': 'http://localhost:3000',
+      '/contact/telegram': 'http://localhost:3000',
     }
   }
 })

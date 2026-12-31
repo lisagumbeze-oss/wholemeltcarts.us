@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Send, Mail, MessageSquare, MapPin, CheckCircle2, MessageCircle } from 'lucide-react';
-import { WHATSAPP_URL } from '../lib/contact';
+import { Send, Mail, MapPin, CheckCircle2 } from 'lucide-react';
+import { getGeneralContactHref, trackContactClick } from '../lib/contact';
 import SEO from '../components/SEO';
 
 export default function ContactPage() {
@@ -89,25 +89,37 @@ export default function ContactPage() {
             </div>
 
             <div className="glass-card" style={{ padding: '1.5rem', display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '1rem' }}>
-              <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#128C7E', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', flexShrink: 0 }}>
-                <MessageCircle size={24} aria-hidden="true" />
+              <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#25D366', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', flexShrink: 0 }}>
+                <svg width="24" height="24" aria-hidden="true" focusable="false"><use href="#icon-whatsapp" /></svg>
               </div>
               <div>
                 <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.25rem' }}>WhatsApp Support</div>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>
+                <a
+                  href={getGeneralContactHref('whatsapp', { page: '/contact', loc: 'contact_page' })}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  onClick={() => trackContactClick({ channel: 'whatsapp', location: 'contact_page', pageType: 'contact' })}
+                  style={{ color: '#128C7E', fontWeight: 600, textDecoration: 'none' }}
+                >
                   Chat on WhatsApp →
                 </a>
               </div>
             </div>
 
             <div className="glass-card" style={{ padding: '1.5rem', display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '1rem' }}>
-              <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--primary-gradient)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', flexShrink: 0 }}>
-                <MessageSquare size={24} />
+              <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#0088CC', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', flexShrink: 0 }}>
+                <svg width="24" height="24" aria-hidden="true" focusable="false"><use href="#icon-telegram" /></svg>
               </div>
               <div>
-                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.25rem' }}>Telegram (Fastest)</div>
-                <a href="https://t.me/wholemeltscartsus" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-primary)', fontWeight: 600, textDecoration: 'none', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = 'var(--primary)'} onMouseOut={(e) => e.target.style.color = 'var(--text-primary)'}>
-                  @wholemeltscartsus
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.25rem' }}>Telegram Support</div>
+                <a
+                  href={getGeneralContactHref('telegram', { page: '/contact', loc: 'contact_page' })}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  onClick={() => trackContactClick({ channel: 'telegram', location: 'contact_page', pageType: 'contact' })}
+                  style={{ color: '#0077B5', fontWeight: 600, textDecoration: 'none' }}
+                >
+                  Message on Telegram →
                 </a>
               </div>
             </div>

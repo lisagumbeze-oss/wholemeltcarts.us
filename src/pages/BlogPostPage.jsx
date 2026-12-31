@@ -2,7 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, User, Clock, ArrowRight } from 'lucide-react';
 import { blogPosts } from '../data/blogs';
 import SEO from '../components/SEO';
-import { WHATSAPP_URL } from '../lib/contact';
+import { getGeneralContactHref, trackContactClick } from '../lib/contact';
 import RelatedInternalLinks from '../components/RelatedInternalLinks';
 
 function estimateReadTime(html = '') {
@@ -201,8 +201,23 @@ export default function BlogPostPage() {
               <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
                 <Link to="/shop" className="btn btn-primary">Shop Catalog</Link>
                 <Link to="/wholesale" className="btn btn-outline">Wholesale Pricing</Link>
-                <a href={WHATSAPP_URL} target="_blank" rel="nofollow noopener noreferrer" className="btn btn-outline">
+                <a
+                  href={getGeneralContactHref('whatsapp', { page: `/blog/${post.slug}`, loc: 'blog_post' })}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  onClick={() => trackContactClick({ channel: 'whatsapp', location: 'blog_post', pageType: 'blog' })}
+                  className="btn btn-outline"
+                >
                   Chat on WhatsApp
+                </a>
+                <a
+                  href={getGeneralContactHref('telegram', { page: `/blog/${post.slug}`, loc: 'blog_post' })}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  onClick={() => trackContactClick({ channel: 'telegram', location: 'blog_post', pageType: 'blog' })}
+                  className="btn btn-outline"
+                >
+                  Message on Telegram
                 </a>
               </div>
             </div>

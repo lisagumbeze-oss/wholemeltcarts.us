@@ -1,3 +1,5 @@
+import { signOrderToken } from './contactToken.js';
+
 function esc(v) {
   return String(v ?? '')
     .replace(/&/g, '&amp;')
@@ -115,6 +117,11 @@ export function getOrderStatusEmail({ orderId, customerName, status, total, trac
       </table>`
     : '';
 
+  const orderToken = orderId ? signOrderToken(String(orderId)) : '';
+  const contactQuery = orderToken ? `ctx=order&t=${encodeURIComponent(orderToken)}&loc=email` : 'loc=email';
+  const waHref = `https://wholemeltcarts.us/contact/whatsapp?${contactQuery}`;
+  const tgHref = `https://wholemeltcarts.us/contact/telegram?${contactQuery}`;
+
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -182,11 +189,14 @@ export function getOrderStatusEmail({ orderId, customerName, status, total, trac
               <!-- Secondary Action Buttons -->
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:14px;">
                 <tr>
-                  <td width="50%" align="center" style="padding:0 4px;">
-                    <a href="https://wholemeltcarts.us/wholesale" style="display:block;padding:11px 10px;border:1px solid #D8D1C2;border-radius:8px;font-size:12px;font-weight:700;color:#181612;text-decoration:none;text-align:center;">Bulk Deals (Up to 30% Off)</a>
+                  <td width="34%" align="center" style="padding:0 4px;">
+                    <a href="https://wholemeltcarts.us/wholesale" style="display:block;padding:11px 8px;border:1px solid #D8D1C2;border-radius:8px;font-size:12px;font-weight:700;color:#181612;text-decoration:none;text-align:center;">Bulk Deals</a>
                   </td>
-                  <td width="50%" align="center" style="padding:0 4px;">
-                    <a href="https://wa.me/19128389469" style="display:block;padding:11px 10px;border:1px solid #128C7E;border-radius:8px;font-size:12px;font-weight:700;color:#128C7E;text-decoration:none;text-align:center;">Chat on WhatsApp</a>
+                  <td width="33%" align="center" style="padding:0 4px;">
+                    <a href="${waHref}" style="display:block;padding:11px 8px;border:1px solid #128C7E;border-radius:8px;font-size:12px;font-weight:700;color:#128C7E;text-decoration:none;text-align:center;">WhatsApp</a>
+                  </td>
+                  <td width="33%" align="center" style="padding:0 4px;">
+                    <a href="${tgHref}" style="display:block;padding:11px 8px;border:1px solid #0088CC;border-radius:8px;font-size:12px;font-weight:700;color:#0088CC;text-decoration:none;text-align:center;">Telegram</a>
                   </td>
                 </tr>
               </table>

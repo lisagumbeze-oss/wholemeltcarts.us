@@ -68,11 +68,14 @@ export default function PrivacyPage() {
                 <Eye size={24} />
                 <h2 style={{ fontSize: '1.5rem', margin: 0, color: 'var(--text-primary)', fontFamily: 'var(--font-serif)' }}>Third-Party Disclosure Policies</h2>
               </div>
-              <p style={{ color: 'var(--text-secondary)', lineHeight: '1.8' }}>
+              <p style={{ color: 'var(--text-secondary)', lineHeight: '1.8', marginBottom: '1rem' }}>
                 We do not sell, trade, or otherwise transfer your personally identifiable information to 
                 outside parties. This does not include trusted third parties who assist us in operating 
                 our website, conducting our business, or servicing you (such as our logistics partners), 
                 so long as those parties agree through strict Confidentiality Agreements to keep this data secure.
+              </p>
+              <p style={{ color: 'var(--text-secondary)', lineHeight: '1.8' }}>
+                If you contact us through WhatsApp or Telegram, your account name and number are visible to us and handled under those services&apos; terms.
               </p>
             </div>
 

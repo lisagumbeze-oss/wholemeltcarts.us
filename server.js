@@ -9,6 +9,7 @@ import handlePingDb from './api/ping-db.js';
 import handleCheckout from './api/checkout.js';
 import handleConfirmPayment from './api/confirm-payment.js';
 import handleContact from './api/contact.js';
+import handleContactRedirect from './api/contact/[channel].js';
 import handleWholesale from './api/wholesale.js';
 import {
   getFeedOrigin,
@@ -75,6 +76,13 @@ app.get('/feed/products.csv', (req, res) => {
     console.error('Product CSV feed error:', err);
     res.status(500).type('text/plain').send(err.message);
   }
+});
+
+// ═══ Contact Channel Redirects (WhatsApp / Telegram — server-side privacy) ═══
+app.get('/contact/:channel', (req, res, next) => {
+  const ch = String(req.params.channel || '').toLowerCase();
+  if (ch !== 'whatsapp' && ch !== 'telegram') return next();
+  return handleContactRedirect(req, res);
 });
 
 // Serve static files from the 'dist' directory

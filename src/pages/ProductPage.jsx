@@ -6,7 +6,8 @@ import ProductCard from '../components/ProductCard';
 import { db } from '../lib/db';
 import { products as localProducts } from '../data/products';
 import SEO from '../components/SEO';
-import WhatsAppProductIcon from '../components/WhatsAppProductIcon';
+import ContactChannelIcons from '../components/ContactChannelIcons';
+import { setLiveContactContext } from '../lib/contact';
 import RelatedInternalLinks from '../components/RelatedInternalLinks';
 import QuestionFaqSection from '../components/QuestionFaqSection';
 
@@ -70,6 +71,21 @@ export default function ProductPage() {
     }
   }, [product]);
 
+  // Keep floating dock synced with live product, variant, and quantity
+  useEffect(() => {
+    if (!product) {
+      setLiveContactContext(null);
+      return;
+    }
+    setLiveContactContext({
+      type: 'product',
+      product,
+      variant: selectedVariation?.name || null,
+      qty,
+    });
+    return () => setLiveContactContext(null);
+  }, [product, selectedVariation, qty]);
+
   if (loading) {
     return (
       <div className="container section" style={{ textAlign: 'center', padding: '10rem 0' }}>
@@ -83,7 +99,14 @@ export default function ProductPage() {
     return (
       <div className="container section" style={{ textAlign: 'center' }}>
         <h1>Product not found</h1>
-        <Link to="/shop" className="btn btn-outline" style={{ marginTop: '2rem' }}>Back to Shop</Link>
+        <Link to="/shop" className="btn btn-outline" style={{ marginTop: '1.5rem', marginBottom: '2rem' }}>Back to Shop</Link>
+        <ContactChannelIcons
+          mode="general"
+          variant="buttons"
+          location="not_found"
+          page="/shop"
+          caption="Need help finding a product?"
+        />
       </div>
     );
   }
@@ -223,12 +246,17 @@ export default function ProductPage() {
                 >
                   <ShoppingBag size={18} /> Add to Cart — ${(activePrice * qty).toFixed(2)}
                 </button>
-                <WhatsAppProductIcon
-                  product={product}
-                  qty={qty}
-                  variant={selectedVariation?.name || null}
-                  size="lg"
+              </div>
+
+              <div className="pdp__contact-row">
+                <ContactChannelIcons
+                  mode="product"
+                  variant="pdp"
                   location="product_page"
+                  product={product}
+                  productVariant={selectedVariation?.name || null}
+                  qty={qty}
+                  caption="Ask about this product"
                 />
               </div>
 

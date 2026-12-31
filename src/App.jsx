@@ -5,11 +5,11 @@ import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import SocialProof from './components/SocialProof';
 import AbandonedCartReminder from './components/AbandonedCartReminder';
-import BackToTop from './components/BackToTop';
 import BottomNav from './components/BottomNav';
 import GlobalScrollObserver from './components/GlobalScrollObserver';
 import PromoBar from './components/PromoBar';
-import WhatsAppButton from './components/WhatsAppButton';
+import ContactIconSprite from './components/ContactIconSprite';
+import FloatingContactDock from './components/FloatingContactDock';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -22,14 +22,15 @@ export default function App() {
     <>
       <ScrollToTop />
       <GlobalScrollObserver />
+      <ContactIconSprite />
+      <div id="top-anchor" tabIndex={-1} style={{ outline: 'none' }} />
       <div className="scroll-progress-bar" aria-hidden="true" />
       <PromoBar />
       <Navbar />
       <CartDrawer />
       <SocialProof />
       <AbandonedCartReminder />
-      <BackToTop />
-      <WhatsAppButton />
+      <FloatingContactDock />
       <main style={{ minHeight: '60vh' }}>
         <Outlet />
       </main>
