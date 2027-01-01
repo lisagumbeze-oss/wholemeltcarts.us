@@ -12,11 +12,11 @@
     "increment": 0
   },
   "onSaleProducts": "adjustBoth",
-  "groupBy": "id",
+  "groupBy": "familyKey",
   "excludeCategories": ["wholesale"],
   "excludeProducts": [],
   "minimumPrice": 1,
-  "showPriceDropBadge": false,
+  "showPriceDropBadge": true,
   "showStrikethrough": false,
   "scheduled": {
     "start": null,

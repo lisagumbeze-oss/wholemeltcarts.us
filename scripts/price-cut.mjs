@@ -1,3 +1,12 @@
+#!/usr/bin/env node
+/**
+ * Catalog Price Cut Engine — wholemeltcarts.us
+ * Supports:
+ *   node scripts/price-cut.mjs --dry-run
+ *   node scripts/price-cut.mjs --apply
+ *   node scripts/price-cut.mjs --rollback <backupFile>
+ */
+
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
@@ -7,162 +16,383 @@ import { query, getPool } from '../api/_utils/db.js';
 dotenv.config();
 
 const ROOT = process.cwd();
-const CONFIG_PATH = path.join(ROOT, 'seo', 'price-cut.config.json');
-const config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
+const SEO_DIR = path.join(ROOT, 'seo');
+const CONFIG_PATH = path.join(SEO_DIR, 'price-cut.config.json');
+const LEDGER_PATH = path.join(SEO_DIR, 'price-adjustments.json');
+const LOCAL_PRODUCTS_PATH = path.join(ROOT, 'src', 'data', 'products.js');
 
+function loadConfig() {
+  return JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
+}
+
+function loadLedger() {
+  if (!fs.existsSync(LEDGER_PATH)) {
+    return { adjustments: {} };
+  }
+  const data = JSON.parse(fs.readFileSync(LEDGER_PATH, 'utf8'));
+  data.adjustments = data.adjustments || {};
+  return data;
+}
+
+// Deterministic sha256(seed + ":" + groupKey) -> [0, 1)
 function seededUnit(seed, key) {
   const hash = crypto.createHash('sha256').update(`${seed}:${key}`).digest();
-  // Use first 4 bytes as unsigned 32-bit int mapped to [0, 1)
   return hash.readUInt32BE(0) / 0x100000000;
 }
 
-function choosePercent(seed, key) {
+function deriveGroupKey(product) {
+  const base = String(product.slug || product.name || product.id)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/-(?:\d+-?packs?|\d+-?pcs?|\d+g|\d+oz|1-ounce|box-of-\d+)$/i, '')
+    .replace(/^-|-$/g, '');
+  return base || String(product.id);
+}
+
+function choosePercent(seed, key, config) {
   const { minPercent, maxPercent, stepPercent } = config;
   const steps = Math.round((maxPercent - minPercent) / stepPercent);
   const u = seededUnit(seed, key);
-  const chosenStep = Math.round(u * steps);
+  const chosenStep = Math.min(steps, Math.round(u * steps));
   return Number((minPercent + chosenStep * stepPercent).toFixed(1));
 }
 
-function roundToValidPrice(rawNewPrice, originalPrice) {
-  const { minPercent, maxPercent, minimumPrice = 1 } = config;
-  const minAllowed = originalPrice * (1 - maxPercent / 100);
-  const maxAllowed = originalPrice * (1 - minPercent / 100);
+// Integer minor-unit (cents) calculation + smart .99 rounding strictly inside [minP, maxP]
+function computeNewCents(origCents, targetPercent, minP, maxP, minimumPrice = 1) {
+  const rawCents = Math.round((origCents * (10000 - Math.round(targetPercent * 100))) / 10000);
+  const minAllowedCents = Math.ceil((origCents * (10000 - Math.round(maxP * 100))) / 10000);
+  const maxAllowedCents = Math.floor((origCents * (10000 - Math.round(minP * 100))) / 10000);
+  const floorCents = Math.round(minimumPrice * 100);
 
-  // Try .99 endings around rawNewPrice that keep effective % inside [minPercent, maxPercent]
-  const baseFloor = Math.floor(rawNewPrice);
-  const candidates = [
-    baseFloor + 0.99,
-    baseFloor - 0.01,
-    baseFloor + 1.99,
-    Math.round(rawNewPrice * 100) / 100,
-    Math.round(rawNewPrice),
-  ];
-
-  for (const c of candidates) {
-    if (c >= minimumPrice && c >= minAllowed - 0.0001 && c <= maxAllowed + 0.0001) {
-      return Number(c.toFixed(2));
+  const baseDollars = Math.floor(rawCents / 100);
+  const candidates = [];
+  for (let d = baseDollars - 2; d <= baseDollars + 2; d++) {
+    if (d < 0) continue;
+    const c = d * 100 + 99;
+    if (c >= floorCents && c >= minAllowedCents && c <= maxAllowedCents) {
+      candidates.push(c);
     }
   }
-  return Number(Math.max(minimumPrice, Math.round(rawNewPrice * 100) / 100).toFixed(2));
+
+  if (candidates.length > 0) {
+    candidates.sort((a, b) => Math.abs(a - rawCents) - Math.abs(b - rawCents));
+    return candidates[0];
+  }
+
+  return Math.max(floorCents, Math.max(minAllowedCents, Math.min(maxAllowedCents, rawCents)));
+}
+
+function formatCents(c) {
+  return Number((c / 100).toFixed(2));
 }
 
 function csvEscape(v) {
   const s = String(v ?? '');
-  if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
-  return s;
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-async function computePlan() {
+async function readLocalProductsMap() {
+  if (!fs.existsSync(LOCAL_PRODUCTS_PATH)) return new Map();
+  const mod = await import(`file://${LOCAL_PRODUCTS_PATH.replace(/\\/g, '/')}`);
+  const map = new Map();
+  for (const p of mod.products || []) {
+    map.set(String(p.id), Number(p.price));
+  }
+  return map;
+}
+
+function updateLocalProductsJs(priceById) {
+  if (!fs.existsSync(LOCAL_PRODUCTS_PATH)) return 0;
+  let src = fs.readFileSync(LOCAL_PRODUCTS_PATH, 'utf8');
+  let updated = 0;
+  for (const [id, newPrice] of priceById.entries()) {
+    const escapedId = String(id).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`("id":\\s*${escapedId},\\s*\\n\\s*"name":[^\\n]*\\n\\s*"category":[^\\n]*\\n\\s*"strain":[^\\n]*\\n\\s*"price":\\s*)([0-9]+(?:\\.[0-9]+)?)`, 'm');
+    if (re.test(src)) {
+      src = src.replace(re, `$1${newPrice}`);
+      updated += 1;
+    }
+  }
+  fs.writeFileSync(LOCAL_PRODUCTS_PATH, src, 'utf8');
+  return updated;
+}
+
+async function loadExistingDbAdjustments(seed) {
+  const map = new Map();
+  try {
+    const res = await query(
+      'SELECT product_id, original_price, percent, new_price, effective_percent, adjustment_id, seed_id FROM public.price_adjustments WHERE seed_id = $1',
+      [seed]
+    );
+    for (const row of res.rows) {
+      map.set(String(row.product_id), {
+        originalPrice: Number(row.original_price),
+        percent: Number(row.percent),
+        newPrice: Number(row.new_price),
+        effectivePercent: Number(row.effective_percent),
+        adjustmentId: row.adjustment_id,
+        seed: row.seed_id,
+      });
+    }
+  } catch {
+    // Table may not exist yet on a fresh DB
+  }
+  return map;
+}
+
+async function computePlan(config) {
   const res = await query(
     'SELECT id, name, category, type, price, original_price, slug FROM public.products ORDER BY category, name'
   );
   const rows = res.rows;
+  const dbAdjMap = await loadExistingDbAdjustments(config.seed);
+  const ledger = loadLedger();
+  const localMap = await readLocalProductsMap();
   const plan = [];
 
   for (const p of rows) {
-    const oldPrice = Number(p.price);
+    const idStr = String(p.id);
+    const existingAdj = dbAdjMap.get(idStr) || ledger.adjustments[idStr];
     const flags = [];
 
-    if (!Number.isFinite(oldPrice) || oldPrice <= 0) {
-      flags.push('skipped:invalid_price');
-      plan.push({ ...p, oldPrice, percent: 0, newPrice: oldPrice, effectivePercent: 0, flags });
-      continue;
+    // Idempotency: ALWAYS base calculations on stored originalPrice if already adjusted
+    const oldPrice = existingAdj ? Number(existingAdj.originalPrice) : Number(p.price);
+    const oldOriginalPrice = p.original_price != null ? Number(p.original_price) : null;
+
+    if (existingAdj && existingAdj.seed === config.seed) {
+      flags.push('already_adjusted_in_db');
     }
-    if ((config.excludeCategories || []).includes(p.category)) {
-      flags.push('excluded:category');
-      plan.push({ ...p, oldPrice, percent: 0, newPrice: oldPrice, effectivePercent: 0, flags });
-      continue;
-    }
-    if ((config.excludeProducts || []).includes(p.id)) {
-      flags.push('excluded:product');
-      plan.push({ ...p, oldPrice, percent: 0, newPrice: oldPrice, effectivePercent: 0, flags });
+
+    let skipReason = null;
+    if (!Number.isFinite(oldPrice) || oldPrice <= 0) skipReason = 'invalid_price';
+    else if ((config.excludeCategories || []).includes(p.category)) skipReason = 'excluded_category';
+    else if ((config.excludeProducts || []).includes(idStr)) skipReason = 'excluded_product';
+
+    const groupKey = deriveGroupKey(p);
+
+    if (skipReason) {
+      flags.push(`skipped:${skipReason}`);
+      plan.push({
+        ...p,
+        groupKey,
+        skipped: true,
+        skipReason,
+        oldPrice,
+        oldOriginalPrice,
+        percent: 0,
+        newPrice: oldPrice,
+        newOriginalPrice: oldOriginalPrice,
+        effectivePercent: 0,
+        flags,
+      });
       continue;
     }
 
-    if (p.original_price && Number(p.original_price) > oldPrice) {
-      flags.push('on_sale');
+    const isOnSale = oldOriginalPrice != null && oldOriginalPrice > oldPrice;
+    if (isOnSale) flags.push('on_sale');
+
+    let percent;
+    let newPrice;
+    let effectivePercent;
+
+    if (existingAdj && existingAdj.seed === config.seed) {
+      // Preserve exact already-applied adjustment for this seed (never double-cut or drift)
+      percent = Number(existingAdj.percent);
+      newPrice = Number(existingAdj.newPrice);
+      effectivePercent = Number(existingAdj.effectivePercent);
+    } else {
+      percent = choosePercent(config.seed, groupKey, config);
+      const origCents = Math.round(oldPrice * 100);
+      const newCents = computeNewCents(
+        origCents,
+        percent,
+        config.minPercent,
+        config.maxPercent,
+        config.minimumPrice || 1
+      );
+      newPrice = formatCents(newCents);
+      effectivePercent = Number((((origCents - newCents) / origCents) * 100).toFixed(2));
     }
 
-    const groupKey = p.category && config.groupBy === 'category' ? p.category : p.id;
-    const percent = choosePercent(config.seed, groupKey);
-    const rawNew = oldPrice * (1 - percent / 100);
-    const newPrice = roundToValidPrice(rawNew, oldPrice);
-    const effectivePercent = Number((((oldPrice - newPrice) / oldPrice) * 100).toFixed(2));
+    let newOriginalPrice = oldOriginalPrice;
+    if (isOnSale && config.onSaleProducts === 'adjustBoth') {
+      const regCents = Math.round(oldOriginalPrice * 100);
+      const newRegCents = computeNewCents(
+        regCents,
+        percent,
+        config.minPercent,
+        config.maxPercent,
+        config.minimumPrice || 1
+      );
+      newOriginalPrice = formatCents(newRegCents);
+    }
 
-    plan.push({ ...p, oldPrice, percent, newPrice, effectivePercent, flags });
+    if (localMap.has(idStr) && Math.abs(localMap.get(idStr) - newPrice) > 0.005) {
+      flags.push('local_file_out_of_sync');
+    }
+
+    plan.push({
+      ...p,
+      groupKey,
+      skipped: false,
+      skipReason: null,
+      oldPrice,
+      oldOriginalPrice,
+      percent,
+      newPrice,
+      newOriginalPrice,
+      effectivePercent,
+      flags,
+    });
   }
 
-  return plan;
+  return { plan, ledger, localCount: localMap.size };
 }
 
-async function runPreview() {
-  const plan = await computePlan();
+async function runDryRun(config) {
+  const { plan, localCount } = await computePlan(config);
   const dateStr = new Date().toISOString().slice(0, 10);
-  const csvPath = path.join(ROOT, 'seo', `price-cut-preview-${dateStr}.csv`);
+  const csvPath = path.join(SEO_DIR, `price-cut-preview-${dateStr}.csv`);
 
-  const header = ['id', 'name', 'category', 'old_price', 'target_percent', 'new_price', 'effective_percent', 'flags'];
+  const header = [
+    'id',
+    'name',
+    'category',
+    'groupKey',
+    'old_price',
+    'target_percent',
+    'new_price',
+    'effective_percent',
+    'margin_before',
+    'margin_after',
+    'flags',
+  ];
   const lines = [
     header.join(','),
-    ...plan.map(r =>
+    ...plan.map((r) =>
       [
         r.id,
         r.name,
         r.category,
+        r.groupKey,
         r.oldPrice.toFixed(2),
         r.percent.toFixed(1),
         r.newPrice.toFixed(2),
         r.effectivePercent.toFixed(2),
+        'N/A',
+        'N/A',
         r.flags.join('|'),
       ]
         .map(csvEscape)
         .join(',')
     ),
   ];
+  fs.mkdirSync(SEO_DIR, { recursive: true });
   fs.writeFileSync(csvPath, lines.join('\n') + '\n', 'utf8');
 
-  const changed = plan.filter(r => r.flags.every(f => !f.startsWith('skipped:') && !f.startsWith('excluded:')));
-  const skipped = plan.filter(r => r.flags.some(f => f.startsWith('skipped:') || f.startsWith('excluded:')));
-  const pcts = changed.map(r => r.effectivePercent).sort((a, b) => a - b);
+  const changed = plan.filter((r) => !r.skipped);
+  const skipped = plan.filter((r) => r.skipped);
+  const alreadyAdjusted = changed.filter((r) => r.flags.includes('already_adjusted_in_db'));
+  const localOutOfSync = changed.filter((r) => r.flags.includes('local_file_out_of_sync'));
+  const pcts = changed.map((r) => r.effectivePercent).sort((a, b) => a - b);
   const avgPct = pcts.length ? pcts.reduce((a, b) => a + b, 0) / pcts.length : 0;
-  const medianPct = pcts.length ? pcts[Math.floor(pcts.length / 2)] : 0;
-  const totalBefore = plan.reduce((a, r) => a + r.oldPrice, 0);
-  const totalAfter = plan.reduce((a, r) => a + r.newPrice, 0);
+  const medianPct =
+    pcts.length === 0
+      ? 0
+      : pcts.length % 2 === 1
+        ? pcts[Math.floor(pcts.length / 2)]
+        : Number(((pcts[pcts.length / 2 - 1] + pcts[pcts.length / 2]) / 2).toFixed(2));
+  const totalBefore = changed.reduce((a, r) => a + r.oldPrice, 0);
+  const totalAfter = changed.reduce((a, r) => a + r.newPrice, 0);
+  const outOfRange = changed.filter((r) => r.effectivePercent < 10 || r.effectivePercent > 15);
 
   const histogram = {};
   for (const r of changed) {
-    const bucket = `${Math.floor(r.target_percent ?? r.percent)}%-${Math.floor(r.target_percent ?? r.percent) + 1}%`;
+    const bucket = `${r.percent.toFixed(1)}%`;
     histogram[bucket] = (histogram[bucket] || 0) + 1;
   }
 
-  console.log('\n=== CATALOG PRICE CUT DRY-RUN PREVIEW (NO CHANGES MADE) ===');
+  const stats = {
+    totalProducts: plan.length,
+    changedCount: changed.length,
+    alreadyAdjustedInDbCount: alreadyAdjusted.length,
+    pendingDbApplyCount: changed.length - alreadyAdjusted.length,
+    skippedCount: skipped.length,
+    skipReasons: skipped.reduce((acc, s) => {
+      acc[s.skipReason] = (acc[s.skipReason] || 0) + 1;
+      return acc;
+    }, {}),
+    localFallbackProductsCount: localCount,
+    localFileOutOfSyncCount: localOutOfSync.length,
+    minEffectivePercent: pcts[0] || 0,
+    avgEffectivePercent: Number(avgPct.toFixed(2)),
+    medianEffectivePercent: Number(medianPct.toFixed(2)),
+    maxEffectivePercent: pcts[pcts.length - 1] || 0,
+    totalBefore: Number(totalBefore.toFixed(2)),
+    totalAfter: Number(totalAfter.toFixed(2)),
+    totalSavings: Number((totalBefore - totalAfter).toFixed(2)),
+    marginFloorHits: 0,
+    outOfRangeCount: outOfRange.length,
+    histogram,
+  };
+
+  console.log('=== DRY-RUN PREVIEW REPORT (NO CHANGES APPLIED) ===');
+  console.log('Storefront: wholemeltcarts.us');
   console.log('Preview CSV:', csvPath);
   console.log('Seed:', config.seed);
-  console.log('Mode:', config.mode, '| Range:', `${config.minPercent}% - ${config.maxPercent}%`);
-  console.log('Total products:', plan.length);
-  console.log('Will change:', changed.length);
-  console.log('Skipped/Excluded:', skipped.length, skipped.map(s => `${s.id} (${s.category}: ${s.flags.join(',')})`));
-  console.log(`Effective % — Min: ${pcts[0]?.toFixed(2)}% | Median: ${medianPct.toFixed(2)}% | Avg: ${avgPct.toFixed(2)}% | Max: ${pcts[pcts.length - 1]?.toFixed(2)}%`);
-  console.log(`Catalog value — Before: $${totalBefore.toFixed(2)} | After: $${totalAfter.toFixed(2)} | Savings: $${(totalBefore - totalAfter).toFixed(2)}`);
-  console.log('Histogram (target %):', histogram);
-  console.log('\nSample preview (first 8 changed):');
-  for (const r of changed.slice(0, 8)) {
-    console.log(`  [${r.id}] ${r.name.slice(0, 42).padEnd(42)} | $${r.oldPrice.toFixed(2)} -> $${r.newPrice.toFixed(2)} (-${r.effectivePercent.toFixed(2)}%)`);
+  console.log('Stats:', JSON.stringify(stats, null, 2));
+  console.log('\nSkipped products:');
+  for (const s of skipped) {
+    console.log(`  [${s.id}] ${s.name} ($${s.oldPrice.toFixed(2)}, category=${s.category}) — ${s.skipReason}`);
+  }
+  console.log('\nSample 5 products:');
+  for (const r of changed.slice(0, 5)) {
+    console.log(
+      `  [${r.id}] ${r.name.slice(0, 44).padEnd(44)} | $${r.oldPrice.toFixed(2).padStart(7)} -> $${r.newPrice.toFixed(2).padStart(7)} (-${r.effectivePercent.toFixed(2)}%, target ${r.percent.toFixed(1)}%) [${r.flags.join(', ')}]`
+    );
   }
 }
 
-async function runApply() {
-  const adjustmentId = `adj-${new Date().toISOString().replace(/[:.]/g, '-')}`;
-  const plan = await computePlan();
-  const changed = plan.filter(r => r.flags.every(f => !f.startsWith('skipped:') && !f.startsWith('excluded:')));
+async function runApply(config) {
+  const { plan, ledger } = await computePlan(config);
+  const toApplyDb = plan.filter((r) => !r.skipped && !r.flags.includes('already_adjusted_in_db'));
+  const localOutOfSync = plan.filter((r) => !r.skipped && r.flags.includes('local_file_out_of_sync'));
 
-  // Backup first
-  const backupPath = path.join(ROOT, 'seo', `price-backup-${adjustmentId}.json`);
+  if (toApplyDb.length === 0 && localOutOfSync.length === 0) {
+    console.log('Idempotency check: All eligible DB and local products are already adjusted for this seed. No-op.');
+    return;
+  }
+
+  const ts = new Date().toISOString().replace(/[:.]/g, '-');
+  const adjustmentId = `adj-${ts}`;
+  const backupPath = path.join(SEO_DIR, `price-backup-${ts}.json`);
+
+  fs.mkdirSync(SEO_DIR, { recursive: true });
   fs.writeFileSync(
     backupPath,
-    JSON.stringify({ adjustmentId, seed: config.seed, createdAt: new Date().toISOString(), products: plan }, null, 2),
+    JSON.stringify(
+      {
+        adjustmentId,
+        seed: config.seed,
+        mode: config.mode,
+        createdAt: new Date().toISOString(),
+        localProductsSnapshot: fs.existsSync(LOCAL_PRODUCTS_PATH)
+          ? fs.readFileSync(LOCAL_PRODUCTS_PATH, 'utf8')
+          : null,
+        products: plan.map((r) => ({
+          id: r.id,
+          name: r.name,
+          category: r.category,
+          originalPrice: r.oldPrice,
+          originalRegularPrice: r.oldOriginalPrice,
+        })),
+      },
+      null,
+      2
+    ),
     'utf8'
   );
+  console.log('Backup saved to:', backupPath);
 
   await query(`
     CREATE TABLE IF NOT EXISTS public.price_adjustments (
@@ -180,31 +410,24 @@ async function runApply() {
     );
   `);
 
-  let appliedCount = 0;
-  let skippedAlreadyApplied = 0;
-
+  let appliedDb = 0;
   const client = await getPool().connect();
   try {
     await client.query('BEGIN');
-    for (const r of changed) {
-      const existing = await client.query(
-        'SELECT id FROM public.price_adjustments WHERE product_id = $1 AND seed_id = $2 LIMIT 1',
-        [r.id, config.seed]
-      );
-      if (existing.rows.length > 0) {
-        skippedAlreadyApplied += 1;
-        continue;
-      }
-
+    for (const r of toApplyDb) {
       await client.query(
         `INSERT INTO public.price_adjustments
           (adjustment_id, product_id, original_price, percent, new_price, effective_percent, mode, seed_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-        [adjustmentId, r.id, r.oldPrice, r.percent, r.newPrice, r.effectivePercent, config.mode, config.seed]
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+         ON CONFLICT (product_id, seed_id) DO NOTHING`,
+        [adjustmentId, String(r.id), r.oldPrice, r.percent, r.newPrice, r.effectivePercent, config.mode, config.seed]
       );
-
-      await client.query('UPDATE public.products SET price = $1 WHERE id = $2', [r.newPrice, r.id]);
-      appliedCount += 1;
+      await client.query('UPDATE public.products SET price = $1, original_price = $2 WHERE id = $3', [
+        r.newPrice,
+        r.newOriginalPrice,
+        String(r.id),
+      ]);
+      appliedDb += 1;
     }
     await client.query('COMMIT');
   } catch (err) {
@@ -214,29 +437,52 @@ async function runApply() {
     client.release();
   }
 
-  console.log(`\nApplied ${appliedCount} price adjustments (${skippedAlreadyApplied} already applied for seed ${config.seed}).`);
-  console.log('Adjustment ID:', adjustmentId);
-  console.log('Backup saved to:', backupPath);
+  const priceById = new Map(plan.filter((r) => !r.skipped).map((r) => [String(r.id), r.newPrice]));
+  const updatedLocal = updateLocalProductsJs(priceById);
+
+  const appliedAt = new Date().toISOString();
+  for (const r of plan.filter((x) => !x.skipped)) {
+    ledger.adjustments[String(r.id)] = {
+      adjustmentId,
+      productId: String(r.id),
+      variantId: null,
+      currency: 'USD',
+      originalPrice: r.oldPrice,
+      percent: r.percent,
+      newPrice: r.newPrice,
+      effectivePercent: r.effectivePercent,
+      appliedAt,
+      mode: config.mode,
+      seed: config.seed,
+    };
+  }
+  ledger.lastAdjustmentId = adjustmentId;
+  ledger.lastBackupPath = path.relative(ROOT, backupPath);
+  fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2), 'utf8');
+
+  console.log(`Applied ${appliedDb} DB updates and ${updatedLocal} local products.js updates.`);
+  console.log(`Rollback command: node scripts/price-cut.mjs --rollback "${path.relative(ROOT, backupPath)}"`);
 }
 
-async function runRollback(adjustmentId) {
-  if (!adjustmentId) {
-    throw new Error('Usage: node scripts/price-cut.mjs rollback <adjustmentId>');
+async function runRollback(backupArg) {
+  if (!backupArg) {
+    throw new Error('Usage: node scripts/price-cut.mjs --rollback <backupFile>');
   }
-  const res = await query(
-    'SELECT product_id, original_price FROM public.price_adjustments WHERE adjustment_id = $1',
-    [adjustmentId]
-  );
-  if (res.rows.length === 0) {
-    throw new Error(`No adjustments found for ID: ${adjustmentId}`);
-  }
+  const backupPath = path.isAbsolute(backupArg) ? backupArg : path.join(ROOT, backupArg);
+  const backup = JSON.parse(fs.readFileSync(backupPath, 'utf8'));
+
   const client = await getPool().connect();
+  let restored = 0;
   try {
     await client.query('BEGIN');
-    for (const row of res.rows) {
-      await client.query('UPDATE public.products SET price = $1 WHERE id = $2', [row.original_price, row.product_id]);
+    for (const item of backup.products || []) {
+      const origPrice = item.originalPrice ?? item.oldPrice;
+      await client.query('UPDATE public.products SET price = $1 WHERE id = $2', [origPrice, String(item.id)]);
+      restored += 1;
     }
-    await client.query('DELETE FROM public.price_adjustments WHERE adjustment_id = $1', [adjustmentId]);
+    if (backup.adjustmentId) {
+      await client.query('DELETE FROM public.price_adjustments WHERE adjustment_id = $1', [backup.adjustmentId]);
+    }
     await client.query('COMMIT');
   } catch (err) {
     await client.query('ROLLBACK');
@@ -244,15 +490,36 @@ async function runRollback(adjustmentId) {
   } finally {
     client.release();
   }
-  console.log(`Rolled back ${res.rows.length} product prices for adjustment ID: ${adjustmentId}`);
+
+  if (backup.localProductsSnapshot && fs.existsSync(LOCAL_PRODUCTS_PATH)) {
+    fs.writeFileSync(LOCAL_PRODUCTS_PATH, backup.localProductsSnapshot, 'utf8');
+  }
+
+  if (fs.existsSync(LEDGER_PATH)) {
+    const ledger = loadLedger();
+    for (const item of backup.products || []) {
+      delete ledger.adjustments[String(item.id)];
+    }
+    fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2), 'utf8');
+  }
+
+  console.log(`Rolled back ${restored} products from ${backupPath}.`);
 }
 
-const cmd = process.argv[2] || 'preview';
+const args = process.argv.slice(2);
+const config = loadConfig();
 try {
-  if (cmd === 'preview') await runPreview();
-  else if (cmd === 'apply') await runApply();
-  else if (cmd === 'rollback') await runRollback(process.argv[3]);
-  else console.error('Unknown command. Use: preview | apply | rollback <adjustmentId>');
+  if (args.includes('--dry-run') || args.includes('dry-run') || args.includes('preview') || args.length === 0) {
+    await runDryRun(config);
+  } else if (args.includes('--apply') || args.includes('apply')) {
+    await runApply(config);
+  } else if (args.includes('--rollback') || args.includes('rollback')) {
+    const idx = args.indexOf('--rollback') !== -1 ? args.indexOf('--rollback') : args.indexOf('rollback');
+    await runRollback(args[idx + 1]);
+  } else {
+    console.error('Usage: node scripts/price-cut.mjs --dry-run | --apply | --rollback <backupFile>');
+    process.exitCode = 1;
+  }
 } finally {
   await getPool().end();
 }
