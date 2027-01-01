@@ -113,8 +113,6 @@ export default function ProductPage() {
 
   const activePrice = selectedVariation ? parseFloat(selectedVariation.price) : parseFloat(product.price);
   const hasSale = !selectedVariation && product.original_price && parseFloat(product.original_price) > activePrice;
-  const stockCount = (parseInt(product.id) % 15) + 2;
-  const isLowStock = stockCount < 8;
 
   return (
     <>
@@ -193,9 +191,9 @@ export default function ProductPage() {
                 )}
               </div>
 
-              <div className={`pdp__stock${isLowStock ? ' pdp__stock--low' : ''}`}>
+              <div className="pdp__stock">
                 <span className="pdp__stock-dot" />
-                {isLowStock ? `Only ${stockCount} units left` : 'In stock — ready to ship'}
+                In stock — ready to ship
               </div>
 
               <p className="pdp__desc">

@@ -9,8 +9,6 @@ export default function ProductCard({ product }) {
   const { toggleWishlist, isInWishlist } = useWishlist();
   const activePrice = parseFloat(product.price);
   const hasSale = product.original_price && parseFloat(product.original_price) > activePrice;
-  const stock = (parseInt(product.id) % 15) + 2;
-  const isLowStock = stock < 8;
   const isSaved = isInWishlist(product.id);
 
   return (
@@ -18,9 +16,6 @@ export default function ProductCard({ product }) {
       <Link to={`/product/${product.slug || product.id}`}>
         <div className="product-card__image-wrapper">
           {hasSale && <span className="product-card__badge">Sale</span>}
-          {isLowStock && !hasSale && (
-            <span className="product-card__badge product-card__badge--alert">Low Stock</span>
-          )}
 
           <button
             type="button"
