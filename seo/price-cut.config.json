@@ -4,7 +4,7 @@
   "maxPercent": 15,
   "stepPercent": 0.5,
   "distribution": "uniform",
-  "seed": "wm-atelier-20261226-7f3c9a",
+  "seed": "wm-atelier-2027-01-01-round2",
   "marginFloorPercent": 10,
   "rounding": {
     "strategy": "storeDefault",

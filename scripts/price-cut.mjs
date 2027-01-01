@@ -25,11 +25,17 @@ function loadConfig() {
   return JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
 }
 
-function loadLedger() {
-  if (!fs.existsSync(LEDGER_PATH)) {
+function getLedgerPath(seed) {
+  return String(seed || '').includes('round2')
+    ? path.join(SEO_DIR, 'price-adjustments-round2.json')
+    : LEDGER_PATH;
+}
+
+function loadLedger(ledgerPath = LEDGER_PATH) {
+  if (!fs.existsSync(ledgerPath)) {
     return { adjustments: {} };
   }
-  const data = JSON.parse(fs.readFileSync(LEDGER_PATH, 'utf8'));
+  const data = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
   data.adjustments = data.adjustments || {};
   return data;
 }
@@ -146,20 +152,23 @@ async function computePlan(config) {
   );
   const rows = res.rows;
   const dbAdjMap = await loadExistingDbAdjustments(config.seed);
-  const ledger = loadLedger();
+  const ledgerPath = getLedgerPath(config.seed);
+  const ledger = loadLedger(ledgerPath);
   const localMap = await readLocalProductsMap();
   const plan = [];
 
   for (const p of rows) {
     const idStr = String(p.id);
-    const existingAdj = dbAdjMap.get(idStr) || ledger.adjustments[idStr];
+    const ledgerAdj = ledger.adjustments[idStr];
+    const existingAdj =
+      dbAdjMap.get(idStr) || (ledgerAdj && ledgerAdj.seed === config.seed ? ledgerAdj : null);
     const flags = [];
 
-    // Idempotency: ALWAYS base calculations on stored originalPrice if already adjusted
+    // Idempotency: ALWAYS base calculations on stored originalPrice if already adjusted for THIS seed
     const oldPrice = existingAdj ? Number(existingAdj.originalPrice) : Number(p.price);
     const oldOriginalPrice = p.original_price != null ? Number(p.original_price) : null;
 
-    if (existingAdj && existingAdj.seed === config.seed) {
+    if (existingAdj) {
       flags.push('already_adjusted_in_db');
     }
 
@@ -246,13 +255,17 @@ async function computePlan(config) {
     });
   }
 
-  return { plan, ledger, localCount: localMap.size };
+  return { plan, ledger, ledgerPath, localCount: localMap.size };
 }
 
 async function runDryRun(config) {
   const { plan, localCount } = await computePlan(config);
   const dateStr = new Date().toISOString().slice(0, 10);
-  const csvPath = path.join(SEO_DIR, `price-cut-preview-${dateStr}.csv`);
+  const isRound2 = String(config.seed || '').includes('round2');
+  const csvPath = path.join(
+    SEO_DIR,
+    isRound2 ? `price-cut-preview-round2-${dateStr}.csv` : `price-cut-preview-${dateStr}.csv`
+  );
 
   const header = [
     'id',
@@ -354,7 +367,7 @@ async function runDryRun(config) {
 }
 
 async function runApply(config) {
-  const { plan, ledger } = await computePlan(config);
+  const { plan, ledger, ledgerPath } = await computePlan(config);
   const toApplyDb = plan.filter((r) => !r.skipped && !r.flags.includes('already_adjusted_in_db'));
   const localOutOfSync = plan.filter((r) => !r.skipped && r.flags.includes('local_file_out_of_sync'));
 
@@ -364,8 +377,13 @@ async function runApply(config) {
   }
 
   const ts = new Date().toISOString().replace(/[:.]/g, '-');
-  const adjustmentId = `adj-${ts}`;
-  const backupPath = path.join(SEO_DIR, `price-backup-${ts}.json`);
+  const dateStr = new Date().toISOString().slice(0, 10);
+  const isRound2 = String(config.seed || '').includes('round2');
+  const adjustmentId = isRound2 ? `adj-round2-${ts}` : `adj-${ts}`;
+  const backupPath = path.join(
+    SEO_DIR,
+    isRound2 ? `price-backup-round2-${dateStr}.json` : `price-backup-${ts}.json`
+  );
 
   fs.mkdirSync(SEO_DIR, { recursive: true });
   fs.writeFileSync(
@@ -375,6 +393,7 @@ async function runApply(config) {
         adjustmentId,
         seed: config.seed,
         mode: config.mode,
+        ledgerPath: path.relative(ROOT, ledgerPath),
         createdAt: new Date().toISOString(),
         localProductsSnapshot: fs.existsSync(LOCAL_PRODUCTS_PATH)
           ? fs.readFileSync(LOCAL_PRODUCTS_PATH, 'utf8')
@@ -458,7 +477,7 @@ async function runApply(config) {
   }
   ledger.lastAdjustmentId = adjustmentId;
   ledger.lastBackupPath = path.relative(ROOT, backupPath);
-  fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2), 'utf8');
+  fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2), 'utf8');
 
   console.log(`Applied ${appliedDb} DB updates and ${updatedLocal} local products.js updates.`);
   console.log(`Rollback command: node scripts/price-cut.mjs --rollback "${path.relative(ROOT, backupPath)}"`);
@@ -477,7 +496,12 @@ async function runRollback(backupArg) {
     await client.query('BEGIN');
     for (const item of backup.products || []) {
       const origPrice = item.originalPrice ?? item.oldPrice;
-      await client.query('UPDATE public.products SET price = $1 WHERE id = $2', [origPrice, String(item.id)]);
+      const origReg = item.originalRegularPrice ?? null;
+      await client.query('UPDATE public.products SET price = $1, original_price = $2 WHERE id = $3', [
+        origPrice,
+        origReg,
+        String(item.id),
+      ]);
       restored += 1;
     }
     if (backup.adjustmentId) {
@@ -495,12 +519,15 @@ async function runRollback(backupArg) {
     fs.writeFileSync(LOCAL_PRODUCTS_PATH, backup.localProductsSnapshot, 'utf8');
   }
 
-  if (fs.existsSync(LEDGER_PATH)) {
-    const ledger = loadLedger();
+  const targetLedgerPath = backup.ledgerPath
+    ? path.join(ROOT, backup.ledgerPath)
+    : getLedgerPath(backup.seed);
+  if (fs.existsSync(targetLedgerPath)) {
+    const ledger = loadLedger(targetLedgerPath);
     for (const item of backup.products || []) {
       delete ledger.adjustments[String(item.id)];
     }
-    fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2), 'utf8');
+    fs.writeFileSync(targetLedgerPath, JSON.stringify(ledger, null, 2), 'utf8');
   }
 
   console.log(`Rolled back ${restored} products from ${backupPath}.`);

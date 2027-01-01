@@ -1,0 +1,96 @@
+id,name,category,groupKey,old_price,target_percent,new_price,effective_percent,margin_before,margin_after,flags
+10,Buy Whole Melt Extracts Candy Fumez 2g – Epic Standout Flavor | Premium Extracts,carts,buy-whole-melt-extracts-candy-fumez-2g-epic-standout-flavor-premium-extracts,21.99,11.5,18.99,13.64,N/A,N/A,already_adjusted_in_db
+27,V6 Pineapple Pop,carts,v6-pineapple-pop,25.99,11.5,22.99,11.54,N/A,N/A,already_adjusted_in_db
+28,V6 Sour Apple Suckle,carts,v6-sour-apple-suckle,25.99,12.0,22.99,11.54,N/A,N/A,already_adjusted_in_db
+32,Whole Melt Bugatti OG,carts,whole-melt-bugatti-og,25.99,13.5,22.99,11.54,N/A,N/A,already_adjusted_in_db
+79,Whole Melts 50 Packs,carts,whole-melts,531.99,14.5,454.99,14.47,N/A,N/A,already_adjusted_in_db
+85,Whole Melts Frozen Lemonade,carts,whole-melts-frozen-lemonade,26.99,12.0,23.99,11.12,N/A,N/A,already_adjusted_in_db
+87,Whole Melts Hawaiian Dew,carts,whole-melts-hawaiian-dew,21.99,14.0,18.99,13.64,N/A,N/A,already_adjusted_in_db
+88,Whole Melts Now and Laters,carts,whole-melts-now-and-laters,25.99,13.5,22.99,11.54,N/A,N/A,already_adjusted_in_db
+90,Whole Melts Rainbow Berries,carts,whole-melts-rainbow-berries,21.99,11.5,18.99,13.64,N/A,N/A,already_adjusted_in_db
+93,Whole Melts Zayaya,carts,whole-melts-zayaya,25.99,10.5,22.99,11.54,N/A,N/A,already_adjusted_in_db
+2,BADDER  GARLIC COCKTAIL,disposables,badder-garlic-cocktail-2,177.99,15.0,151.99,14.61,N/A,N/A,already_adjusted_in_db
+3,BADDER  GARLIC COOKIES,disposables,badder-garlic-cookies-3,179.99,12.5,156.99,12.78,N/A,N/A,already_adjusted_in_db
+4,BADDER  GARLIC JUICE,disposables,badder-garlic-juice-4,175.99,14.0,150.99,14.21,N/A,N/A,already_adjusted_in_db
+11,CHERRYNANA WHOLE MELT,disposables,cherrynana-whole-melt,26.99,14.5,22.99,14.82,N/A,N/A,already_adjusted_in_db
+12,Disposables – V6,disposables,disposables-v6,240.99,14.5,205.99,14.52,N/A,N/A,already_adjusted_in_db
+13,Dual Chamber Blackberry Fire,disposables,dual-chamber-blackberry-fire,107.99,15.0,91.99,14.82,N/A,N/A,already_adjusted_in_db
+14,Dual Chamber Devil Fruit,disposables,dual-chamber-devil-fruit,106.99,10.5,95.99,10.28,N/A,N/A,already_adjusted_in_db
+15,Dual Chamber Watermelon Sour Flavor,disposables,dual-chamber-watermelon-sour-flavor,106.99,11.0,94.99,11.22,N/A,N/A,already_adjusted_in_db
+18,HUCKLEBERRY COOKIES WHOLE MELT,disposables,huckleberry-cookies-whole-melt,26.99,11.0,23.99,11.12,N/A,N/A,already_adjusted_in_db
+21,PINK ZUGAR WHOLE MELT AVAILABLE,disposables,pink-zugar-whole-melt-available,26.99,15.0,22.99,14.82,N/A,N/A,already_adjusted_in_db
+23,V5 Whole Melts Pop Rocks,disposables,v5-whole-melts-pop-rocks,21.99,13.5,18.99,13.64,N/A,N/A,already_adjusted_in_db
+24,V6 Acai Tangie,disposables,v6-acai-tangie,26.99,11.0,23.99,11.12,N/A,N/A,already_adjusted_in_db
+25,V6 Bubblegum Gelato,disposables,v6-bubblegum-gelato,26.99,13.0,22.99,14.82,N/A,N/A,already_adjusted_in_db
+26,V6 Jet Fuel Gelato,disposables,v6-jet-fuel-gelato,25.99,14.0,22.99,11.54,N/A,N/A,already_adjusted_in_db
+49,WHOLE MELT EXTRACTS APPLE FRITTER (1 OUNCE),disposables,whole-melt-extracts-apple-fritter,194.99,12.5,170.99,12.31,N/A,N/A,already_adjusted_in_db
+54,WHOLE MELT EXTRACTS COOKIES,disposables,whole-melt-extracts-cookies,179.99,13.5,155.99,13.33,N/A,N/A,already_adjusted_in_db
+55,WHOLE MELT EXTRACTS GELATO,disposables,whole-melt-extracts-gelato,221.99,11.0,197.99,10.81,N/A,N/A,already_adjusted_in_db
+56,WHOLE MELT EXTRACTS GELATO 41,disposables,whole-melt-extracts-gelato-41,134.99,11.0,119.99,11.11,N/A,N/A,already_adjusted_in_db
+57,WHOLE MELT EXTRACTS GEORGIA PIE,disposables,whole-melt-extracts-georgia-pie,185.99,13.0,161.99,12.90,N/A,N/A,already_adjusted_in_db
+58,WHOLE MELT EXTRACTS GRAPE FUEL (1 OUNCE),disposables,whole-melt-extracts-grape-fuel,187.99,10.0,168.99,10.11,N/A,N/A,already_adjusted_in_db
+77,WHOLE MELT V5 DISPOSABLES,disposables,whole-melt-v5-disposables,89.99,11.0,79.99,11.11,N/A,N/A,already_adjusted_in_db
+29,Whole Melt 50/50’s Resin,disposables,whole-melt-5050s-resin,177.99,14.5,151.99,14.61,N/A,N/A,already_adjusted_in_db
+30,Whole Melt 50/50’s Resin Box: Frozen Grapes x Octane 99,disposables,whole-melt-5050s-resin-box-frozen-grapes-x-octane-99,26.99,12.5,23.99,11.12,N/A,N/A,already_adjusted_in_db
+31,Whole Melt 50/50’s Resin Box: Mimosa Mints x Sunset Zerbet,disposables,whole-melt-5050s-resin-box-mimosa-mints-x-sunset-zerbet,26.99,11.5,23.99,11.12,N/A,N/A,already_adjusted_in_db
+33,Whole Melt Cherry Belts,disposables,whole-melt-cherry-belts,21.99,13.0,18.99,13.64,N/A,N/A,already_adjusted_in_db
+34,Whole Melt Disposables,disposables,whole-melt-disposables,217.99,12.0,191.99,11.93,N/A,N/A,already_adjusted_in_db
+37,Whole Melt Extract Liquid Diamond Disposable,disposables,whole-melt-extract-liquid-diamond-disposable,17.99,14.5,15.99,11.12,N/A,N/A,already_adjusted_in_db
+38,Whole Melt Extracts,disposables,whole-melt-extracts,115.99,13.0,100.99,12.93,N/A,N/A,already_adjusted_in_db
+51,Whole Melt Extracts Bluemosa,disposables,whole-melt-extracts-bluemosa,21.99,11.5,18.99,13.64,N/A,N/A,already_adjusted_in_db
+53,Whole Melt Extracts Carts Wholesale,disposables,whole-melt-extracts-carts-wholesale,1335.99,13.0,1161.99,13.02,N/A,N/A,already_adjusted_in_db
+52,Whole Melt Extracts Carts Wholesale,disposables,whole-melt-extracts-carts-wholesale-52,875.99,13.5,757.99,13.47,N/A,N/A,already_adjusted_in_db
+61,Whole Melt Extracts Now N Laters,disposables,whole-melt-extracts-now-n-laters,20.99,13.0,17.99,14.29,N/A,N/A,already_adjusted_in_db
+64,Whole Melt Extracts The Candy Shop 2G Disposable,disposables,whole-melt-extracts-the-candy-shop-2g-disposable,24.99,11.5,21.99,12.00,N/A,N/A,already_adjusted_in_db
+65,Whole Melt Extracts Tropical,disposables,whole-melt-extracts-tropical,172.99,11.5,152.99,11.56,N/A,N/A,already_adjusted_in_db
+66,Whole Melt Extracts V5 Disposable Vape Cart,disposables,whole-melt-extracts-v5-disposable-vape-cart-66,178.99,11.5,157.99,11.73,N/A,N/A,already_adjusted_in_db
+67,Whole Melt Extracts V5 Disposable Vape Cart,disposables,whole-melt-extracts-v5-disposable-vape-cart,175.99,13.0,152.99,13.07,N/A,N/A,already_adjusted_in_db
+39,Whole Melt Extracts | Buy Girl Scout Cookie,disposables,whole-melt-extracts-buy-girl-scout-cookie,128.99,10.5,114.99,10.85,N/A,N/A,already_adjusted_in_db
+40,Whole Melt Extracts | Carbon Fiber,disposables,whole-melt-extracts-carbon-fiber,134.99,13.5,116.99,13.33,N/A,N/A,already_adjusted_in_db
+41,Whole Melt Extracts | Gelonade,disposables,whole-melt-extracts-gelonade,132.99,13.5,114.99,13.53,N/A,N/A,already_adjusted_in_db
+42,Whole Melt Extracts | Grape Jolly Rancher,disposables,whole-melt-extracts-grape-jolly-rancher,131.99,13.5,113.99,13.64,N/A,N/A,already_adjusted_in_db
+43,Whole Melt Extracts | Grape Pie,disposables,whole-melt-extracts-grape-pie,132.99,14.0,113.99,14.29,N/A,N/A,already_adjusted_in_db
+44,Whole Melt Extracts | Jealousy,disposables,whole-melt-extracts-jealousy,130.99,10.5,116.99,10.69,N/A,N/A,already_adjusted_in_db
+45,Whole Melt Extracts | Runtz,disposables,whole-melt-extracts-runtz,131.99,10.5,117.99,10.61,N/A,N/A,already_adjusted_in_db
+46,Whole Melt Extracts | Summer’s Eve,disposables,whole-melt-extracts-summers-eve,130.99,12.0,114.99,12.21,N/A,N/A,already_adjusted_in_db
+47,Whole Melt Extracts | Watermelon Starburst,disposables,whole-melt-extracts-watermelon-starburst,128.99,13.0,111.99,13.18,N/A,N/A,already_adjusted_in_db
+48,Whole Melt Extracts |Honey Buns  | Live Resin Sugar,disposables,whole-melt-extracts-honey-buns-live-resin-sugar,129.99,10.0,116.99,10.00,N/A,N/A,already_adjusted_in_db
+69,Whole Melt Orange Petrol,disposables,whole-melt-orange-petrol,21.99,13.5,18.99,13.64,N/A,N/A,already_adjusted_in_db
+70,Whole Melt Phase Three Dual Chamber 2G Disposable,disposables,whole-melt-phase-three-dual-chamber-2g-disposable,26.99,11.5,23.99,11.12,N/A,N/A,already_adjusted_in_db
+71,Whole Melt Rosin Rainbelts,disposables,whole-melt-rosin-rainbelts,183.99,13.0,159.99,13.04,N/A,N/A,already_adjusted_in_db
+74,Whole Melt Skittlez,disposables,whole-melt-skittlez,185.99,11.5,164.99,11.29,N/A,N/A,already_adjusted_in_db
+75,Whole Melt Starburst OG,disposables,whole-melt-starburst-og,25.99,14.0,22.99,11.54,N/A,N/A,already_adjusted_in_db
+80,Whole Melts Candy Chrome,disposables,whole-melts-candy-chrome,21.99,13.5,18.99,13.64,N/A,N/A,already_adjusted_in_db
+83,Whole Melts Extracts Disposable,disposables,whole-melts-extracts-disposable,30.99,14.5,26.99,12.91,N/A,N/A,already_adjusted_in_db
+84,Whole Melts Extracts V7 Dual Chamber,disposables,whole-melts-extracts-v7-dual-chamber,21.99,11.0,18.99,13.64,N/A,N/A,already_adjusted_in_db
+86,Whole Melts Havana Edition,disposables,whole-melts-havana-edition,129.99,12.5,113.99,12.31,N/A,N/A,already_adjusted_in_db
+50,Whole melt extracts badder,disposables,whole-melt-extracts-badder,228.99,15.0,194.99,14.85,N/A,N/A,already_adjusted_in_db
+94,WholeMelt Blue Day Dream – HYDRID,disposables,wholemelt-blue-day-dream-hydrid,17.99,12.5,15.99,11.12,N/A,N/A,already_adjusted_in_db
+16,Fusion Grape Ape,fusion,fusion-grape-ape,21.99,11.5,18.99,13.64,N/A,N/A,already_adjusted_in_db
+17,Fusion X Whole Melt Extracts Disposable,fusion,fusion-x-whole-melt-extracts-disposable,21.99,13.0,18.99,13.64,N/A,N/A,already_adjusted_in_db
+1,Authentic Nerds Live Resin,live-resin,authentic-nerds-live-resin,311.99,14.5,266.99,14.42,N/A,N/A,already_adjusted_in_db
+5,BADDER FATSO,live-resin,badder-fatso,170.99,13.5,147.99,13.45,N/A,N/A,already_adjusted_in_db
+6,BADDER Grape and cream live resin,live-resin,badder-grape-and-cream-live-resin,172.99,13.0,150.99,12.72,N/A,N/A,already_adjusted_in_db
+7,Badder Lemon Royale Live Rosin,live-resin,badder-lemon-royale-live-rosin,172.99,10.0,154.99,10.41,N/A,N/A,already_adjusted_in_db
+8,Badder Papaya Live Rosin,live-resin,badder-papaya-live-rosin,173.99,11.5,153.99,11.49,N/A,N/A,already_adjusted_in_db
+19,New Whole Melt Phase 4 – Mixed Varieties,live-resin,new-whole-melt-phase-4-mixed-varieties,26.99,13.0,22.99,14.82,N/A,N/A,already_adjusted_in_db
+20,Peanut Butter Breath Live Resin,live-resin,peanut-butter-breath-live-resin,217.99,12.0,191.99,11.93,N/A,N/A,already_adjusted_in_db
+22,Slurricane Cake Live Resin,live-resin,slurricane-cake-live-resin,30.99,13.5,26.99,12.91,N/A,N/A,already_adjusted_in_db
+59,WHOLE MELT EXTRACTS HASH ROSIN BALLER,live-resin,whole-melt-extracts-hash-rosin-baller,74.99,14.0,63.99,14.67,N/A,N/A,already_adjusted_in_db
+60,WHOLE MELT EXTRACTS LEMON HEAD (1 OUNCE),live-resin,whole-melt-extracts-lemon-head,194.99,11.0,173.99,10.77,N/A,N/A,already_adjusted_in_db
+63,WHOLE MELT EXTRACTS PURPLE SLUSHIE (1 OUNCE),live-resin,whole-melt-extracts-purple-slushie,206.99,11.5,182.99,11.59,N/A,N/A,already_adjusted_in_db
+95,WHOLEMELT SUGAR WAX CANDY EDITION,live-resin,wholemelt-sugar-wax-candy-edition,172.99,12.0,151.99,12.14,N/A,N/A,already_adjusted_in_db
+36,Whole Melt Exotic Edition,live-resin,whole-melt-exotic-edition,173.99,13.0,150.99,13.22,N/A,N/A,already_adjusted_in_db
+68,Whole Melt Extracts Wholesale,live-resin,whole-melt-extracts-wholesale,1710.99,12.0,1505.99,11.98,N/A,N/A,already_adjusted_in_db
+72,Whole Melt Shatter,live-resin,whole-melt-shatter,1100.99,13.5,951.99,13.53,N/A,N/A,already_adjusted_in_db
+73,Whole Melt Shatter Grand Daddy Purple Shatter,live-resin,whole-melt-shatter-grand-daddy-purple-shatter,179.99,10.5,160.99,10.56,N/A,N/A,already_adjusted_in_db
+76,Whole Melt Sugar Diamonds,live-resin,whole-melt-sugar-diamonds,656.99,12.0,577.99,12.02,N/A,N/A,already_adjusted_in_db
+78,Whole Melt Winter Edition,live-resin,whole-melt-winter-edition,179.99,13.5,155.99,13.33,N/A,N/A,already_adjusted_in_db
+81,Whole Melts Candy Edition,live-resin,whole-melts-candy-edition,175.99,11.5,155.99,11.36,N/A,N/A,already_adjusted_in_db
+82,Whole Melts Extracts Candy Flavors,live-resin,whole-melts-extracts-candy-flavors,193.99,15.0,164.99,14.95,N/A,N/A,already_adjusted_in_db
+89,Whole Melts Oasis Edition,live-resin,whole-melts-oasis-edition,188.99,11.0,167.99,11.11,N/A,N/A,already_adjusted_in_db
+91,Whole Melts Sprinklez Edition,live-resin,whole-melts-sprinklez-edition,277.99,13.5,239.99,13.67,N/A,N/A,already_adjusted_in_db
+92,Whole Melts Wax Passport Edition,live-resin,whole-melts-wax-passport-edition,198.99,14.0,170.99,14.07,N/A,N/A,already_adjusted_in_db
+62,Whole melt extracts Oreoz,live-resin,whole-melt-extracts-oreoz,251.99,14.0,216.99,13.89,N/A,N/A,already_adjusted_in_db
+9,Blue Nerdz Hash Rosin,wholesale,blue-nerdz-hash-rosin,200.00,0.0,200.00,0.00,N/A,N/A,skipped:excluded_category
+35,Whole Melt Dual Chamber Phase 3 Disposable – 50 pack variety box,wholesale,whole-melt-dual-chamber-phase-3-disposable-50-pack-variety-box,600.00,0.0,600.00,0.00,N/A,N/A,skipped:excluded_category
