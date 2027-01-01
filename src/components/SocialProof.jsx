@@ -157,11 +157,7 @@ export default function SocialProof() {
     const loadAndStart = async () => {
       try {
         if (!cachedFeed) {
-          const resp = await fetch('/api/data', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'social_proof' }),
-          });
+          const resp = await fetch('/api/data?action=social_proof');
           if (!resp.ok) return;
           cachedFeed = await resp.json();
         }

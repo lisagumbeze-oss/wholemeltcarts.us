@@ -133,18 +133,29 @@ function normalizeWriteValue(table, key, value) {
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*');
   res.setHeader('Access-Control-Allow-Credentials', 'true');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
 
-  if (req.method !== 'POST') {
+  if (req.method !== 'GET' && req.method !== 'POST') {
     return res.status(405).json({ error: { message: 'Method Not Allowed' } });
   }
 
+  const isGet = req.method === 'GET';
+  const parseJsonQuery = (val, fallback) => {
+    if (typeof val !== 'string' || !val) return fallback;
+    try {
+      return JSON.parse(val);
+    } catch {
+      return fallback;
+    }
+  };
+
   try {
+    const q = req.query || {};
     const {
       table,
       action = 'select',
@@ -156,11 +167,31 @@ export default async function handler(req, res) {
       single = false,
       count = null,
       payload = null,
-    } = req.body || {};
+    } = isGet
+      ? {
+          table: typeof q.table === 'string' ? q.table : undefined,
+          action: typeof q.action === 'string' ? q.action : 'select',
+          columns: typeof q.columns === 'string' ? q.columns : '*',
+          filters: parseJsonQuery(q.filters, []),
+          order: parseJsonQuery(q.order, null),
+          limit: q.limit != null && q.limit !== '' ? Number.parseInt(String(q.limit), 10) : null,
+          range: parseJsonQuery(q.range, null),
+          single: q.single === 'true' || q.single === '1',
+          count: typeof q.count === 'string' && q.count ? q.count : null,
+          payload: null,
+        }
+      : req.body || {};
+
+    if (isGet && action !== 'select' && action !== 'social_proof') {
+      return res.status(405).json({ data: null, error: { message: 'Method Not Allowed' } });
+    }
 
     if (action === 'social_proof') {
       const sp = await getSocialProofNotifications();
-      res.setHeader('Cache-Control', 'public, s-maxage=180, stale-while-revalidate=300');
+      res.setHeader(
+        'Cache-Control',
+        isGet ? 'public, s-maxage=300, stale-while-revalidate=3600' : 'no-store'
+      );
       return res.status(200).json(sp);
     }
 
@@ -258,14 +289,20 @@ export default async function handler(req, res) {
       return res.status(400).json({ data: null, error: { message: `Invalid table: ${table}` } });
     }
 
-    const session = getAdminSession(req);
+    const session = isGet ? null : getAdminSession(req);
     const isAdmin = Boolean(session);
 
     if ((action !== 'select' || !tableCfg.publicRead) && !isAdmin) {
+      res.setHeader('Cache-Control', 'no-store');
       return res.status(401).json({ data: null, error: { message: 'Unauthorized' } });
     }
 
     if (action === 'select') {
+      if (isGet && tableCfg.publicRead) {
+        res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
+      } else {
+        res.setHeader('Cache-Control', 'no-store');
+      }
       const params = [];
       const selectCols = sanitizeColumns(tableCfg, columns);
       const effectiveFilters = [...(filters || [])];

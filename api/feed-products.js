@@ -22,7 +22,7 @@ export default async function handler(req, res) {
     if (format === 'json') {
       const items = buildProductFeedItems(localCatalog, origin);
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
-      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
       return res.status(200).json({
         title: 'Whole Melt Extracts — Product catalog',
         home_page_url: origin,
@@ -42,7 +42,7 @@ export default async function handler(req, res) {
       const xml = buildGoogleMerchantXml(localCatalog, origin);
       res.setHeader('Content-Type', 'text/xml; charset=utf-8');
       res.setHeader('X-Content-Type-Options', 'nosniff');
-      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
       return res.status(200).send(xml);
     }
 
@@ -50,7 +50,7 @@ export default async function handler(req, res) {
       const csv = buildGoogleMerchantCsv(localCatalog, origin);
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
       res.setHeader('Content-Disposition', 'attachment; filename="products.csv"');
-      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
       return res.status(200).send('\uFEFF' + csv);
     }
 

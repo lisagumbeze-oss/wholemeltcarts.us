@@ -1,5 +1,13 @@
 const TOKEN_KEY = 'wm_admin_token';
 const authListeners = new Set();
+const PUBLIC_READ_TABLES = new Set([
+  'products',
+  'categories',
+  'settings',
+  'coupons',
+  'blog_posts',
+  'seo_settings',
+]);
 
 function getStoredToken() {
   try {
@@ -118,23 +126,43 @@ class QueryBuilder {
 
   async execute() {
     try {
-      const resp = await fetch('/api/data', {
-        method: 'POST',
-        headers: getAuthHeaders(),
-        credentials: 'include',
-        body: JSON.stringify({
-          table: this.table,
-          action: this.action,
-          columns: this.columns,
-          filters: this.filters,
-          order: this.orderBy,
-          limit: this.limitVal,
-          range: this.rangeVal,
-          single: this.isSingle,
-          count: this.countMode,
-          payload: this.payload,
-        }),
-      });
+      const canUsePublicGet =
+        this.action === 'select' &&
+        PUBLIC_READ_TABLES.has(this.table) &&
+        !getStoredToken();
+
+      let resp;
+      if (canUsePublicGet) {
+        const params = new URLSearchParams({ table: this.table, action: 'select' });
+        if (this.columns && this.columns !== '*') params.set('columns', this.columns);
+        if (this.filters.length > 0) params.set('filters', JSON.stringify(this.filters));
+        if (this.orderBy) params.set('order', JSON.stringify(this.orderBy));
+        if (this.limitVal != null) params.set('limit', String(this.limitVal));
+        if (this.rangeVal) params.set('range', JSON.stringify(this.rangeVal));
+        if (this.isSingle) params.set('single', 'true');
+        if (this.countMode) params.set('count', this.countMode);
+        resp = await fetch(`/api/data?${params.toString()}`, {
+          method: 'GET',
+        });
+      } else {
+        resp = await fetch('/api/data', {
+          method: 'POST',
+          headers: getAuthHeaders(),
+          credentials: 'include',
+          body: JSON.stringify({
+            table: this.table,
+            action: this.action,
+            columns: this.columns,
+            filters: this.filters,
+            order: this.orderBy,
+            limit: this.limitVal,
+            range: this.rangeVal,
+            single: this.isSingle,
+            count: this.countMode,
+            payload: this.payload,
+          }),
+        });
+      }
       const json = await resp.json();
       if (!resp.ok) {
         return {
