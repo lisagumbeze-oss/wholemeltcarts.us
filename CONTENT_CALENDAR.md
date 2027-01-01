@@ -1,15 +1,15 @@
 # Whole Melt Extracts — 12-Week Auto Blog Content Calendar
 
 - **Cadence:** 3 posts/week (Monday, Wednesday, Friday)
-- **Published posts currently live:** 19
-- **Planned upcoming topics:** 36
+- **Published posts currently live:** 22
+- **Planned upcoming topics:** 33
 - **Kill switch:** `BLOG_AUTOMATION_ENABLED=false`
 
 | Week | Date | Keyword | Type | Working Title | Target Page | Status |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
-| W1 | 2026-12-28 | whole melt extracts | commercial | Buyer Guide: Whole Melt Extracts — What to Look For | `/` | planned |
-| W1 | 2026-12-30 | whole melt carts | how-to | How to Choose Whole Melt Carts — for Your Setup | `/shop` | planned |
-| W1 | 2027-01-01 | whole melt dual chamber | comparison | Comparing Whole Melt Dual Chamber — Options Side by Side | `/shop?category=disposables` | planned |
+| W1 | 2026-12-28 | whole melt extracts | commercial | Buyer Guide: Whole Melt Extracts — What to Look For | `/` | published |
+| W1 | 2026-12-30 | whole melt carts | how-to | How to Choose Whole Melt Carts — for Your Setup | `/shop` | published |
+| W1 | 2027-01-01 | whole melt dual chamber | comparison | Comparing Whole Melt Dual Chamber — Options Side by Side | `/shop?category=disposables` | published |
 | W2 | 2027-01-04 | whole melt wax jars | explainer | Complete Overview: Whole Melt Wax Jars — Explained Clearly | `/shop?category=live-resin` | planned |
 | W2 | 2027-01-06 | whole melt wholesale | faq | Key Questions About Whole Melt Wholesale — Answered | `/wholesale` | planned |
 | W2 | 2027-01-08 | whole melt extracts real or fake | commercial | Buyer Guide: Whole Melt Extracts Real Or Fake — What to Look For | `/lab-results` | planned |

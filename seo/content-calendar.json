@@ -4,7 +4,7 @@
   "postsPerWeek": 3,
   "totalWeeks": 12,
   "totalPlannedTopics": 36,
-  "publishedPostsInRepo": 19,
+  "publishedPostsInRepo": 22,
   "killSwitchEnv": "BLOG_AUTOMATION_ENABLED",
   "topics": [
     {
@@ -17,7 +17,7 @@
       "workingTitle": "Buyer Guide: Whole Melt Extracts — What to Look For",
       "targetPage": "/",
       "priority": 1,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "topic-002",
@@ -29,7 +29,7 @@
       "workingTitle": "How to Choose Whole Melt Carts — for Your Setup",
       "targetPage": "/shop",
       "priority": 1,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "topic-003",
@@ -41,7 +41,7 @@
       "workingTitle": "Comparing Whole Melt Dual Chamber — Options Side by Side",
       "targetPage": "/shop?category=disposables",
       "priority": 1,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "topic-004",
