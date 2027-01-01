@@ -1,9 +1,15 @@
 import { sendEmail, getAdminEmail } from './_utils/resend.js';
 import { getContactFormTemplate, getContactConfirmationTemplate } from './_utils/emailTemplates.js';
+import handleContactRedirect from './_utils/contactChannelRedirect.js';
 
 export default async function handler(req, res) {
+  // Handle /contact/whatsapp and /contact/telegram rewrites (?channel=whatsapp|telegram)
+  if ((req.method === 'GET' || req.method === 'HEAD') && req.query?.channel) {
+    return handleContactRedirect(req, res);
+  }
+
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
   if (req.method === 'OPTIONS') {

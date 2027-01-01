@@ -20,13 +20,13 @@
     },
     {
       "source": "/contact/whatsapp",
-      "destination": "/api/contact/whatsapp"
+      "destination": "/api/contact?channel=whatsapp"
     },
     {
       "source": "/contact/telegram",
-      "destination": "/api/contact/telegram"
+      "destination": "/api/contact?channel=telegram"
     },
     { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!api/|contact/(?:whatsapp|telegram)$).*)", "destination": "/index.html" }
   ]
 }

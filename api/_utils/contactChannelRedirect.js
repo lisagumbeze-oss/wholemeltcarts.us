@@ -1,10 +1,10 @@
-import fs from 'fs';
+﻿import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { products as localCatalog } from '../../src/data/products.js';
 import { computeOrderSummary } from '../../src/lib/wholesalePricing.js';
-import { query } from '../_utils/db.js';
-import { verifyOrderToken } from '../_utils/contactToken.js';
+import { query } from './db.js';
+import { verifyOrderToken } from './contactToken.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CONFIG_PATH = path.resolve(__dirname, '../../contact-channels.config.json');
@@ -96,10 +96,10 @@ function formatPrice(amount, config) {
 function truncateMessageForUrl(message) {
   let text = String(message || '').trim();
   if (encodeURIComponent(text).length <= MAX_ENCODED_LEN) return text;
-  while (text.length > 40 && encodeURIComponent(text + '…').length > MAX_ENCODED_LEN) {
+  while (text.length > 40 && encodeURIComponent(text + 'â€¦').length > MAX_ENCODED_LEN) {
     text = text.slice(0, -16).trimEnd();
   }
-  return `${text}…`;
+  return `${text}â€¦`;
 }
 
 async function resolveProductByIdOrSlug(identifier) {
@@ -354,23 +354,23 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
 
   if (req.method !== 'GET' && req.method !== 'HEAD') {
-    return res.status(405).type('text/plain').send('Method Not Allowed');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8'); return res.status(405).send('Method Not Allowed');
   }
 
   const channel = String(req.params?.channel || req.query?.channel || '').toLowerCase();
   if (channel !== 'whatsapp' && channel !== 'telegram') {
-    return res.status(404).type('text/plain').send('Not Found');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8'); return res.status(404).send('Not Found');
   }
 
   const config = loadConfig();
   if (!config.enabled || !config[channel]?.enabled) {
-    return res.status(404).type('text/plain').send('Channel Disabled');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8'); return res.status(404).send('Channel Disabled');
   }
 
   const ip = getClientIp(req);
   if (!checkRateLimit(ip)) {
     res.setHeader('Retry-After', '60');
-    return res.status(429).type('text/plain').send('Too Many Requests');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8'); return res.status(429).send('Too Many Requests');
   }
 
   const destination =
@@ -379,7 +379,7 @@ export default async function handler(req, res) {
       : normalizeTelegram(process.env.TELEGRAM_USERNAME);
 
   if (!destination) {
-    return res.status(503).type('text/plain').send('Contact channel not configured');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8'); return res.status(503).send('Contact channel not configured');
   }
 
   const rawMessage = await buildMessage({

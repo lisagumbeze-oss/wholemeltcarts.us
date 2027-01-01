@@ -9,7 +9,7 @@ import handlePingDb from './api/ping-db.js';
 import handleCheckout from './api/checkout.js';
 import handleConfirmPayment from './api/confirm-payment.js';
 import handleContact from './api/contact.js';
-import handleContactRedirect from './api/contact/[channel].js';
+import handleContactRedirect from './api/_utils/contactChannelRedirect.js';
 import handleWholesale from './api/wholesale.js';
 import {
   getFeedOrigin,
