@@ -7,11 +7,13 @@ import {
   stopSmartsuppBrandObserver,
 } from '../lib/smartsupp';
 
+const ADMIN_ROUTE_RE = /^(\/[a-z]{2})?\/admin(\/|$)/i;
+
 export default function AppRoot() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const isAdmin = pathname.startsWith('/admin');
+    const isAdmin = ADMIN_ROUTE_RE.test(pathname);
     document.body.classList.toggle('admin-route', isAdmin);
 
     if (isAdmin) {

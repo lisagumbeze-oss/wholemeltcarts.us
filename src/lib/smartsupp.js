@@ -39,6 +39,7 @@ export function stopSmartsuppBrandObserver() {
 
 export function ensureSmartsuppOnStorefront() {
   if (typeof document === 'undefined') return;
+  if (/^(\/[a-z]{2})?\/admin(\/|$)/i.test(window.location.pathname)) return;
 
   window._smartsupp = window._smartsupp || {};
   window._smartsupp.key = KEY;
@@ -81,6 +82,7 @@ export function purgeSmartsuppFromAdminUI() {
 
   if (typeof window.smartsupp === 'function') {
     try {
+      window.smartsupp('chat:close');
       window.smartsupp('chat:hide');
     } catch (_) {}
   }

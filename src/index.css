@@ -1674,10 +1674,15 @@ body:not(.admin-route) [class*="smartsupp"]:not(iframe) button {
 
 /* ═══ Admin Dashboard (Obsidian & Gold) ═══ */
 /* Smartsupp and similar embeds stay off admin (see AppRoot + body.admin-route). */
+body.admin-route #chat-application,
 body.admin-route #smartsupp-widget-container,
+body.admin-route [id*="smartsupp"],
+body.admin-route iframe[title*="Smartsupp" i],
 body.admin-route iframe[src*="smartsupp"],
 body.admin-route iframe[src*="smartsuppchat"] {
   display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 .admin-layout {
